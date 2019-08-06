@@ -21,7 +21,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |MS IE|3.0|Okay|  |
 |MS IE|5.0|Okay|  |
 |MS IE|5.5|Okay|  |
-|MS IE|6.0 SV1|Okay|  |
+|MS IE|6.0 SP1|Okay|  |
 |MS IE|8.0|Okay|   |
 |Win2k WebFolders|IE 5.01 SP4|Usable|Read-only access to English-named files, some errors on Russian-named files|
 |Opera|12.18|Usable|User must turn off HSTS after installing Opera because it's not fully disableable|
