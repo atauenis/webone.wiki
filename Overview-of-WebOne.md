@@ -16,6 +16,11 @@ All content from remote servers is downloaded by WebOne using encoding said in C
 ## Content replacing using 302 Redirections
 To replace some linked content on pages or to use archived copy of some URLs instead of real web it is possible to use FixableURL sections of config file.
 
+## Automatic loading of archived copy of dead sites
+In case of unavailability of the site due to content removal (on Server Not Found or 404 errors), WebOne tries to get the content from [Internet Archive Wayback Machine](http://web.archive.org/). If there are chances to see something, browser gets a redirection to archived copy. This behavior may be enabled or disabled via _SearchInArchive_ option.
+
+Older browsers cannot correctly display "Wayback Machine doesn't have that page archived" messages from Internet Archive. For them there are possibility to replace the message with built into WebOne. To disable 404 message replacing, unset _ShortenArchiveErrors_ option.
+
 ## Currently not implemented features
 * Content editing using external samples. Just like "find & replace" feature of any text editor.
 * Picture file converting and compressing (i.e. replacing any PNGs with GIFs and recompressing all large JPEGs for very slow computers).
