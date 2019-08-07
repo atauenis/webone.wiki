@@ -1,0 +1,57 @@
+Settings of the program are stored in configuration file. By default it is using the `webone.conf` file in current directory, but any file may be used instead. To load an other file launch the proxy server as `webone C:\configs\filename.ext`.
+
+## Syntax
+The configuration file format is similar to INI format, but with some differences. It can contain sections that are list-based with no `parameter=value` pairs and section names can contain masks. Masked sections are used to apply some rules to some URLs or to some content and their section headers are looking like this: `[SectionType:Section mask]` (e.g. `[FixableURL:jquery.min.js]`).
+
+The values of parameters (or options) can be a text, numbers or Boolean values. Boolean (binary) parameters can be set to 1/0, y/n, yes/no, on/off, enable/disable or true/false.
+
+Comments must begin with "`;`" and starts only from the start of the line. Extra spaces everywhere are not allowed. Parameters must be written as `parameter=value`, not as `parameter = value` (with spaces).
+
+If any parameter is not written in real configuration file or the file cannot be loaded, default values are used. All lists are empty by default.
+
+_The article has been written for WebOne version 0.8.0.0._
+
+## [Server] options
+The section configures common proxy server settings.
+
+* **Port** - TCP port where the server should be run. Default: **80**. Port can be overrided by starting server as `webone PORT` or `webone PORT CONFIGFILE`.
+* **RequestBufferSize** - input buffer size. It is designed to store the client browser's request. Smaller size will reduce memory usage but limit possibilities to process large file uploading. Larger size will significantly enlarge memory consumption but allow uploading of huge files. Default: **10485760** (10 MB).
+* **ClientTimeout** - timeout for client requests. Because HTTP requests from clients are transferring not instantly, the Proxy server should wait until browser sends the request completely. Older PCs are very slow, especially on low memory systems with intensive swap file usage, and can send their requests in seconds. Default: **1000** ticks.
+* **OutputEncoding** - encoding (code page) of output content. WebOne can convert text-based content from used encoding to any set in this parameter. This may allow browsing non-English sites with UTF-8 encoding on MS-DOS/Unix machines. Full list of available encodings can be get at `http://proxyhost:port/!codepages/` (directly w/o proxy). It is possible to set default Windows encoding without entering full name by using `Windows`, `Win` or `ANSI` shortcut. На русских системах это будет означать кодировку `Windows-1251`. Or to do not touch the code page set to `AsIs`. Default: **AsIs**.
+* **Authenticate** - HTTP Proxy authentication credentials. If you want to start the WebOne on a publicly accessible host set this protection from unwanted users. Any open proxy can be used to do illegal things. WebOne uses simple _basic_ authentication with `login:password` pair. Set them here to enable protection. Or do not set this parameter at all to make the server unprotected (for local networks). Кириллицу использовать нежелательно. Default: **empty** (no authentication).
+* **HideClientErrors** - hide any client's errors in WebOne log. If browser rejects packages from proxy (if user has clicked "Stop" button, closed the tab, the browser doesn't like format of the file, etc) WebOne begins to be sad. Because empty tears are not need to be logged, they may be ignored by this parameter. Default: **no** (errors will be shown).
+* **SearchInArchive** - allow searching of archived copies of unavailable content via Internet Archive [[Wayback Machine]]. Default: **no**.
+* **ShortenArchiveErrors** - because very old browser can't correctly display Archive.org error pages, WebOne can show internal error pages that are friendly to retro browsers. They can be enabled by this parameter. Default: **no**.
+
+## [ForceHttps] list
+WebOne can automatically convert HTTP traffic to HTTPS. But some sites have incorrect redirection from old HTTP to new and secure HTTPS. The example is phantom.sannata.org where (on July, 2019) still used a Meta-Refresh tag to redirect clients which is not a good practice. Those sites (domain names) should be added to the ForceHttps list. It's some looking like [[HSTS]] list in modern browsers so it also can be used for security purposes.
+
+Note that all sites with automatic HTTP->HTTPS security upgrades are adding to memory-stored version of this list until close of WebOne. So you don't need to add here all sites that are want to browse, except for security paranoia purposes.
+
+## [InternalRedirectOn] list
+Older version of WebOne (0.6.x and earlier) used incorrect way of internal processing of HTTP-302 redirections. It was used .NET internal stuff to get content from URLs with redirections. This caused many problems and had been replaced in version 0.7.0 with new algorithm. Now all redirections except simple HTTP->HTTPS protocol upgrades are sent to the browser as is (with applying all need adaptations for old browsers). But all 0.7.x versions had some bugs here and some sites required to use old algorithm. For them the UseOldRedirect list was introduced. In version 0.8 it was renamed to InternalRedirectOn, but that bugs was fixed and probably the old algorithm is no longer need. But it is left for compatibility and troubleshooting purposes. Please report me all sites that are need to be included in this list.
+
+## [ForceUtf8] list
+If you're using code page conversion you might encounter lost of non-English characters on some sites or pages. This is caused by incorrect detection of source encoding, WebOne thinks that the page in encoded in Windows CP however it's really a UTF-8 page. Regular expression masks of URLs of such content can be added to this list to force downloading content as UTF-8 and solve conversion problems.
+
+## [TextTypes] list
+WebOne applies edits only to text-based content, binary files are transferring as is. This section contains list of MIME types (or parts of types) that are corresponding to content which should be edited. By default it's **"text/", "javascript"** (means text/* and *javascript).
+
+## [FixableURL:] sections
+To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections are included in default webone.conf file.
+
+The section header should contain regular expression mask for detection of "unwanted" URL. Be careful here and don't forget to add string begin and string end anchors.
+
+* **ValidMask** - to simplify RegExp masks after entering the section the URL checks again to contain second RegExp from this parameter. If the URL containing something from it, any processing stops and no redirections occur.
+* **Redirect** - the redirection destination address. May contain masks:
+    * **%URL%** - original URL.
+    * **%UrlNoDomain%** - address of page without protocol and domain name.
+
+In included default webone.conf this section is used to downgrade JavaScript frameworks used on pages to older versions and to redirect some URLs to their archived copies.
+
+## [ContentPatchFind:] lists
+Some content may be edited using find&replace masks in such sections. This may be useful for patching modern JavaScript code for running in IE 4.0 or to made CSS fixes. The section header should contain regular expression mask for "find", the section body should contain regular expression mask for "replace". Use multiple RegExp capture groups to make complex [[content patches]].
+
+Use RegExp debuggers to create perfect masks and shorten time of Content Patch developing. I'm recommending [RegExr](https://regexr.com/) ([Flash](http://www.regexr.com/v1/WWWRegExr.swf)) and [Regular Expressions 101](https://regex101.com/).
+
+See comments in default configuration file for notes about bugs in the current version and recent changes.
