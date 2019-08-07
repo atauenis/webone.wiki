@@ -1,12 +1,21 @@
-The WebOne Proxy Server is HTTP 1.0 server that gets requests from Internet browsers, makes a new request to requested remote server (using HTTP 1.1 and all security things just like Firefox Quantum or Edge) and returns the requested content with adaptations need to show it in "elderly" browser.
+The WebOne Proxy Server is HTTP 1.0 server that gets requests from Internet browsers, makes a new request to requested remote server (using HTTP/HTTPS 1.1 and all security things) and returns the requested content with adaptations need to show it in "elderly" browser.
 
-The list of possible adaptations of traffic in WebOne 0.8 below. Note that the version 0.8 currently is not released and is available only as unstable code in Git repository.
+The list of possible adaptations of traffic in WebOne 0.8 below.
 
 ## Network adaptations
 All HTTP traffic from browser is sent to real HTTP and HTTPS servers. If the server can't work in insecure mode, the Proxy retries the request in HTTPS mode. But for client it continues to look like the protocol (regular HTTP 1.0) hasn't changed. So all sites being available again via insecure HTTP protocol.
 
+Secure cookies are gets edited to be non-secure, because otherwise browser will reject them over old open protocol.
+
+Client user-agent too gets modified by the Proxy by adding `WebOne/X.Y.Z` suffix, so server can detect the proxy and understand that the old browser is not as dumb as it was in the 1990s.
+
+## Proxy authentication
+WebOne is ready to be used on public hosts. To prevent unauthorized use of it there are possible to enable password-based proxy authentication. If it is enabled, the browser will ask you for password before allowing use of the proxy. So the proxy server will not be used to post spam or by kids.
+
 ## Content editing
 All content that are text-based (like HTML, CSS, JS) being edited by WebOne. Binary files are transfered pass-through as is. Links to HTTPS resources are editing to HTTP, because WebOne currently cannot receive Secure requests. List of MIME types of content which should be touched by content editing is set in _TextTypes_ configuration file option.
+
+Some sites to display and work correctly in old browsers require manual editing of some content using something like "find and replace" function of text editors. For such cases _ContentPatchFind_ sections of config file might help. The section name (e.g. `[ContentPatchFind:eval\(('|")(.*?)\1\)]`) contains regular expression mask and capture groups that finds that's need to be edited. Inside the section is placed the replacement for the capture groups. E.g. `$2`. This replaces entire found text (JS code in the example) with the extracted from it capture group 2. See RegExp books and articles for more details about match masks, capture groups and replacement masks.
 
 ## Codepage convertion
 If _OutputEncoding_ option is set to `AsIs`, the content encoding (code page) aren't changing. Most of modern web is encoded in UTF8. But if you want to use non UTF-aware browser, WebOne can convert text content to any available encoding. Set the option to `Windows` to enable converting to system local ("ANSI") code page or enter any possible code page name here. List of available code pages can be found at http://localhost:port/!codepages/ URL. For non-English-speaking people all encodings that are for system language are underlined in the list.
@@ -22,7 +31,6 @@ In case of unavailability of the site due to content removal (on Server Not Foun
 Older browsers cannot correctly display "Wayback Machine doesn't have that page archived" messages from Internet Archive. For them there are possibility to replace the message with built into WebOne. To disable 404 message replacing, unset _ShortenArchiveErrors_ option.
 
 ## Currently not implemented features
-* Content editing using external samples. Just like "find & replace" feature of any text editor.
-* Picture file converting and compressing (i.e. replacing any PNGs with GIFs and recompressing all large JPEGs for very slow computers).
+* Picture file converting and compressing (e.g. replacing any PNGs with GIFs and recompressing all large JPEGs for very slow computers).
 
 They are planned to future releases.
