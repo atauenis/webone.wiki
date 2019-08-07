@@ -28,3 +28,4 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Netscape|3.04 Gold|Okay|Working without problems|
 |Firefox|1.5|Okay||
 |Firefox|3.6.0|Okay||
+|Telnet|Any|Bad|Does not work at all, as the server does not find the end of request|
