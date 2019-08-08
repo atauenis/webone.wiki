@@ -16,16 +16,22 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 
 |Browser|Version|Score|Notes
 |---|---|---|---|
-|MS IE|1.5|Good|FTP, Gopher servers are not available|
-|MS IE|2.0|Good|FTP, Gopher servers are not available|
-|MS IE|3.0|Okay|  |
+|MS IE|1.5|Good|FTP, Gopher servers are not accessible|
+|MS IE|2.0|Good|FTP, Gopher servers are not accessible|
+|MS IE|3.0|Okay||
 |MS IE|5.0|Okay|  |
 |MS IE|5.5|Okay|  |
+|MS IE|6.0|Perfect||
 |MS IE|6.0 SP1|Okay|  |
 |MS IE|8.0|Okay|   |
 |Win2k WebFolders|IE 5.01 SP4|Usable|Read-only access to English-named files, some errors on Russian-named files|
+|WinXP WebFolders|IE 6.0 RTM|Usable|Read-only access|
 |Opera|12.18|Usable|User must turn off HSTS after installing Opera because it's not fully disableable|
-|Netscape|3.04 Gold|Okay|Working without problems|
-|Firefox|1.5|Okay||
-|Firefox|3.6.0|Okay||
+|Opera|9.64|Good|FTP, Gopher servers are not accessible|
+|Netscape|3.04 Gold|Perfect|Working without problems|
+|Netscape|4.75|Perfect|
+|Mozilla|1.0|Perfect||
+|Firefox|1.5|Perfect||
+|Firefox|3.0.18|Perfect|Use [these](http://ipic.su/img/img7/fs/FirefoxConfig.1565296996.png) settings|
+|Firefox|3.6.0-yandex|Perfect||
 |Telnet|Any|Bad|Does not work at all, as the server does not find the end of request|
