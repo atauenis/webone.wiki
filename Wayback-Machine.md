@@ -10,6 +10,8 @@ WebOne can open archived copies of pages on dead links. If this feature is enabl
 ## Another possible URLs
 Web Archive addresses can contain wildcards to get list of archived content.
 
-To get list of all archived copies of the website, replace the timestamp with an `*`. It is some more powerful that "timeline bar" on the top of all archived pages and is working even in that old browsers which can't display "timeline bar".
+To get list of all archived copies of the website, replace the timestamp with an `*`. It is some more powerful than the "timeline bar" on the top of all archived pages and is working even in that old browsers which can't display "timeline bar". Example: [`https://web.archive.org/web/*/http://google.com`](https://web.archive.org/web/*/http://google.com).
 
-To get list of all files in directory, enter wildcard in both timestamp and address part. Example: [`https://web.archive.org/web/*/http://web.ukonline.co.uk/cliff.lawson/*`](https://web.archive.org/web/*/http://web.ukonline.co.uk/cliff.lawson/*). This might be useful for searching for binary files or for URLs with agruments (e.g. `http://example.com/index.php?page=index&captcha=12345`).
+Blue links indicates successfully created copies. Orange indicates that the URL was not found at crawl time. Green indicates redirects at crawl time.
+
+To get list of all files in directory, enter wildcard in both timestamp and address part. Example: [`https://web.archive.org/web/*/http://web.ukonline.co.uk/cliff.lawson/*`](https://web.archive.org/web/*/http://web.ukonline.co.uk/cliff.lawson/*). This might be useful for searching for binary files or for URLs with arguments (like `http://example.com/index.php?page=index&captcha=12345`). Note that date of the last copy is not meaning that the file was remover shortly after creation of the copy. This may mean that the Web Archive robot haven't downloaded this file again due to tasteless file type or another excuses.
