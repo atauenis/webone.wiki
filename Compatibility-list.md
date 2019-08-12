@@ -8,6 +8,7 @@ The recommended platform for WebOne is Windows 7/2008R2 SP1 or newer with .NET F
 |OS|Framework|Notes|
 |---|---|---|
 |Win7 SP1|.NET 4.6.1|Working perfectly|
+|Win10 1507|.NET 4.6.0|Working perfectly|
 |Win7 SP1|.NET 4.0.0|No access to SSL sites|
 |WinXP SP3|.NET 4.0.0|No access to SSL sites. Executable file is edited by hand to run on NT <6.0|
 |Ubuntu 18.04|Mono 4.6.2.7|No access to SSL sites|
@@ -39,12 +40,15 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Firefox|1.5|Perfect||
 |Firefox|3.0.18|Perfect|Use [these](http://ipic.su/img/img7/fs/FirefoxConfig.1565296996.png) settings|
 |Firefox|3.6.0-yandex|Perfect||
+|K-Meleon|75.1|Perfect|Most of sites are opening & working|
 |Telnet|Any|Bad|Does not work at all, as the server does not find the end of request|
 
-# Website compatbility
+
+# Website compatibility
+
+Currently WebOne has some bugs or feature lack on some websites. All other places on the Web are working correctly or didn't tested.
+
 |Name|URL|Browser|Notes|
-|Yandex Maps|http://maps.ya.ru|K-meleon 75.1 rus|Doesn't work:
-Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://yastatic.net/react/16.8.3/react-with-dom.min.js. Это может быть исправлено путем перемещения ресурса в тот же домен или включением CORS.
-Исходный файл: http://yastatic.net/react/16.8.3/react-with-dom.min.js
-These errors are for all JSes of the Yandex.Maps. The errors says "cant get file due to policies of same origin".
-|Google Maps|http://google.com/maps/|K-Meleon 75.1|Doesn't work deut to rediretion to port 433.
+|---|---|---|---|
+|Yandex Maps|http://maps.ya.ru|K-Meleon 75.1 rus|Static page, gray canvas instead of map tiles. Anything doesn't work: `Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://yastatic.net/react/16.8.3/react-with-dom.min.js. Это может быть исправлено путем перемещения ресурса в тот же домен или включением CORS. Исходный файл: http://yastatic.net/react/16.8.3/react-with-dom.min.js`. These errors are for all JSes of the Yandex.Maps. The errors says "cant get file due to policies of same origin, must be on same domain or enabled by CORS".
+|Google Maps|http://google.com/maps/|K-Meleon 75.1|Doesn't work due to redirection to port 433.
