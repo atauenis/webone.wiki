@@ -1,3 +1,6 @@
+List of tested host OSes, client web browsers and websites.
+
+# Server operating systems
 WebOne is designed to work in Microsoft .NET Framework v4.6 or newer. Because it is using .NET CLR 4.0, it is possible to run the Proxy Server on .NET Framework 4.0/4.5 and all recent Mono (mono-complete) versions too. But any runtimes before MS .NET 4.6 have very bad support for TLS cryptography and are not fully compatible with WebOne. So you must have .NET Framework v4.6 or newer been installed to have troubleless working.
 
 The recommended platform for WebOne is Windows 7/2008R2 SP1 or newer with .NET Framework 4.6.0 or newer. Antivirus software may slow down the proxy (due to traffic scanning) and may be disabled by hand to enlarge speed of WebOne.
@@ -11,6 +14,8 @@ The recommended platform for WebOne is Windows 7/2008R2 SP1 or newer with .NET F
 |Debian 9|Mono 3.2.8|No access to SSL sites|
 |Linux|mono-runtime|Can't run; use mono-complete package|
 
+
+# Browser compatibility
 
 All browsers that support HTTP Proxy servers are supported to be used with WebOne. Known problems and workarounds are below:
 
@@ -35,3 +40,11 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Firefox|3.0.18|Perfect|Use [these](http://ipic.su/img/img7/fs/FirefoxConfig.1565296996.png) settings|
 |Firefox|3.6.0-yandex|Perfect||
 |Telnet|Any|Bad|Does not work at all, as the server does not find the end of request|
+
+# Website compatbility
+|Name|URL|Browser|Notes|
+|Yandex Maps|http://maps.ya.ru|K-meleon 75.1 rus|Doesn't work:
+Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://yastatic.net/react/16.8.3/react-with-dom.min.js. Это может быть исправлено путем перемещения ресурса в тот же домен или включением CORS.
+Исходный файл: http://yastatic.net/react/16.8.3/react-with-dom.min.js
+These errors are for all JSes of the Yandex.Maps. The errors says "cant get file due to policies of same origin".
+|Google Maps|http://google.com/maps/|K-Meleon 75.1|Doesn't work deut to rediretion to port 433.
