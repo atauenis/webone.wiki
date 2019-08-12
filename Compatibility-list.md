@@ -24,12 +24,13 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |---|---|---|---|
 |MS IE|1.5|Good|FTP, Gopher servers are not accessible|
 |MS IE|2.0|Good|FTP, Gopher servers are not accessible|
-|MS IE|3.0|Okay||
-|MS IE|5.0|Okay|  |
-|MS IE|5.5|Okay|  |
+|MS IE|3.0|Perfect||
+|MS IE|4.0|Good|Active Channels still are dead|
+|MS IE|5.x|Perfect||
 |MS IE|6.0|Perfect||
 |MS IE|6.0 SP1|Okay|  |
 |MS IE|8.0|Okay|   |
+|Win98 WebFolders|IE 5.00|Perfect|Office 2000's "Web Folders" have no problems|
 |Win2k WebFolders|IE 5.01 SP4|Usable|Read-only access to English-named files, some errors on Russian-named files|
 |WinXP WebFolders|IE 6.0 RTM|Usable|Read-only access|
 |Opera|12.18|Usable|User must turn off HSTS after installing Opera because it's not fully disableable|
@@ -50,5 +51,5 @@ Currently WebOne has some bugs or feature lack on some websites. All other place
 
 |Name|URL|Browser|Notes|
 |---|---|---|---|
-|Yandex Maps|http://maps.ya.ru|K-Meleon 75.1 rus|Static page, gray canvas instead of map tiles. Anything doesn't work: `Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://yastatic.net/react/16.8.3/react-with-dom.min.js. Это может быть исправлено путем перемещения ресурса в тот же домен или включением CORS. Исходный файл: http://yastatic.net/react/16.8.3/react-with-dom.min.js`. These errors are for all JSes of the Yandex.Maps. The errors says "cant get file due to policies of same origin, must be on same domain or enabled by CORS".
+|Yandex Maps|http://maps.ya.ru|K-Meleon 75.1 rus|Static page, gray canvas instead of map tiles. Anything doesn't work: `Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://yastatic.net/react/16.8.3/react-with-dom.min.js. Это может быть исправлено путем перемещения ресурса в тот же домен или включением CORS. Исходный файл: http://yastatic.net/react/16.8.3/react-with-dom.min.js`. These errors are for all JSes of the Yandex.Maps. The errors says "can't get file due to same-origin policies, it must be on same domain or enabled by CORS".
 |Google Maps|http://google.com/maps/|K-Meleon 75.1|Doesn't work due to redirection to port 433.
