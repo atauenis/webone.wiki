@@ -1,4 +1,4 @@
-List of tested host OSes, client web browsers and websites.
+List of host software, browsers and sites that are tested with WebOne.
 
 # Server operating systems
 WebOne is designed to work in Microsoft .NET Framework v4.6 or newer. Because it is using .NET CLR 4.0, it is possible to run the Proxy Server on .NET Framework 4.0/4.5 and all recent Mono (mono-complete) versions too. But any runtimes before MS .NET 4.6 have very bad support for TLS cryptography and are not fully compatible with WebOne. So you must have .NET Framework v4.6 or newer been installed to have troubleless working.
