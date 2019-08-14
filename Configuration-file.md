@@ -9,7 +9,7 @@ Comments must begin with "`;`" and starts only from the start of the line. Extra
 
 If any parameter is not written in real configuration file or the file cannot be loaded, default values are used. All lists are empty by default.
 
-_The article has been written for WebOne version 0.8.0.0._
+_The article has been written for WebOne version 0.8.1.0._
 
 ## [Server] options
 The section configures common proxy server settings.
@@ -46,12 +46,24 @@ The section header should contain regular expression mask for detection of "unwa
 * **Redirect** - the redirection destination address. May contain masks:
     * **%URL%** - original URL.
     * **%UrlNoDomain%** - address of page without protocol and domain name.
+    * **%UrlNoPort%** - address of page without port number.
+* **Internal** - the redirection can be hidden from browser. Enable internal redirectons to solve problems if any.
 
 In included default webone.conf this section is used to downgrade JavaScript frameworks used on pages to older versions and to redirect some URLs to their archived copies.
 
+## [ContentPatch:] lists
+**Only for 0.8.1 and newer.** 
+Some text-based stuff in traffic can be edited like "Find and replace" feature of most popular text editors. This section is analog of that feature. It can edit (or "apply patches") anything in files of types listed in TextTypes list. This may be useful for patching modern JavaScript code for running in Netscape 3 or to fix Microsoft CDF files.
+
+The section name containing Regular Expression mask and capture groups used to find blocks that should be edited.
+* **Replace** - replacement mask. Use multiple RegExp capture groups to make complex [[content patches]].
+* **IfURL** - apply the patch only to content with specified URL (RegExp mask). Default: **`.*`** (all pages)
+* **IfType** - apply the patch only to content with specified MIME content type (RegExp mask). Default: **`.*`** (all text types)
+
 ## [ContentPatchFind:] lists
+**Only for 0.8.0, obsolete since 0.8.1.** 
 Some content may be edited using find&replace masks in such sections. This may be useful for patching modern JavaScript code for running in IE 4.0 or to made CSS fixes. The section header should contain regular expression mask for "find", the section body should contain regular expression mask for "replace". Use multiple RegExp capture groups to make complex [[content patches]].
 
-Use RegExp debuggers to create perfect masks and shorten time of Content Patch developing. I'm recommending [RegExr](https://regexr.com/) ([Flash](http://www.regexr.com/v1/WWWRegExr.swf)) and [Regular Expressions 101](https://regex101.com/).
+Tip: Use RegExp debuggers to create excellent masks and shorten time of Content Patch developing. I'm recommending [RegExr](https://regexr.com/) ([Flash](http://www.regexr.com/v1/WWWRegExr.swf)) and [Regular Expressions 101](https://regex101.com/).
 
 See comments in default configuration file for notes about bugs in the current version and recent changes.
