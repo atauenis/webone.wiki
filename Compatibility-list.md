@@ -39,8 +39,8 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Opera|9.64|Good|FTP, Gopher servers are not accessible|
 |Netscape|3.04 Gold|Perfect|Working without problems|
 |Netscape|4.75|Perfect|
-|Mozilla|1.0|Perfect||
-|Mozilla|1.7|Perfect||
+|Mozilla|1.0|Good|POST requests are not working|
+|Mozilla|1.7|Good||
 |Firefox|1.5|Perfect||
 |Firefox|3.0.18|Perfect|Use [these](http://ipic.su/img/img7/fs/FirefoxConfig.1565296996.png) settings|
 |Firefox|3.6.0-yandex|Perfect||
@@ -56,4 +56,4 @@ Name|URL|Browser|WebOne version|Notes|
 |---|---|---|---|---|
 |Yandex Maps|http://maps.ya.ru|K-Meleon 75.1 rus|0.8.0|Static page, gray canvas instead of map tiles. Anything doesn't work: `Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://yastatic.net/react/16.8.3/react-with-dom.min.js. Это может быть исправлено путем перемещения ресурса в тот же домен или включением CORS. Исходный файл: http://yastatic.net/react/16.8.3/react-with-dom.min.js`. These errors are for all JSes of the Yandex.Maps. The errors says "can't get file due to same-origin policies, it must be on same domain or enabled by CORS".
 |Google Maps|http://google.com/maps/|K-Meleon 75.1|0.8.0|Doesn't work due to redirection to port 433. **Probably fixed in 0.8.1.**
-|MSFN|http://msfn.org/board/login/|Mozilla 1.7.13|0.8.1|`A error has been catched: System.ArgumentOutOfRangeException`. Will be fixed in 0.8.2. But at 14-aug-19 returns "no data".
+|MSFN|http://msfn.org/board/login/|Mozilla 1.7.13|0.8.1|`A error has been catched: System.ArgumentOutOfRangeException`. Caused by invalid TCP sequence recognition (few TCP packets aren't built to single HTTP request, only first used and all other are dropped).
