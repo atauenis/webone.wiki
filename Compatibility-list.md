@@ -39,14 +39,14 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Opera|9.64|Good|FTP, Gopher servers are not accessible|
 |Netscape|3.04 Gold|Perfect|Working without problems|
 |Netscape|4.75|Perfect|
-|Mozilla|1.0|Good|POST requests are not working|
-|Mozilla|1.7|Good||
+|Mozilla|1.0|Perfect||
+|Mozilla|1.7|Perfect||
 |Firefox|1.5|Perfect||
 |Firefox|3.0.18|Perfect|Use [these](http://ipic.su/img/img7/fs/FirefoxConfig.1565296996.png) settings|
 |Firefox|3.6.0-yandex|Perfect||
 |Firefox CE|3.6.28 20171107|Perfect||
 |K-Meleon|75.1|Perfect|Most of sites are opening & working|
-|Telnet|Any|Bad|Does not work at all, as the server does not find the end of request|
+|Telnet|Any|Good||
 
 
 # Website compatibility
