@@ -9,6 +9,7 @@ The recommended platform for WebOne is Windows 7/2008R2 SP1 or newer with .NET F
 |---|---|---|
 |Win7 SP1|.NET 4.6.1|Working perfectly|
 |Win10 1507|.NET 4.6.0|Working perfectly|
+|Win10 1607|.NET 4.6.2|Working perfectly|
 |Win8.1|.NET 4.7.2|Working perfectly|
 |Win8.1|.NET 4.5.1|No access to SSL sites (too old .NET)|
 |Win7 SP1|.NET 4.0.0|No access to SSL sites (too old .NET)|
