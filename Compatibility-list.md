@@ -18,6 +18,8 @@ The recommended platform for WebOne is Windows 7/2008R2 SP1 or newer with .NET F
 |Debian 9|Mono 3.2.8|No access to SSL sites|
 |Linux|mono-runtime|Can't run; use mono-complete package|
 
+On all Windows-based systems it's need to allow inbound traffic on port 80 for all programs (allowing WebOne.exe is not enough).
+For IE 5.0+ write in `%windir%/system32/drivers/etc/hosts` file `192.168.x.y wpad` to enable automatic detection of proxy.
 
 # Browser compatibility
 
@@ -56,4 +58,6 @@ Currently WebOne has some bugs or feature lack on some websites. All other place
 
 Name|URL|Browser|WebOne version|Notes|
 |---|---|---|---|---|
-|Yandex Maps|http://maps.ya.ru|K-Meleon 75.1 rus|0.9.0|Static page, gray canvas instead of map tiles. Anything doesn't work: `Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://yastatic.net/react/16.8.3/react-with-dom.min.js. Это может быть исправлено путем перемещения ресурса в тот же домен или включением CORS. Исходный файл: http://yastatic.net/react/16.8.3/react-with-dom.min.js`. These errors are for all JSes of Yandex services. The errors says "can't get file due to same-origin policies, it must be on same domain or enabled by CORS".|
+|Yandex Maps|http://maps.ya.ru|K-Meleon 75.1 rus|0.9.0|Static page, gray canvas instead of map tiles. Anything doesn't work: `Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://yastatic.net/react/16.8.3/react-with-dom.min.js. Это может быть исправлено путем перемещения ресурса в тот же домен или включением CORS. Исходный файл: http://yastatic.net/react/16.8.3/react-with-dom.min.js`. These errors are for all JSes of Yandex services. The errors says "Won't get file due to same-origin policies, it must be on same domain or enabled by CORS".|
+|Insane Pictures|http://ipic.su|Any|0.9.0|Refuses image uploading. **Fixed in 0.9.1pre.**|
+|VKontakte|http://m.vk.com|Any|0.9.0|Cannot log in, server refuses valid username/passwords.|
