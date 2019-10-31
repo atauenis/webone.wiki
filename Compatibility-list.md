@@ -41,7 +41,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Opera|12.18|Usable|User must turn off HSTS after installing Opera because it's not fully disableable|
 |Opera|9.64|Good|FTP, Gopher servers are not accessible|
 |Netscape|3.04 Gold|Perfect|Working without problems|
-|Netscape|4.75|Perfect|
+|Netscape|4.75|Perfect||
 |Mozilla|1.0|Perfect||
 |Mozilla|1.7|Perfect||
 |Firefox|1.5|Perfect||
@@ -50,6 +50,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Firefox CE|3.6.28 20171107|Perfect||
 |K-Meleon|75.1|Perfect|Most of sites are opening & working|
 |Telnet|Any|Good||
+|DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content (Win95B/i09_1251 russificators).|
 
 
 # Website compatibility
