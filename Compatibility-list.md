@@ -41,7 +41,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Opera|12.18|Usable|User must turn off HSTS after installing Opera because it's not fully disableable|
 |Opera|9.64|Good|FTP, Gopher servers are not accessible|
 |Netscape|3.04 Gold|Perfect|Working without problems|
-|Netscape|4.75|Perfect||
+|Netscape|4.75|Good|Sometimes loses connection (may be a VM or firewall bug)|
 |Mozilla|1.0|Perfect||
 |Mozilla|1.7|Perfect||
 |Firefox|1.5|Perfect||
@@ -61,4 +61,6 @@ Name|URL|Browser|WebOne version|Notes|
 |---|---|---|---|---|
 |Yandex Maps|http://maps.ya.ru|K-Meleon 75.1 rus|0.9.0|Static page, gray canvas instead of map tiles. Anything doesn't work: `Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://yastatic.net/react/16.8.3/react-with-dom.min.js. Это может быть исправлено путем перемещения ресурса в тот же домен или включением CORS. Исходный файл: http://yastatic.net/react/16.8.3/react-with-dom.min.js`. These errors are for all JSes of Yandex services. The errors says "Won't get file due to same-origin policies, it must be on same domain or enabled by CORS".|
 |Insane Pictures|http://ipic.su|Any|0.9.0|Refuses image uploading. **Fixed in 0.9.1pre.**|
+|Old-DOS|http://old-dos.ru|IE 3|0.9.0|Can't download archives (TrustFailure). **Fixed in 0.9.1pre.**|
 |VKontakte|http://m.vk.com|Any|0.9.0|Cannot log in, server refuses valid username/passwords.|
+|Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|0.9.0|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
