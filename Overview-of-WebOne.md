@@ -1,6 +1,6 @@
 The WebOne Proxy Server is HTTP 1.0 server that gets requests from Internet browsers, makes a new request to requested remote server (using HTTP/HTTPS 1.1 and all security things) and returns the requested content with adaptations need to show it in "elderly" browser.
 
-The list of possible adaptations of traffic in WebOne 0.8 below.
+The list of possible adaptations of traffic in WebOne 0.9.1 below.
 
 ## Network adaptations
 All HTTP traffic from browser is sent to real HTTP and HTTPS servers. If the server can't work in insecure mode, the Proxy retries the request in HTTPS mode. But for client it continues to look like the protocol (regular HTTP 1.0) hasn't changed. So all sites being available again via insecure HTTP protocol.
@@ -18,7 +18,7 @@ All content that are text-based (like HTML, CSS, JS) being edited by WebOne. Bin
 Some sites or internet applications to display and work correctly in old browsers require manual editing of some content using something like "find and replace" function of text editors. For such cases [_ContentPatch_](https://github.com/atauenis/webone/wiki/Configuration-file#contentpatch-lists) sections of config file might help. See RegExp books and articles for more details about match masks, capture groups and replacement masks.
 
 ## Codepage convertion
-If [_OutputEncoding_](https://github.com/atauenis/webone/wiki/Configuration-file#server-options) option is set to `AsIs`, the content encoding (code page) aren't changing. Most of modern web is encoded in UTF8. But if you want to use non UTF-aware browser, WebOne can convert text content to any available encoding. Set the option to `Windows` to enable converting to system local ("ANSI") code page or enter any possible code page name here. List of available code pages can be found at http://localhost:port/!codepages/ URL. For non-English-speaking people all encodings that are for system language are underlined in the list.
+If [_OutputEncoding_](https://github.com/atauenis/webone/wiki/Configuration-file#server-options) option is set to `AsIs`, the content encoding (code page) aren't changing. Most of modern web is encoded in UTF8. But if you want to use non UTF-aware browser, WebOne can convert text content to any available encoding. Set the option to `Windows` to enable converting to system local ("ANSI") code page or enter any possible code page name here. List of available code pages can be found at http://proxyhost:port/!codepages/ URL. For non-English-speaking people all encodings that are for system language are underlined in the list.
 
 All content from remote servers is downloaded by WebOne using encoding said in Content-type header or by finding Byte Order Mark. But for servers with invalid UTF-8 content you may set forced downloading using selected code page in webone.conf. _Currently it's [_ForceUtf8_](https://github.com/atauenis/webone/wiki/Configuration-file#forceutf8-list) section but probably it will be changed in later nightly builds_
 
@@ -30,5 +30,8 @@ In case of unavailability of the site due to content removal (on Server Not Foun
 
 Older browsers cannot correctly display "Wayback Machine doesn't have that page archived" messages from Internet Archive. For them there are possibility to replace the message with built into WebOne. To disable 404 message replacing, unset [_ShortenArchiveErrors_](https://github.com/atauenis/webone/wiki/Configuration-file#server-options) option.
 
-# License
-This software is provided "as is" without any warranties. In no event author shall be liable for any damages. Copy the software or any parts of it wherever and however you want, but only on non-commercial terms and not for any purposes of enrichment (except museum usage, they can use the software as wish). Using for hidden unauthorized changes in traffic is strictly prohibited.
+## Local server
+For some content patches it's need to replace entire JS or CSS file with a own self-made. To prevent requirement to post the patched file on a public server, the file can be placed in WebOne working directory and be get via special URL: http://proxyhost:port/!file/?name=filename.ext&type=text/plain.
+
+## File format converting
+Because older browsers cannot correctly display pictures in WebP and PNG formats, WebOne can convert them to acceptable [[picture formats]] like GIF or even XBM. This feature also can be used to convert video files, if the Proxy is running on a fast modern machine with fast Internet connection. See more in [configuration manual](https://github.com/atauenis/webone/wiki/Configuration-file#fixabletype-lists).
