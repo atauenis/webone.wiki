@@ -14,6 +14,7 @@ The recommended platform for WebOne is Windows 7/2008R2 SP1 or newer with .NET F
 |Win8.1|.NET 4.5.1|No access to SSL sites (too old .NET)|
 |Win7 SP1|.NET 4.0.0|No access to SSL sites (too old .NET)|
 |WinXP SP3|.NET 4.0.0|No access to SSL sites. Executable file is edited by hand to run on NT <6.0|
+|WinPOS 2009|.NET 4.0.0|Can't run, requires .NET 4.6. Probably need to tweak .NET to make it like XP Pro|
 |Ubuntu 18.04|Mono 4.6.2.7|No access to SSL sites|
 |Debian 9|Mono 3.2.8|No access to SSL sites|
 |Linux|mono-runtime|Can't run; use mono-complete package|
@@ -59,8 +60,8 @@ Currently WebOne has some bugs or feature lack on some websites. All other place
 
 Name|URL|Browser|WebOne version|Notes|
 |---|---|---|---|---|
-|Yandex Maps|http://maps.ya.ru|K-Meleon 75.1 rus|0.9.0|Static page, gray canvas instead of map tiles. Anything doesn't work: `Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://yastatic.net/react/16.8.3/react-with-dom.min.js. Это может быть исправлено путем перемещения ресурса в тот же домен или включением CORS. Исходный файл: http://yastatic.net/react/16.8.3/react-with-dom.min.js`. These errors are for all JSes of Yandex services. The errors says "Won't get file due to same-origin policies, it must be on same domain or enabled by CORS".|
-|Insane Pictures|http://ipic.su|Any|0.9.0|Refuses image uploading. **Fixed in 0.9.1pre.**|
-|Old-DOS|http://old-dos.ru|IE 3|0.9.0|Can't download archives (TrustFailure). **Fixed in 0.9.1pre.**|
-|VKontakte|http://m.vk.com|Any|0.9.0|Cannot log in, server refuses valid username/passwords.|
-|Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|0.9.0|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
+|Yandex Maps|http://maps.ya.ru|K-Meleon 75.1 rus|0.9.1|Static page, gray canvas instead of map tiles. Anything doesn't work: `Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://yastatic.net/react/16.8.3/react-with-dom.min.js. Это может быть исправлено путем перемещения ресурса в тот же домен или включением CORS. Исходный файл: http://yastatic.net/react/16.8.3/react-with-dom.min.js`. These errors are for all JSes of Yandex services. The errors says "Won't get file due to same-origin policies, it must be on same domain or enabled by CORS".|
+|Insane Pictures|http://ipic.su|Any|0.9.0|Refuses image uploading. **Fixed in 0.9.1.**|
+|Old-DOS|http://old-dos.ru|IE 3|0.9.0|Can't download archives (TrustFailure). **Fixed in 0.9.1.**|
+|VKontakte|http://m.vk.com|Any|0.9.1|Cannot log in, server refuses valid username/passwords.|
+|Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|0.9.1|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
