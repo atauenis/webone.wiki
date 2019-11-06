@@ -9,18 +9,18 @@ Comments must begin with "`;`" and starts only from the start of the line. Extra
 
 If any parameter is not written in real configuration file or the file cannot be loaded, default values are used. All lists are empty by default.
 
-_The article has been written for WebOne version 0.9.0.0._
+_The article has been written for WebOne version 0.9.1.0._
 
 ## [Server] options
 The section configures common proxy server settings.
 
 * **Port** - TCP port where the server should be run. Default: **80**. Port can be overrided by starting server as `webone PORT` or `webone PORT CONFIGFILE`.
-* **RequestBufferSize**, **ClientTimeout** - obsolete, no longer used.
-* **OutputEncoding** - encoding (code page) of output content. WebOne can convert text-based content from used encoding to any set in this parameter. This may allow browsing non-English sites with UTF-8 encoding on MS-DOS/Unix machines. Full list of available encodings can be get at `http://proxyhost:port/!codepages/` (directly w/o proxy). It is possible to set default Windows encoding without entering full name by using `Windows`, `Win` or `ANSI` shortcut. На русских системах это будет означать кодировку `Windows-1251`. Or to do not touch the code page set to `AsIs`. Default: **AsIs**.
+* **OutputEncoding** - encoding (code page) of output content. WebOne can convert text-based content from used encoding to any set in this parameter. This may allow browsing non-English sites with UTF-8 encoding on MS-DOS/Unix machines. Full list of available encodings can be get at `http://proxyhost:port/!codepages/`. It is possible to set default Windows encoding without entering full name by using `Windows`, `Win` or `ANSI` shortcut. На русских системах это будет означать кодировку `Windows-1251`. Or to do not touch the code page set it to `AsIs`. Default: **AsIs**.
 * **Authenticate** - HTTP Proxy authentication credentials. If you want to start the WebOne on a publicly accessible host set this protection from unwanted users. Any open proxy can be used to do illegal things. WebOne uses simple _basic_ authentication with `login:password` pair. Set them here to enable protection. Or do not set this parameter at all to make the server unprotected (for local networks). Кириллицу использовать нежелательно. Default: **empty** (no authentication).
 * **HideClientErrors** - hide any client's errors in WebOne log. If browser rejects packages from proxy (if user has clicked "Stop" button, closed the tab, the browser doesn't like format of the file, etc) WebOne begins to be sad. Because empty tears are not need to be logged, they may be ignored by this parameter. Default: **no** (errors will be shown).
 * **SearchInArchive** - allow searching of archived copies of unavailable content via Internet Archive [[Wayback Machine]]. Default: **no**.
 * **ShortenArchiveErrors** - because very old browser can't correctly display Archive.org error pages, WebOne can show internal error pages that are friendly to retro browsers. They can be enabled by this parameter. Default: **no**.
+* **SecurityProtocols** - possible workaround for SSL/TLS errors. It enables or disables particular security protocols. This setting is based on [SecurityProtocolType Enum](https://docs.microsoft.com/en-us/dotnet/api/system.net.securityprotocoltype?view=netframework-4.8) and can be either a single type or an OR-ed combination of them. Default: unset or **4032** (`4032 = 192 | 768 | 3072`) depending on OS version and MS IE settings.
 
 ## [ForceHttps] list
 WebOne can automatically convert HTTP traffic to HTTPS. But some sites have incorrect redirection from old HTTP to new and secure HTTPS. The example is phantom.sannata.org where (on July, 2019) still used a Meta-Refresh tag to redirect clients which is not a good practice. Those sites (domain names) should be added to the ForceHttps list. It's some looking like [[HSTS]] list in modern browsers so it also can be used for security purposes.
@@ -28,7 +28,7 @@ WebOne can automatically convert HTTP traffic to HTTPS. But some sites have inco
 Note that all sites with automatic HTTP->HTTPS security upgrades are adding to memory-stored version of this list until close of WebOne. So you don't need to add here all sites that are want to browse, except for security paranoia purposes.
 
 ## [InternalRedirectOn] list
-Older version of WebOne (0.6.x and earlier) used incorrect way of internal processing of HTTP-302 redirections. It was used .NET internal stuff to get content from URLs with redirections. This caused many problems and had been replaced in version 0.7.0 with new algorithm. Now all redirections except simple HTTP->HTTPS protocol upgrades are sent to the browser as is (with applying all need adaptations for old browsers). But all 0.7.x versions had some bugs here and some sites required to use old algorithm. For them the UseOldRedirect list was introduced. In versions 0.8+ it was renamed to InternalRedirectOn, but that bugs was fixed and probably the old algorithm is no longer need. But it is left for compatibility and troubleshooting purposes. Please report me all sites that are need to be included in this list.
+WebOne can use two ways of processing HTTP-302 redirections. By default since v0.7.0 it sends the "error 302" with all need headers almost directly to the browser (with HTTPS-related stuff been cut), allowing it to process the redirect as it want. Older versions (0.6.x and earlier) on all 302 redirections processed them internally, and browser wasn't know that server returned the 302. As it turned out later, some sites are working better with the old algorithm of processing of 302s instead of the standard-compliant new. These sites can be added here for troubleshooting purposes. Please report to author of WebOne all sites that are need to be included in this list.
 
 ## [ForceUtf8] list
 If you're using code page conversion you might encounter lost of non-English characters on some sites or pages. This is caused by incorrect detection of source encoding, WebOne thinks that the page in encoded in Windows CP however it's really a UTF-8 page. Regular expression masks of URLs of such content can be added to this list to force downloading content as UTF-8 and solve conversion problems.
@@ -60,9 +60,6 @@ The section name containing Regular Expression mask and capture groups used to f
 
 Tip: Use RegExp debuggers to create excellent masks and shorten time of Content Patch developing. I'm recommending [RegExr](https://regexr.com/) ([Flash](http://www.regexr.com/v1/WWWRegExr.swf)) and [Regular Expressions 101](https://regex101.com/).
 
-## [ContentPatchFind:] lists
-**Only for 0.8.0, no longer used.** 
-
 ## [FixableType:] lists
 List of online file format converters that can be used with WebOne. They may be used, for example, to convert WebP graphics to GIF. The proxy server will redirect client on any attempt to download a file with MIME type from name of the section.
 
@@ -74,7 +71,16 @@ List of online file format converters that can be used with WebOne. They may be 
     * **%ProxyPort%** - proxy working port.
 
 ## [Converters] list
-White list of file format converters that can be used inside WebOne as a equivalent to online converter(s). The converters are local executable files (on Windows - EXE, COM, BAT, CMD and such) that can get 2-4 arguments. The default converter is ImageMagick's `convert`, running as `convert.exe source.ext -ARGUMENT1 VALUE1 destination.ext -ARGUMENT2 VALUE2`.
+White list of file format converters that can be used inside WebOne as a equivalent to online converter(s). The converters are local executable files (on Windows - EXE, COM, BAT, CMD and such) that can get 2-4 arguments. Converter entry should contain converter executable file name and masks for all arguments (see below). The default converter is ImageMagick's `convert`, running as `convert %SRC% %ARG1% %DEST% %ARG2%` (`convert.exe SOURCE.EXT -ARGUMENT1 VALUE1 DESTINATION.EXT -ARGUMENT2 VALUE2`).
+
+The converter entry can contain following masks:
+* **%SRC%** - source file name
+* **%ARG1%** - first argument(s)
+* **%DEST%** - destination file name
+* or **%DESTEXT%** - destination file extension
+* **%ARG2%** - second argument(s)
+
+If the converter does not know argument by **%DEST%** mask, WebOne thinks that it gives result to STDOUT. E.g. ImageMagick can return _source.ext_ picture converted to _GIF_ format through STDOUT when called as `magick source.ext gif:-`. This is faster that traditional temporary file for conversion result, especially on large files and for video streams.
 
 All in-proxy converters can be accessed from [FixableType:] sections as URLs in the following formats:
 * `http://proxyhost/!convert/?url=source url&dest=destination extension&type=destination mime type&util=converter.exe`
