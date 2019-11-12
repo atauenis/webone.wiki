@@ -20,7 +20,8 @@ The recommended platform for WebOne is Windows 7/2008R2 SP1 or newer with .NET F
 |Debian 9|Mono 3.2.8|No access to SSL sites|
 |Linux|mono-runtime|Can't run; use mono-complete package|
 
-*-On all Windows-based systems it's need to allow inbound traffic on port 80 for both WebOne.exe and all services (allowing only WebOne.exe is not enough as it uses http.sys too, which is a hidden NT service).
+*-On all Windows-based systems it's need to allow inbound traffic on port 80 (or other used) for `system` process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel).
+
 For IE 5.0+ write in `%windir%/system32/drivers/etc/hosts` file `192.168.x.y wpad` line to enable automatic detection of proxy.
 
 # Browser compatibility
