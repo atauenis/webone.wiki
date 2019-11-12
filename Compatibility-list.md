@@ -7,20 +7,21 @@ The recommended platform for WebOne is Windows 7/2008R2 SP1 or newer with .NET F
 
 |OS|Framework|Notes|
 |---|---|---|
-|Win7 SP1|.NET 4.6.1|Working perfectly|
-|Win10 1507|.NET 4.6.0|Working perfectly|
-|Win10 1607|.NET 4.6.2|Working perfectly|
-|Win8.1|.NET 4.7.2|Working perfectly|
-|Win8.1|.NET 4.5.1|No access to SSL sites (too old .NET)|
-|Win7 SP1|.NET 4.0.0|No access to SSL sites (too old .NET)|
+|Win7 SP1|.NET 4.6.1|Working perfectly*|
+|Win10 1507|.NET 4.6.0|Working perfectly*|
+|Win10 1607|.NET 4.6.2|Working perfectly*|
+|Win10 1903|.NET 4.8.0|Working perfectly*|
+|Win8.1|.NET 4.7.2|Working perfectly*|
+|Win8.1|.NET 4.5.1|No access to SSL sites (too old .NET)*|
+|Win7 SP1|.NET 4.0.0|No access to SSL sites (too old .NET)*|
 |WinXP SP3|.NET 4.0.0|No access to SSL sites. Executable file is edited by hand to run on NT <6.0|
 |WinPOS 2009|.NET 4.0.0|Can't run, requires .NET 4.6. Probably need to tweak .NET to make it like XP Pro|
 |Ubuntu 18.04|Mono 4.6.2.7|No access to SSL sites|
 |Debian 9|Mono 3.2.8|No access to SSL sites|
 |Linux|mono-runtime|Can't run; use mono-complete package|
 
-On all Windows-based systems it's need to allow inbound traffic on port 80 for all programs (allowing WebOne.exe is not enough).
-For IE 5.0+ write in `%windir%/system32/drivers/etc/hosts` file `192.168.x.y wpad` to enable automatic detection of proxy.
+*-On all Windows-based systems it's need to allow inbound traffic on port 80 for both WebOne.exe and all services (allowing only WebOne.exe is not enough as it uses http.sys too, which is a hidden NT service).
+For IE 5.0+ write in `%windir%/system32/drivers/etc/hosts` file `192.168.x.y wpad` line to enable automatic detection of proxy.
 
 # Browser compatibility
 
