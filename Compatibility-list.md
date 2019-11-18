@@ -22,8 +22,6 @@ The recommended platform for WebOne is Windows 7/2008R2 SP1 or newer with .NET F
 
 *-On all Windows-based systems it's need to allow inbound traffic on port 80 (or other used) for `system` process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel).
 
-For IE 5.0+ write in `%windir%/system32/drivers/etc/hosts` file `192.168.x.y wpad` line to enable automatic detection of proxy.
-
 # Browser compatibility
 
 All browsers that support HTTP Proxy servers are supported to be used with WebOne. Known problems and workarounds are below:
@@ -34,10 +32,11 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |MS IE|2.0|Good|FTP, Gopher servers are not accessible|
 |MS IE|3.0|Perfect||
 |MS IE|4.0|Good|Active Channels still are dead|
-|MS IE|5.x|Perfect||
+|MS IE|5.x|Perfect|Write in `%windir%/system32/drivers/etc/hosts` file `192.168.x.y wpad` line to enable automatic detection of proxy in IE 5+.|
 |MS IE|6.0|Perfect||
-|MS IE|6.0 SP1|Okay|  |
-|MS IE|8.0|Okay|   |
+|MS IE|6.0 SP1|Perfect||
+|MS IE|6.0 SV1|Perfect||
+|MS IE|8.0|Okay||
 |Win98 WebFolders|IE 5.00|Perfect|Office 2000's "Web Folders" have no problems|
 |Win2k WebFolders|IE 5.01 SP4|Usable|Read-only access to English-named files, some errors on Russian-named files|
 |WinXP WebFolders|IE 6.0 RTM|Usable|Read-only access|
@@ -58,7 +57,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 
 # Website compatibility
 
-Currently WebOne has some bugs or feature lack on some websites. All other places on the Web are working correctly or didn't tested.
+Notes about known issues on opening some websites via WebOne.
 
 Name|URL|Browser|WebOne version|Notes|
 |---|---|---|---|---|
@@ -66,4 +65,5 @@ Name|URL|Browser|WebOne version|Notes|
 |Insane Pictures|http://ipic.su|Any|0.9.0|Refuses image uploading. **Fixed in 0.9.1.**|
 |Old-DOS|http://old-dos.ru|IE 3|0.9.0|Can't download archives (TrustFailure). **Fixed in 0.9.1.**|
 |VKontakte|http://m.vk.com|Any|0.9.1|Cannot log in, server refuses valid username/passwords.|
-|Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|0.9.1|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
+|Google Maps|http://maps.google.com:443|Any|Any|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
+|Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|Any|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
