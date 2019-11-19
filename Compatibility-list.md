@@ -24,7 +24,7 @@ The recommended platform for WebOne is Windows 7/2008R2 SP1 or newer with .NET F
 
 # Browser compatibility
 
-All browsers that support HTTP Proxy servers are supported to be used with WebOne. Known problems and workarounds are below:
+All browsers that support HTTP Proxy servers are supported to be used with WebOne. Known problems and workarounds are below (excluding old known browsers limitations):
 
 |Browser|Version|Score|Notes
 |---|---|---|---|
@@ -44,6 +44,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Opera|9.64|Good|FTP, Gopher servers are not accessible|
 |Netscape|3.04 Gold|Perfect|Working without problems|
 |Netscape|4.75|Good|Sometimes loses connection (may be a VM or firewall bug)|
+|Mozilla|0.9.9|Good|PAC don't work with Linux, `Tinderbox` & `What's related` also not working|
 |Mozilla|1.0|Perfect||
 |Mozilla|1.7|Perfect||
 |Firefox|1.5|Perfect||
@@ -51,6 +52,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Firefox|3.6.0-yandex|Perfect||
 |Firefox CE|3.6.28 20171107|Perfect||
 |K-Meleon|75.1|Perfect|Most of sites are opening & working|
+|Galeon|1.2.0|Good|PAC does not work|
 |Telnet|Any|Good||
 |DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content (Win95B/i09_1251 russificators).|
 
