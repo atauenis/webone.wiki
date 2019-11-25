@@ -9,7 +9,7 @@ Comments must begin with "`;`" and starts only from the start of the line. Extra
 
 If any parameter is not written in real configuration file or the file cannot be loaded, default values are used. All lists are empty by default.
 
-_The article has been written for WebOne version 0.9.1.0._
+_The article has been written for WebOne version 0.9.2.0._
 
 ## [Server] options
 The section configures common proxy server settings.
@@ -21,6 +21,8 @@ The section configures common proxy server settings.
 * **SearchInArchive** - allow searching of archived copies of unavailable content via Internet Archive [[Wayback Machine]]. Default: **no**.
 * **ShortenArchiveErrors** - because very old browser can't correctly display Archive.org error pages, WebOne can show internal error pages that are friendly to retro browsers. They can be enabled by this parameter. Default: **no**.
 * **SecurityProtocols** - possible workaround for SSL/TLS errors. It enables or disables particular security protocols. This setting is based on [SecurityProtocolType Enum](https://docs.microsoft.com/en-us/dotnet/api/system.net.securityprotocoltype?view=netframework-4.8) and can be either a single type or an OR-ed combination of them. Default: unset or **4032** (`4032 = 192 | 768 | 3072`) depending on OS version and MS IE settings.
+* **DefaultHostName** - proxy host's name. It may be either `%HostName%` (default Windows computer name), a MS LAN Manager workgroup/computer name path, a valid IP address or a valid DNS name. By default WebOne is using computer name for calling itself in network things, but UNIX/Linux/BSD clients don't understand Microsoft LAN Manager (Windows 7) computer names. To solve problems with they, enter here a value that can be used by clients to connect to the proxy server. Default: `%HostName%`.
+* **UserAgent** - user-agent string which servers will see on attempts to get something via this proxy. Default: `%Original% WebOne/%WOVer%`.
 
 ## [ForceHttps] list
 WebOne can automatically convert HTTP traffic to HTTPS. But some sites have incorrect redirection from old HTTP to new and secure HTTPS. The example is phantom.sannata.org where (on July, 2019) still used a Meta-Refresh tag to redirect clients which is not a good practice. Those sites (domain names) should be added to the ForceHttps list. It's some looking like [[HSTS]] list in modern browsers so it also can be used for security purposes.
@@ -43,9 +45,14 @@ The section header should contain regular expression mask for detection of "unwa
 
 * **ValidMask** - to simplify RegExp masks after entering the section the URL checks again to contain second RegExp from this parameter. If the URL containing something from it, any processing stops and no redirections occur.
 * **Redirect** - the redirection destination address. May contain masks:
-    * **%URL%** - original URL.
-    * **%UrlNoDomain%** - address of page without protocol and domain name.
-    * **%UrlNoPort%** - address of page without port number.
+    * **%URL%** - original URL (non encoded).
+    * **%UrlNoQuery%** - original URL without ?arguments=
+    * **%UrlHttps%** - original URL with forced HTTPS protocol
+    * **%UrlHttp%** - original URL with forced insecure HTTP protocol
+    * **%Url%** - URL-encoded original URL (https://example.com -> https%3A%2F%2Fexample.com), don't confuse with **%URL%** which is not encoded.
+    * **%ProxyHost%** - proxy host name. May be useful for using of in-proxy converters.
+    * **%ProxyPort%** - proxy working port.
+    * **%Proxy%** - shortcode for **%ProxyHost%:%ProxyPort%** which also may be equal to DefaultHostName setting.
 * **Internal** - the redirection can be hidden from browser. Enable internal redirectons to solve problems if any.
 
 In included default webone.conf this section is used to downgrade JavaScript frameworks used on pages to older versions and to redirect some URLs to their archived copies.
@@ -66,9 +73,14 @@ List of online file format converters that can be used with WebOne. They may be 
 * **IfUrl** - RegExp mask of URLs where the rule should be used.
 * **NotUrl** - RegExp mask of URLs wherу the rule should **not** be used.
 * **Redirect** - URL of a online converter which should make the conversion. May contain masks:
-    * **%URL%** - original URL.
+    * **%URL%** - original URL (non encoded).
+    * **%UrlNoQuery%** - original URL without ?arguments=
+    * **%UrlHttps%** - original URL with forced HTTPS protocol
+    * **%UrlHttp%** - original URL with forced insecure HTTP protocol
+    * **%Url%** - URL-encoded original URL (https://example.com -> https%3A%2F%2Fexample.com), don't confuse with **%URL%** which is not encoded.
     * **%ProxyHost%** - proxy host name. May be useful for using of in-proxy converters.
     * **%ProxyPort%** - proxy working port.
+    * **%Proxy%** - shortcode for **%ProxyHost%:%ProxyPort%** which also may be equal to DefaultHostName setting.
 
 ## [Converters] list
 White list of file format converters that can be used inside WebOne as a equivalent to online converter(s). The converters are local executable files (on Windows - EXE, COM, BAT, CMD and such) that can get 2-4 arguments. Converter entry should contain converter executable file name and masks for all arguments (see below). The default converter is ImageMagick's `convert`, running as `convert %SRC% %ARG1% %DEST% %ARG2%` (`convert.exe SOURCE.EXT -ARGUMENT1 VALUE1 DESTINATION.EXT -ARGUMENT2 VALUE2`).
@@ -79,8 +91,11 @@ The converter entry can contain following masks:
 * **%DEST%** - destination file name
 * or **%DESTEXT%** - destination file extension
 * **%ARG2%** - second argument(s)
+* **%SRCURL%** - source file's URL
 
-If the converter does not know argument by **%DEST%** mask, WebOne thinks that it gives result to STDOUT. E.g. ImageMagick can return _source.ext_ picture converted to _GIF_ format through STDOUT when called as `magick source.ext gif:-`. This is faster that traditional temporary file for conversion result, especially on large files and for video streams.
+If the converter does not know argument by **%DEST%** mask, WebOne thinks that it gives result to STDOUT. E.g. ImageMagick can return _source.ext_ picture converted to _GIF_ format through STDOUT when called as `magick source.ext gif:-`. This is faster that traditional temporary file for conversion result, especially on large files and for video streams. Similar is for **%SRC%** mask, skipping of it meaning that the converter want to get input data via STDIN stream.
+
+If the converter have **%SRCURL%** mask instead of **%SRC%** WebOne will not download the source file, thinking that the converter will download itself. It is useful in some cases like using of Youtube-dl.
 
 All in-proxy converters can be accessed from [FixableType:] sections as URLs in the following formats:
 * `http://proxyhost/!convert/?url=source url&dest=destination extension&type=destination mime type&util=converter.exe`
