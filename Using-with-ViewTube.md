@@ -15,7 +15,7 @@ Video download feature will fetch original files from remote servers.
 
 ## Playback via patched user script
 
-Because Protocol-based playback is very limited and difficult to configure, I have created a fork of ViewTube that can utilize WebOne proxy server just like the proxy is working with elderly browsers. It's called shortly ViewTube+WebOne.
+Because Protocol-based playback is very limited and difficult to configure, I have created a fork of ViewTube that can utilize WebOne proxy server just like the proxy is working with elderly browsers. It's called ViewTube+WebOne.
 
 It is requiring only a browser that can run ViewTube user script (e.g. Firefox 3.5+ with Greasemonkey 0.8+ or Opera 11.64+) and a properly configured proxy server with WebOne running on a separate PC in same network.
 
@@ -23,7 +23,7 @@ First you need to check configuration file of WebOne. It should contain `avconv 
 
 Then you need to have [AVconv](https://libav.org/avconv.html) binaries in folder where WebOne.exe is located. They are provided in full versions of WebOne 0.9.2+. If AVconv is installed and WebOne is configured properly, it's time to start the proxy server and go to old computer.
 
-Install the user script in web-browser. Then choose what you want - to play videos directly via browser (just like in old good Flash Player time) or to download them to PC and watch via offline player. If the computer is too fast to watch at least 240p videos in browser, install VLC Media Player and NPAPI plugin. It is not need for local playback.
+Install the user script in web-browser. Then choose what you want - to play videos directly via browser (just like in old good Flash Player time) or to download them to PC and watch via offline player. If the computer is too fast to watch at least 240p videos in browser, install VLC Media Player and its NPAPI plugin. They are not need for local playback.
 
 Then run the browser and open an YouTube video page. ViewTube (exactly, ViewTube+WebOne) box should appear. Open player settings frame by clicking button with 3 dots.
 
@@ -53,3 +53,5 @@ These settings should be set depending on computer performance and hardware abil
 After setting Proxy Preferences, ViewTube will work as sebaro's original version, but in all places will use converted video and audio streams. So it will be possible to watch converted videos in VLC plugin (Embed video with "**Embed/Object**" and play with/as "**VLC**"), external players launched via **Protocol** (with [original VTP script](http://sebaro.pro/viewtube/)) or even through **download** button and then local player like Windows Media Player 6.4.
 
 If the video doesn't play, see WebOne log for detailed errors. In most cases problems are caused by incorrect configuration of AVconv or by using codecs unsupported by selected container (WebM can contain only VP8+AC3 content, Ogg can contain only Theora+Vorbis, other containers have no known such limitations).
+
+Note that WebOne v0.9.2 have known bug that prevents using Windows Media Player 6-10 plugins and QuickTime 7 plugin with ViewTube (Google detects attempt to download video without watching ads). Only VLC is currently supported.
