@@ -1,9 +1,9 @@
 List of host software, browsers and sites that are tested with WebOne.
 
 # Server operating systems
-WebOne is designed to work in Microsoft .NET Framework v4.6 or newer. Also it can be started on .NET Framework 4.0/4.5.x and all recent Mono (`mono-complete`) versions too, but any .NET versions before 4.6.0 have very bad support for TLS cryptography and are not fully compatible with WebOne. So you must have .NET Framework v4.6 or newer been installed to have troubleless working.
+WebOne is designed to work in Microsoft .NET Framework v4.6 or newer. Also it can be started on .NET Framework 4.0/4.5.x and all recent Mono (`mono-complete`) versions too, but any .NET versions before 4.6.0 have very bad support for TLS cryptography and are not fully compatible with WebOne. So you must have .NET Framework v4.6 or newer been installed to have troubleless working (and at least Windows 7/2008R2 SP1 system with security updates).
 
-The recommended platform for WebOne is Windows 7/2008R2 SP1 or newer with .NET Framework 4.6.0 or newer. Antivirus software may slow down the proxy (due to traffic scanning) and may be disabled by hand to enlarge speed of WebOne.
+The recommended platform for WebOne is Windows 10. Antivirus software may slow down the proxy (due to traffic scanning) and may be disabled by hand to enlarge speed of WebOne.
 
 |OS|Framework|Notes|
 |---|---|---|
@@ -40,11 +40,13 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Win98 WebFolders|IE 5.00|Perfect|Office 2000's "Web Folders" have no problems|
 |Win2k WebFolders|IE 5.01 SP4|Usable|Read-only access to English-named files, some errors on Russian-named files|
 |WinXP WebFolders|IE 6.0 RTM|Usable|Read-only access|
+|Opera|11.64|Perfect|
+|Opera|12.02|Perfect|
 |Opera|12.18|Usable|User must turn off HSTS after installing Opera because it's not fully disableable|
 |Opera|9.64|Good|FTP, Gopher servers are not accessible|
 |Netscape|3.04 Gold|Perfect|Working without problems|
 |Netscape|4.75|Good|Sometimes loses connection (may be a VM or firewall bug)|
-|Mozilla|0.9.9|Good|PAC don't work with Linux, `Tinderbox` & `What's related` also not working|
+|Mozilla|0.9.9|Good|PAC don't work with Linux, `Tinderbox` & `What's related` also not working (with v0.9.1)|
 |Mozilla|1.0|Perfect||
 |Mozilla|1.7|Perfect||
 |Firefox|1.5|Perfect||
@@ -52,9 +54,10 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Firefox|3.6.0-yandex|Perfect||
 |Firefox CE|3.6.28 20171107|Perfect||
 |K-Meleon|75.1|Perfect|Most of sites are opening & working|
-|Galeon|1.2.0|Good|PAC does not work|
+|Galeon|1.2.0|Good|PAC does not work (with v0.9.1)|
 |Telnet|Any|Good||
 |DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content (Win95B/i09_1251 russificators).|
+|Google Chrome|79|Tested|Can play videos via HTML5 + Viewtube-Webone userscript|
 
 
 # Website compatibility
@@ -69,3 +72,4 @@ Name|URL|Browser|WebOne version|Notes|
 |VKontakte|http://m.vk.com|Any|0.9.1|Cannot log in, server refuses valid username/passwords.|
 |Google Maps|http://maps.google.com:443|Any|Any|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|Any|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
+|Polygon of ghosts|http://www.phantom.sannata.org|Any|Any|With Win7 need to install updates (at least KB2992611).|
