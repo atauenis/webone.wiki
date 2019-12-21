@@ -52,6 +52,6 @@ These settings should be set depending on computer performance and hardware abil
 
 After setting Proxy Preferences, ViewTube will work as sebaro's original version, but in all places will use converted video and audio streams. So it will be possible to watch converted videos in VLC plugin (Embed video with "**Embed/Object**" and play with/as "**VLC**"), external players launched via **Protocol** (with [original VTP script](http://sebaro.pro/viewtube/)) or even through **download** button and then local player like Windows Media Player 6.4.
 
-If the video doesn't play, see WebOne log for detailed errors. In most cases problems are caused by incorrect configuration of AVconv or by using codecs unsupported by selected container (WebM can contain only VP8+AC3 content, Ogg can contain only Theora+Vorbis, other containers have no known such limitations).
+If the video doesn't play, see WebOne log for detailed errors. In most cases problems are caused by incorrect configuration of AVconv or by using codecs unsupported by selected container (WebM can contain only VP8/VP9 plus Vorbis/Opus content, Ogg can contain only Theora+Vorbis, other containers have no known such limitations).
 
-Note that WebOne v0.9.2 have known bug that prevents using Windows Media Player 6-10 plugins and QuickTime 7 plugin with ViewTube (Google detects attempt to download video without watching ads). Only VLC is currently supported.
+Note that WebOne v0.9.2 have known bug that prevents using Windows Media Player 6-10 plugins and QuickTime 7 plugin with ViewTube (Google detects attempt to download video without watching ads). VLC is currently only tested and supported plugin.
