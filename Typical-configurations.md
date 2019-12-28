@@ -46,6 +46,7 @@ Version|Year|UTF8|WebP|PNG|jQuery|Bootstrap|Notes
 7/8    |2006| Yes| No |Yes|1.9.1 |  2.3.1  |
 
 ## Available patch rules
+If the browser...
 ### Don't know UTF-8
 WebOne should convert Unicode-encoded content to older code page.
 ```
