@@ -4,6 +4,7 @@ Welcome to the WebOne wiki!
 * [[Overview of WebOne]]
 * [[Compatibility list]]
 * [[Configuration file]] (webone.conf)
+* [Typical webone.conf configurations](https://github.com/atauenis/webone/wiki/Typical-configurations)
 * Dead links and [[Wayback Machine]]
 * [[JavaScript frameworks]]
 * [[JavaScript patches]]
