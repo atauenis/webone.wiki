@@ -9,7 +9,7 @@ Comments must begin with "`;`" and starts only from the start of the line. Extra
 
 If any parameter is not written in real configuration file or the file cannot be loaded, default values are used. All lists are empty by default.
 
-_The article has been written for WebOne version 0.9.2.0._
+_The article has been written for WebOne version 0.9.3.0._
 
 ## [Server] options
 The section configures common proxy server settings.
