@@ -32,7 +32,7 @@ Version|Year|UTF8|WebP|PNG|jQuery|Bootstrap|Notes
 ### DosLynx
 Version|Year|UTF8|WebP|PNG|jQuery|Bootstrap|Notes
 -------|----|----|----|---|------|---------|-----
-0.43b  |2012| No | No |No |  No  |    No   |[[#Don't know Microsoft computer name]]
+0.43b  |2012| No | No |No |  No  |    No   |[Don't know Microsoft computer name](https://github.com/atauenis/webone/wiki/Typical-configurations#dont-know-microsoft-computer-name)
 
 ### Microsoft Internet Explorer
 Version|Year|UTF8|WebP|PNG|jQuery|Bootstrap|Notes
