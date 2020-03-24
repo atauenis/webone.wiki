@@ -35,3 +35,13 @@ For some content patches it's need to replace entire JS or CSS file with a own s
 
 ## File format converting
 Because older browsers cannot correctly display pictures in WebP and PNG formats, WebOne can convert them to acceptable [[picture formats]] like GIF or even XBM. This feature also can be used to convert video files, if the Proxy is running on a fast modern machine with fast Internet connection. See more in [configuration manual](https://github.com/atauenis/webone/wiki/Configuration-file#fixabletype-lists).
+
+# Plans on future
+The project is actively developing. I'm planning to add these features in future builds:
+
+* Support for running on Linux and macOS.
+* Cache and log (sniffer) for debugging purposes.
+* HTTP2 support.
+* Support for CONNECT method.
+* CERN FTP proxy and FTP passive-to-active gateway.
+* De-TLS-ization of other common protocols like POP3, IMAP, SMTP.
