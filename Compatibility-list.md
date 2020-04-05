@@ -22,6 +22,8 @@ The recommended platform for WebOne is Windows 10. Antivirus software may slow d
 
 *-On all Windows-based systems it's need to allow inbound traffic on port 80 (or other used) for `system` process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel).
 
+**Breaking news:** WebOne 0.10.0 will use .NET Core 3.1 instead of .NET Framework 4. So support for Windows XP/2003/Vista will be dropped in favor of good Linux/macOS X [support](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md). The current latest stable version, 0.9.3, is last that can be run on Windows before 7 SP1.
+
 # Browser compatibility
 
 All browsers that support HTTP Proxy servers are supported to be used with WebOne. Known problems and workarounds are below (excluding old known browsers limitations):
