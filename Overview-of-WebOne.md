@@ -41,7 +41,6 @@ The project is actively developing. I'm planning to add these features in future
 
 * Support for running on Linux and macOS.
 * Cache and log (sniffer) for debugging purposes.
-* HTTP2 support.
-* Support for CONNECT method.
+* Transliteration support (for non-localizable browsers).
 * CERN FTP proxy and FTP passive-to-active gateway.
 * De-TLS-ization of other common protocols like POP3, IMAP, SMTP.
