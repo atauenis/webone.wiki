@@ -3,6 +3,8 @@ List of host software, browsers and sites that are tested with WebOne.
 # Server operating systems
 WebOne is designed to work in Microsoft .NET Framework v4.6 or newer. Also it can be started on .NET Framework 4.0/4.5.x and all recent Mono (`mono-complete`) versions too, but any .NET versions before 4.6.0 have very bad support for TLS cryptography and are not fully compatible with WebOne. So you must have .NET Framework v4.6 or newer been installed to have troubleless working (and at least Windows 7/2008R2 SP1 system with security updates).
 
+**Breaking news:** WebOne 0.10.0 will use .NET Core 3.1 instead of .NET Framework 4. So support for Windows XP/2003/Vista will be dropped in favor of good Linux/macOS X [support](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md). The current latest stable version, 0.9.3, is last that can be run on Windows before 7 SP1.
+
 The recommended platform for WebOne is Windows 10. Antivirus software may slow down the proxy (due to traffic scanning) and may be disabled by hand to enlarge speed of WebOne.
 
 |OS|Framework|Notes|
@@ -22,23 +24,21 @@ The recommended platform for WebOne is Windows 10. Antivirus software may slow d
 
 *-On all Windows-based systems it's need to allow inbound traffic on port 80 (or other used) for `system` process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel).
 
-**Breaking news:** WebOne 0.10.0 will use .NET Core 3.1 instead of .NET Framework 4. So support for Windows XP/2003/Vista will be dropped in favor of good Linux/macOS X [support](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md). The current latest stable version, 0.9.3, is last that can be run on Windows before 7 SP1.
-
 # Browser compatibility
 
 All browsers that support HTTP Proxy servers are supported to be used with WebOne. Known problems and workarounds are below (excluding old known browsers limitations):
 
 |Browser|Version|Score|Notes
 |---|---|---|---|
-|MS IE|1.5|Good|FTP, Gopher servers are not accessible|
-|MS IE|2.0|Good|FTP, Gopher servers are not accessible|
+|MS IE|1.5|Good|No FTP, Gopher; Don't know proxy authentication|
+|MS IE|2.0|Good|No FTP, Gopher|
 |MS IE|3.0|Perfect||
-|MS IE|4.0|Good|Active Channels still are dead|
+|MS IE|4.0|Good||
 |MS IE|5.x|Perfect|Write in `%windir%/system32/drivers/etc/hosts` file `192.168.x.y wpad` line to enable automatic detection of proxy in IE 5+.|
-|MS IE|6.0|Perfect||
-|MS IE|6.0 SP1|Perfect||
-|MS IE|6.0 SV1|Perfect||
-|MS IE|8.0|Okay||
+|MS IE|6.0|Perfect|--//--|
+|MS IE|6.0 SP1|Perfect|--//--|
+|MS IE|6.0 SV1|Perfect|--//--|
+|MS IE|8.0|Perfect|--//--|
 |Win98 WebFolders|IE 5.00|Perfect|Office 2000's "Web Folders" have no problems|
 |Win2k WebFolders|IE 5.01 SP4|Usable|Read-only access to English-named files, some errors on Russian-named files|
 |WinXP WebFolders|IE 6.0 RTM|Usable|Read-only access|
@@ -48,7 +48,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Opera|9.64|Good|FTP, Gopher servers are not accessible|
 |Netscape|3.04 Gold|Perfect|Working without problems|
 |Netscape|4.75|Good|Sometimes loses connection (may be a VM or firewall bug)|
-|Mozilla|0.9.9|Good|PAC don't work with Linux, `Tinderbox` & `What's related` also not working (with v0.9.1)|
+|Mozilla|0.9.9|Perfect||
 |Mozilla|1.0|Perfect||
 |Mozilla|1.7|Perfect||
 |Firefox|1.5|Perfect||
@@ -56,7 +56,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Firefox|3.6.0-yandex|Perfect||
 |Firefox CE|3.6.28 20171107|Perfect||
 |K-Meleon|75.1|Perfect|Most of sites are opening & working|
-|Galeon|1.2.0|Good|PAC does not work (with v0.9.1)|
+|Galeon|1.2.0|Perfect||
 |Telnet|Any|Good||
 |DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content (Win95B/i09_1251 russificators).|
 |Google Chrome|79|Tested|Can play videos via HTML5 + Viewtube-Webone userscript|
@@ -72,6 +72,8 @@ Name|URL|Browser|WebOne version|Notes|
 |Insane Pictures|http://ipic.su|Any|0.9.0|Refuses image uploading. **Fixed in 0.9.1.**|
 |Old-DOS|http://old-dos.ru|IE 3|0.9.0|Can't download archives (TrustFailure). **Fixed in 0.9.1.**|
 |VKontakte|http://m.vk.com|Any|0.9.1|Cannot log in, server refuses valid username/passwords.|
+|VKontakte|http://m.vk.com|FF 1.0|0.10a1|Endless reload.|
 |Google Maps|http://maps.google.com:443|Any|Any|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|Any|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Any|Any|With Win7 need to install updates (at least KB2992611).|
+|The Drudge Report 2020| http://www.drudgereport.com|IE 3/Netscape 3|0.9.3|Set `UserAgent=Mozilla/4.75 [en] (Windows NT 5.0; U)` to get away `error 1010` message.|
