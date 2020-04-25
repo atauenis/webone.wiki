@@ -43,9 +43,9 @@ At the time of writing of this article, installation of .NET Core 3.1 on latest 
 1. First go to [.Net Core Downloads](https://dotnet.microsoft.com/download/dotnet-core/3.1) and look for the Linux x64 Binaries of Runtime. Then download the tar.gz archive with it.
 2. Unpack binaries.
 ```
-$ mkdir -p $HOME/dotnet && tar zxf dotnet-sdk-3.1.201-linux-x64.tar.gz -C $HOME/dotnet
+$ mkdir -p $HOME/dotnet && tar zxf dotnet-runtime-3.1.3-linux-x64.tar.gz -C $HOME/dotnet
 ```
-Note that the listed version 3.1.201 may be some different that your.
+Note that the listed version 3.1.3 may be some different that your.
 3. Add to `~/.bashrc` these lines:
 ```
 $ export DOTNET_ROOT=$HOME/dotnet
