@@ -1,28 +1,11 @@
 List of host software, browsers and sites that are tested with WebOne.
 
 # Server operating systems
-WebOne is designed to work in Microsoft .NET Framework v4.6 or newer. Also it can be started on .NET Framework 4.0/4.5.x and all recent Mono (`mono-complete`) versions too, but any .NET versions before 4.6.0 have very bad support for TLS cryptography and are not fully compatible with WebOne. So you must have .NET Framework v4.6 or newer been installed to have troubleless working (and at least Windows 7/2008R2 SP1 system with security updates).
+WebOne since version 0.10 is designed to work in Microsoft .NET Core Runtime v3.1. So it is compatible with [all systems](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md) which can run the Runtime. Older versions of WebOne like 0.9.3 are designed for .NET Framework 4.x, and runs in WinXP SP3+/2003 SP2+ (but without TLS security updates, which are available only for Win7+, cannot work with some sites).
 
-**Breaking news:** WebOne 0.10.0 will use .NET Core 3.1 instead of .NET Framework 4. So support for Windows XP/2003/Vista will be dropped in favor of good Linux/macOS X [support](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md). The current latest stable version, 0.9.3, is last that can be run on Windows before 7 SP1.
+The recommended platforms for WebOne are Windows 10 and Ubuntu 18.04 LTS. Antivirus software may slow down the proxy (due to traffic scanning) and may be disabled by hand to enlarge speed of WebOne.
 
-The recommended platform for WebOne is Windows 10. Antivirus software may slow down the proxy (due to traffic scanning) and may be disabled by hand to enlarge speed of WebOne.
-
-|OS|Framework|Notes|
-|---|---|---|
-|Win7 SP1|.NET 4.6.1|Working perfectly*|
-|Win10 1507|.NET 4.6.0|Working perfectly*|
-|Win10 1607|.NET 4.6.2|Working perfectly*|
-|Win10 1903|.NET 4.8.0|Working perfectly*|
-|Win8.1|.NET 4.7.2|Working perfectly*|
-|Win8.1|.NET 4.5.1|No access to SSL sites (too old .NET)*|
-|Win7 SP1|.NET 4.0.0|No access to SSL sites (too old .NET)*|
-|WinXP SP3|.NET 4.0.0|No access to SSL sites. Executable file is edited by hand to run on NT <6.0|
-|WinPOS 2009|.NET 4.0.0|Can't run, requires .NET 4.6. Probably need to tweak .NET to make it like XP Pro|
-|Ubuntu 18.04|Mono 4.6.2.7|No access to SSL sites|
-|Debian 9|Mono 3.2.8|No access to SSL sites|
-|Linux|mono-runtime|Can't run; use mono-complete package|
-
-*-On all Windows-based systems it's need to allow inbound traffic on port 80 (or other used) for `system` process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel).
+On all Windows-based systems it's need to allow inbound traffic on port 80 (or other used) for `system` process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel).
 
 # Browser compatibility
 
