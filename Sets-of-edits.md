@@ -31,6 +31,7 @@ IgnoreUrl=2.3.1
 ;Will fire on:
 ; http://maxcdn.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js
 ; http://maxcdn.bootstrapcdn.com/bootstrap/4.5.6/js/bootstrap.min.js
+; http://maxcdn.bootstrapcdn.com/bootstrap/1.0.0/js/bootstrap.min.js
 ;But not on:
 ; http://maxcdn.bootstrapcdn.com/bootstrap/2.3.1/js/bootstrap.min.js
 ```
@@ -89,7 +90,7 @@ AddResponseHeader=Content-Type: image/gif
 _Added in v0.10.0._
 
 ### AddConvertDest, AddConvertArg1, AddConvertArg2
-See below. _All were added in v0.10.0._
+See above. _All were added in v0.10.0._
 
 ### AddFind, AddReplace
 Add these rules to apply edits to text part of responses. E.g. replace too modern JavaScript functions to their older equivalents, hide inline scripts, edit CSS on fly.
