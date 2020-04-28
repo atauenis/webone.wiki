@@ -7,6 +7,8 @@ The values of parameters (or options) can be a text, numbers or Boolean values. 
 
 Comments must begin with "`;`" and starts only from the start of the line. Extra spaces everywhere are not allowed. Parameters must be written as `parameter=value`, not as `parameter = value` (with spaces).
 
+The file is case sensitive, so be aware on all parameter names and values.
+
 If any parameter is not written in real configuration file or if the file cannot be loaded, default values are used. All lists are empty by default.
 
 _The article has been written for WebOne version 0.10.0.0._
@@ -78,7 +80,8 @@ The section name containing Regular Expression mask and capture groups used to f
 Tip: Use RegExp debuggers to create excellent masks and shorten time of Content Patch developing. I'm recommending [RegExr](https://regexr.com/) ([Flash](http://www.regexr.com/v1/WWWRegExr.swf)) and [Regular Expressions 101](https://regex101.com/).
 
 ## [FixableType:] lists
-**Obsolete since v0.10.0. Please use Sets of edits with `OnContentType` detection rule and `AddRedirect` edit rule(s).**
+**Obsolete since v0.10.0. Please use Sets of edits with `OnContentType` detection rule and `AddRedirect` edit rule or Sets of edits with `OnContentType` detection rule and `AddConvert` edit rules. The second way (seamless mode) is better. The first is a equivalent to [FixableType:], but have may cause some problems with CAPTCHAs and some servers.**
+
 List of online file format converters that can be used with WebOne. They may be used, for example, to convert WebP graphics to GIF. The proxy server will redirect client on any attempt to download a file with MIME type from name of the section.
 
 * **IfUrl** - RegExp mask of URLs where the rule should be used.
@@ -117,6 +120,14 @@ All in-proxy converters can be accessed via special Edit rules (AddConvert+AddCo
 By default the `dest="xbm"`, `type="image/xbitmap"` and `util="convert"`. This meaning that a short call like `http://proxyhost/!convert/?url=source url` will produce a X Bitmap file by ImageMagick.
 
 Because any converter is an application, to be used in WebOne it must be listed in the [Converters] list for security purposes. Unlisted (disallowed) applications will not run at all.
+
+
+## [Translit] section
+Some browsers cannot display anything other than English letters (Code Page 437 or something). To add ability to display non-English content in such browsers, WebOne can change (transliterate) non-English letters to their equivalents from Latin alphabet. E.g. Cyrillic "Д" to Latin "D" or Greek "Σ" to Latin "S".
+
+To enable transliteration, add a [Translit] section to configuration file. It should contain original letter on left, then a "=" character, and then the latin letter (or letters) on the right. E.g. "Д=D". Note that the section is case sensitive, so д/Д and d/D are different letters.
+
+To solve problems with encodings, the configuration file should be saved in UTF-8 encoding and have `OutputEncoding` option set to anything other than `AsIs`.
 
 
 ***
