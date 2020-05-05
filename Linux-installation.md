@@ -26,7 +26,6 @@ So for full work of WebOne there are need only 3 packages (and all of their depe
 1. Download DEB package of WebOne.
 2. Install .NET Core Runtime:
    ```
-   $ cd place_of_archive_from_github
    $ wget http://packages.microsoft.com/config/ubuntu/18.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt-get update
@@ -97,7 +96,7 @@ WebOne [should](https://github.com/dotnet/core/blob/master/samples/RaspberryPiIn
 For Raspbian 10 try to use `WebOne.version.linux-arm.deb` package, for latest Pidoras try `WebOne.version.linux-arm.rpm`.
 
 ## Manual run
-To use Windows builds of WebOne on Linux or macOS, it is possible to run them even if there are no "WebOne" executable file:
+To use Windows builds of WebOne on Linux or macOS, it is possible to run them even if there are no native executable file:
 ```
 $ sudo dotnet WebOne.dll
 ```
