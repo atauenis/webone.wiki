@@ -25,28 +25,28 @@ So for full work of WebOne there are need only 3 packages (and all of their depe
 ## Install on Ubuntu 18.04 LTS (Bionic)
 1. Download DEB package of WebOne.
 2. Install .NET Core Runtime:
-```
-$ cd place_of_archive_from_github
-$ wget http://packages.microsoft.com/config/ubuntu/18.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
-$ sudo dpkg -i packages-microsoft-prod.deb
-$ sudo apt-get update
-$ sudo apt-get install dotnet-runtime-3.1
-```
+   ```
+   $ cd place_of_archive_from_github
+   $ wget http://packages.microsoft.com/config/ubuntu/18.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+   $ sudo dpkg -i packages-microsoft-prod.deb
+   $ sudo apt-get update
+   $ sudo apt-get install dotnet-runtime-3.1
+   ```
 3. Install WebOne:
-```
-$ sudo dpkg -i WebOne.VER.linux-ARCH.deb
-```
+   ```
+   $ sudo dpkg -i WebOne.VER.linux-ARCH.deb
+   ```
 4. Set configuration in `/etc/WebOne/webone.conf` file as you want.
 5. Run the proxy server.
-```
-$ WebOne
-or
-$ sudo WebOne
-or
-$ WebOne 8080
-or
-$ WebOne /home/test/myproxyconfig.conf
-```
+   ```
+   $ WebOne
+   or
+   $ sudo WebOne
+   or
+   $ WebOne 8080
+   or
+   $ WebOne /home/test/myproxyconfig.conf
+   ```
 
 Root rights are need only if the port number is less than 1024. By default it is 80, so to run WebOne with user rights, change `Port=80` to another in the configuration file or command line arguments.
 
@@ -57,22 +57,25 @@ At the time of writing of this article, installation of .NET Core 3.1 on latest 
 
 1. First go to [.Net Core Downloads](https://dotnet.microsoft.com/download/dotnet-core/3.1) and look for Linux x64 binaries of the Runtime. Then download the tar.gz archive with it.
 2. Unpack binaries:
-```
-$ mkdir -p $HOME/dotnet && tar zxf dotnet-runtime-3.1.3-linux-x64.tar.gz -C $HOME/dotnet
-```
-Note that the listed version 3.1.3 may be some different that your.
+   ```
+   $ mkdir -p $HOME/dotnet && tar zxf dotnet-runtime-3.1.3-linux-x64.tar.gz -C $HOME/dotnet
+   ```
+   Note that the listed version 3.1.3 may be some different than your.
+
 3. Add to `~/.bashrc` these lines:
-```
-$ export DOTNET_ROOT=$HOME/dotnet
-$ export PATH=$PATH:$HOME/dotnet
-```
+   ```
+   $ export DOTNET_ROOT=$HOME/dotnet
+   $ export PATH=$PATH:$HOME/dotnet
+   ```
 4. Download WebOne binaries for Windows.
 5. Unpack them.
 6. Configure and run WebOne:
-```
-$ nano webone.conf
-$ sudo dotnet WebOne.dll
-```
+   ```
+   $ nano webone.conf
+   $ dotnet WebOne.dll
+           or
+   $ sudo dotnet WebOne.dll
+   ```
 
 These steps also can be used on all 32-bit Debian/Ubuntu systems.
 
