@@ -4,6 +4,8 @@ WebOne can make all corrections to make particular websites (services) usable in
 
 The Set of edits can contain detection rules (determining when the Set should be used) and edition rules (what should be edited to make the web site usable in particular browser).
 
+Most of rules are using [Regular Expressions](https://en.wikipedia.org/wiki/Regular_expression) (RegExp/RegEx). See WWW, books and magazines for more details about RegEx match masks, capture groups and replacement masks.
+
 ## Detection rules
 The section title contains first (or single) URL regular expression mask determining on which URLs the Set should be used.
 
