@@ -53,6 +53,19 @@ It is possible to run the Set only on replies with particular response code. It 
 
 _Added in v0.10.0._
 
+### OnHeader
+Sometimes it is need to run the Set only when the client sends particular request header. E.g. only for browsers which sending concrete User-Agent string. For those cases there is OnHeader rule. Example:
+```
+OnHeader=User-Agent: Mozilla/0
+OnHeader=User-Agent: Mozilla/1
+OnHeader=User-Agent: Mozilla/2
+OnHeader=User-Agent: Mozilla/3
+
+; set with these rules will apply only to traffic with old web browsers like Netscape 3.0
+; because it sends "User-Agent: Mozilla/3.04Gold (WinNT; U)" header to every request.
+```
+_Added in v0.10.1._
+
 ## Editing rules
 If the Set is applicable for current HTTP request/response, all of Set's editing rules will be applied to the operation.
 
