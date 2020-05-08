@@ -25,6 +25,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Win98 WebFolders|IE 5.00|Perfect|Office 2000's "Web Folders" have no problems|
 |Win2k WebFolders|IE 5.01 SP4|Usable|Read-only access to English-named files, some errors on Russian-named files|
 |WinXP WebFolders|IE 6.0 RTM|Usable|Read-only access|
+|Opera|3.51|Good|Requires transliteration on Russian pages & WinNT 3.51|
 |Opera|11.64|Perfect|
 |Opera|12.02|Perfect|
 |Opera|12.18|Usable|User must turn off HSTS after installing Opera because it's not fully disableable|
@@ -41,7 +42,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |K-Meleon|75.1|Perfect|Most of sites are opening & working|
 |Galeon|1.2.0|Perfect||
 |Telnet|Any|Good||
-|DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content (Win95B/i09_1251 russificators).|
+|DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content (Win95B/i09_1251 russificators). Use transliteration|
 |Google Chrome|79|Tested|Can play videos via HTML5 + Viewtube-Webone userscript|
 
 
@@ -58,5 +59,5 @@ Name|URL|Browser|WebOne version|Notes|
 |VKontakte|http://m.vk.com|FF 1.0|0.10a1|Endless reload.|
 |Google Maps|http://maps.google.com:443|Any|Any|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|Any|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
-|Polygon of ghosts|http://www.phantom.sannata.org|Any|Any|With Win7 need to install updates (at least KB2992611).|
+|Polygon of ghosts|http://www.phantom.sannata.org|Any|Any|Win7 server must have updates (at least KB2992611).|
 |The Drudge Report 2020| http://www.drudgereport.com|IE 3/Netscape 3|0.9.3|Set `UserAgent=Mozilla/4.75 [en] (Windows NT 5.0; U)` to get away `error 1010` message.|
