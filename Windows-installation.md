@@ -1,6 +1,6 @@
 There are official builds of WebOne for Microsoft Windows.
 
-_Currently (for v0.10.1) only 32-bit builds of WebOne are provided for Windows. 64-bit and ARM (WinIOT) builds for Windows will be released later. However, 64-bit systems can use 32-bit builds as well._
+_Currently (for v0.10.1) only 32-bit builds of WebOne are provided for Windows. 64-bit and ARM builds for Windows will be released later. However, 64-bit systems can use 32-bit builds as well._
 
 ## Prerequisites
 WebOne Proxy Server requires an supported version of Windows (32 or 64 bit) and .NET Core Runtime 3.1.
@@ -13,13 +13,13 @@ The server host operating system can be:
 * Windows 10 1607+ or Windows Server 2019+ (_recommended version_).
 * Or [Linux](https://github.com/atauenis/webone/wiki/Linux-installation)/[macOS](https://github.com/atauenis/webone/wiki/MacOS-X-installation). See corresponding Wiki pages about them.
 
-*-Probably if all web sites can be opened correctly in Internet Explorer 11, all required updates are already installed.
+__*__ - Probably if all web sites can be opened correctly in Internet Explorer 11, all required updates are already installed.
 
-Even if the OS version is supported, there is **[Microsoft .NET Core Runtime 3.1](https://dotnet.microsoft.com/download/dotnet-core/3.1)** must be installed. It must be a console or desktop version, not for ASP.NET.
+Even if the OS version is supported, there is **[Microsoft .NET Core Runtime 3.1](https://dotnet.microsoft.com/download/dotnet-core/3.1)** must be installed. It must be a console or desktop version, not for ASP.NET Core.
 
 At time of writing of this article, the latest version of Runtime is 3.1.4:
 * For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.4-windows-x86-installer .
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.4-windows-x64-installer .
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.4-windows-x64-installer (_see note above!_) .
 * For **ARM** (Windows IoT Core) the Runtime should have ARM32 architecture: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.4-windows-arm32-binaries (_see note above!_).
 
 ## Installing
