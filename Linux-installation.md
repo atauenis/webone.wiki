@@ -1,6 +1,6 @@
 WebOne since version 0.10 can work on Linux servers. It is supporting all distrubutions that can run [.NET Core 3.1](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md).
 
-The project is providing some experimental packages for Debian/Ubuntu (.deb) and CentOS/Fedora (.rpm) for amd64/armhf architectures. Windows binaries provided in [release archive](https://github.com/atauenis/webone/releases) are built for i386, but also can be started through .NET Core on Linux i386/amd64.
+The project is providing some experimental packages for Debian/Ubuntu (.deb) and Fedora/CentOS (.rpm) for amd64 and armhf architectures. Windows binaries provided in [release archive](https://github.com/atauenis/webone/releases) also can be started through .NET Core on Linux.
 
 ## Common things
 WebOne configuration file can be in few places: `./webone.conf`, `installation_dir/webone.conf`, `~/.config/WebOne/webone.conf` or `/etc/WebOne/webone.conf`. By default it is in the last directory (like does Apache, logrotate and other similar apps).
@@ -17,12 +17,13 @@ It will be used in Proxy Auto Configuration script and in all redirects to in-pr
 
 ## List of required packages
 Basically, WebOne requiring only one package to be installed. It is `dotnet-runtime-3.1` from Microsoft repository. But file format converting is using external software:
-* image file converting (_convert_): `imagemagick-6.q16` (OR`graphicsmagick-imagemagick-compat`)
-* audio and video converting (_ffmpeg_): `ffmpeg` (OR `avconv` with a symlink to `ffmpeg`)
+* image file converting (`convert`): ImageMagick
+* audio and video converting (`ffmpeg`): FFmpeg (OR AVconv with a symlink to `ffmpeg`)
 
 So for full work of WebOne there are need only 3 packages (and all of their dependentions).
 
-## Install on Ubuntu 18.04 LTS (Bionic)
+## Install on Ubuntu, Debian
+There are DEB packages for Ubuntu 16.04 LTS (Xenial), 18.04 LTS (Bionic), 20.04 LTS (Focal) and Debian 9 (stretch), 10 (buster). They also should work with forks of these distributions (like Linux Mint or Kali).
 1. Download DEB package of WebOne.
 2. Install .NET Core Runtime:
    ```
@@ -31,6 +32,7 @@ So for full work of WebOne there are need only 3 packages (and all of their depe
    $ sudo apt-get update
    $ sudo apt-get install dotnet-runtime-3.1
    ```
+   For other versions of Ubuntu or Debian, change `ubuntu/18.04` to your distribution name and version.
 3. Install WebOne:
    ```
    $ sudo dpkg -i WebOne.VER.linux-ARCH.deb
@@ -51,8 +53,39 @@ Root rights are need only if the port number is less than 1024. By default it is
 
 Running WebOne as a daemon (service) is not currently implemented. However, on attempt to remove or update WebOne from package, all running instances will be automatically killed. Yes, WebOne can be launched multiple times on different ports.
 
-## Install on Ubuntu 20.04 LTS (Focal)
-At the time of writing of this article, installation of .NET Core 3.1 on latest Ubuntu release is a little difficult. Microsoft Corp. were not provided `dotnet-runtime-3.1` package for Ubuntu 20.04 and a .deb provided for Ubuntu 18.xx/19.xx doesn't installing on 20.04. But the real compatibility is not broken, and .NET Core still can be used with Ubuntu Focal.
+## Install on Fedora
+**Important note**. WebOne project has provided **untested** RPM packages of version 0.10.1. However, they cannot be installed due to [bug #11](https://github.com/atauenis/webone/issues/11), which was found after release. These packages have problems in list of depends. Corrected packages will be provided with WebOne 0.10.2 when it will be released.
+
+There is no way to install WebOne **0.10.1** to Fedora system using RPM. Unpack it via xarchiver/file-roller/etc and run from directory. When WebOne **0.10.2** will be released, use this method:
+
+1. Add RpmFusion repository to your OS:
+   ```
+   $ sudo dnf -y install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
+   $ sudo dnf -y install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+   ```
+2. Install WebOne:
+   ```
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.10.2/WebOne.0.10.2.linux-x64.rpm
+   ```
+   All depends will be installed automatically. Version `0.10.2` can be replaced with other versions.
+3. Set configuration in `/etc/WebOne/webone.conf` file as you want.
+4. Run the proxy server.
+   ```
+   $ WebOne
+   or
+   $ sudo WebOne
+   or
+   $ WebOne 8080
+   or
+   $ WebOne /home/test/myproxyconfig.conf
+   ```
+
+If a removal will be need, uninstall the package and remove `/etc/WebOne/webone.conf` by hand.
+
+Probably these steps can be used with CentOS/RHEL 7+ too.
+
+## Install manually
+Some distributions (like Ubuntu 20.04 LTS in few months after release) have no available packages for Microsoft .NET Core Runtime. However, WebOne still can be run on them.
 
 1. First go to [.Net Core Downloads](https://dotnet.microsoft.com/download/dotnet-core/3.1) and look for Linux x64 binaries of the Runtime. Then download the tar.gz archive with it.
 2. Unpack binaries:
@@ -66,8 +99,8 @@ At the time of writing of this article, installation of .NET Core 3.1 on latest 
    $ export DOTNET_ROOT=$HOME/dotnet
    $ export PATH=$PATH:$HOME/dotnet
    ```
-4. Download WebOne binaries for Windows.
-5. Unpack them.
+4. Download WebOne packages for same-architecture Linux or Windows.
+5. Unpack them by hand.
 6. Configure and run WebOne:
    ```
    $ nano webone.conf
@@ -76,7 +109,7 @@ At the time of writing of this article, installation of .NET Core 3.1 on latest 
    $ sudo dotnet WebOne.dll
    ```
 
-These steps also can be used on all 32-bit Debian/Ubuntu systems.
+These steps also can be used on all 32-bit GNU/Linux systems (if use 32-bit Runtime).
 
 ## Install on other distributions
 Steps for installing on other distributions are similar to Ubuntu, but it is better to follow Microsoft recommendations: 
@@ -87,8 +120,6 @@ Steps for installing on other distributions are similar to Ubuntu, but it is bet
 * https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-rhel8
 * https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-opensuse15
 * https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-sles15
-
-The WebOne project is providing __untested__ RPM packages. They probably should install on all latest rpm-distributions like CentOS/Fedora/RHEL. If they aren't installing, try steps for Ubuntu 20.04 and file a bug report in [Issues](https://github.com/atauenis/webone/issues).
 
 ## Install on ARM devices
 WebOne [should](https://github.com/dotnet/core/blob/master/samples/RaspberryPiInstructions.md) also run on all Linux ARM devices like Raspberry Pi. Currently there are no reports about successful or non-successful starts on ARM.
