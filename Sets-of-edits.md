@@ -24,6 +24,8 @@ OnUrl=jquery2.js
 ```
 _Added in v0.10.0._
 
+**Hint**: when the Set should apply on all URLs, use `[Edit:.*]` title or its shortcut _(added in v0.10.2)_: `[Edit]`.
+
 ### IgnoreUrl
 If the OnUrl masks (or the mask in the title) is not so quite detailed, you may add similar masks that will determine URL black list. Example:
 ```
@@ -37,7 +39,7 @@ IgnoreUrl=2.3.1
 ;But not on:
 ; http://maxcdn.bootstrapcdn.com/bootstrap/2.3.1/js/bootstrap.min.js
 ```
-Hint: Add `IgnoreUrl=webdav` rule in every set to disable them on WebDAV servers. Most of them are running on **webdav**.company.org domains, so the rule will work fine.
+**Hint**: Add `IgnoreUrl=webdav` rule in every set to disable them on WebDAV servers. Most of them are running on **webdav**.company.org domains, so the rule will work fine.
 
 _Added in v0.10.0._
 
@@ -120,3 +122,21 @@ AddFind=var _tmr = _tmr .* \[\];
 AddReplace=var _tmr = _tmr;
 ```
 _Added in v0.10.0._
+
+### AddHeaderDumping
+While debugging web sites in modern browsers, web developers are using internal DevTools in browser. Older web browsers have no such functionality (the first was Firefox 1.x where Firebug was the first developer console), so there is no ways to see HTTP Headers.
+
+To enable HTTP request and response header saving (dumping) into particular file, use this edit rule:
+```
+AddHeaderDumping=dump-%Url%.log
+```
+`%Url%` will be replaced with address of the request's page. Do not use `%URL%` mask here as it will add characters disallowed in local paths.
+
+_Added in v0.10.2._
+
+### AddRequestDumping
+Similar to [[AddHeaderDumping|Sets of edits#addheaderdumping]] but also saves POST/PUT/etc requests body.
+
+**Warning**: dumps may contain private data, and enabling of `AddHeaderDumping`/`AddRequestDumping` will significantly slow down performance. Use only for debugging or development purposes.
+
+_Added in v0.10.2._
