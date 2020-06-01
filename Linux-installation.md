@@ -1,6 +1,8 @@
 WebOne since version 0.10 can work on Linux servers. It is supporting all distrubutions that can run [.NET Core 3.1](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md).
 
-The project is providing some experimental packages for Debian/Ubuntu (.deb) and Fedora/CentOS (.rpm) for amd64 and armhf architectures. Windows binaries provided in [release archive](https://github.com/atauenis/webone/releases) also can be started through .NET Core on Linux.
+The project is providing some experimental packages for Debian/Ubuntu (.deb) and Fedora/CentOS (.rpm) for amd64 and armhf architectures. Non-Linux binaries provided in [release archive](https://github.com/atauenis/webone/releases) also can be started through .NET Core on *nix.
+
+See also: [[Windows installation]] | [[MacOS X installation]].
 
 ## Common things
 WebOne configuration file can be in few places: `./webone.conf`, `installation_dir/webone.conf`, `~/.config/WebOne/webone.conf` or `/etc/WebOne/webone.conf`. By default it is in the last directory (like does Apache, logrotate and other similar apps).
@@ -54,9 +56,7 @@ Root rights are need only if the port number is less than 1024. By default it is
 Running WebOne as a daemon (service) is not currently implemented. However, on attempt to remove or update WebOne from package, all running instances will be automatically killed. Yes, WebOne can be launched multiple times on different ports.
 
 ## Install on Fedora
-**Important note**. WebOne project has provided **untested** RPM packages of version 0.10.1. However, they cannot be installed due to [bug #11](https://github.com/atauenis/webone/issues/11), which was found after release. These packages have problems in list of depends. Corrected packages will be provided with WebOne 0.10.2 when it will be released.
-
-There is no way to install WebOne **0.10.1** to Fedora system using RPM. Unpack it via xarchiver/file-roller/etc and run from directory. When WebOne **0.10.2** will be released, use this method:
+There are RPM packages for Fedora 30 and newer. They also should work with forks of these distributions (like CentOS 7+ and RHEL 7+).
 
 1. Add RpmFusion repository to your OS:
    ```
@@ -67,7 +67,7 @@ There is no way to install WebOne **0.10.1** to Fedora system using RPM. Unpack 
    ```
    $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.10.2/WebOne.0.10.2.linux-x64.rpm
    ```
-   All depends will be installed automatically. Version `0.10.2` can be replaced with other versions.
+   All depends will be installed automatically. Version `0.10.2` can be replaced with other versions (for 0.10.1 see [bug #11](https://github.com/atauenis/webone/issues/11)).
 3. Set configuration in `/etc/WebOne/webone.conf` file as you want.
 4. Run the proxy server.
    ```
@@ -80,12 +80,10 @@ There is no way to install WebOne **0.10.1** to Fedora system using RPM. Unpack 
    $ WebOne /home/test/myproxyconfig.conf
    ```
 
-If a removal will be need, uninstall the package and remove `/etc/WebOne/webone.conf` by hand.
-
-Probably these steps can be used with CentOS/RHEL 7+ too.
+If a removal will be need, uninstall the package and remove `/etc/WebOne/webone.conf` manually.
 
 ## Install manually
-Some distributions (like Ubuntu 20.04 LTS in few months after release) have no available packages for Microsoft .NET Core Runtime. However, WebOne still can be run on them.
+Some distributions (like Ubuntu 20.04 LTS in first few months after release) have no available packages for Microsoft .NET Core Runtime. However, WebOne still can be run on them.
 
 1. First go to [.Net Core Downloads](https://dotnet.microsoft.com/download/dotnet-core/3.1) and look for Linux x64 binaries of the Runtime. Then download the tar.gz archive with it.
 2. Unpack binaries:
@@ -99,8 +97,8 @@ Some distributions (like Ubuntu 20.04 LTS in few months after release) have no a
    $ export DOTNET_ROOT=$HOME/dotnet
    $ export PATH=$PATH:$HOME/dotnet
    ```
-4. Download WebOne packages for same-architecture Linux or Windows.
-5. Unpack them by hand.
+4. Download WebOne packages for same-architecture Linux, macOS or Windows.
+5. Unpack them manually.
 6. Configure and run WebOne:
    ```
    $ nano webone.conf
@@ -109,7 +107,7 @@ Some distributions (like Ubuntu 20.04 LTS in few months after release) have no a
    $ sudo dotnet WebOne.dll
    ```
 
-These steps also can be used on all 32-bit GNU/Linux systems (if use 32-bit Runtime).
+Steps 3-6 can be used if the .NET Core Runtime is built from sources even on an unsupported OS (like Linux i386, FreeBSD). The `webone.dll` file is cross-platform CoreCLR binary which using Microsoft IL pseudo-code.
 
 ## Install on other distributions
 Steps for installing on other distributions are similar to Ubuntu, but it is better to follow Microsoft recommendations: 
@@ -134,3 +132,5 @@ $ sudo dotnet WebOne.dll
 
 ## Older WebOne versions
 WebOne 0.9.3 also can be launched on Linux through `mono-complete` (not `mono-runtime`) but Mono have some bugs related to HTTPS (exactly, TLS 1.2/1.3) decoding so it is not usable. This is a reason why I've moved the project from .NET Framework/Mono to .NET Core.
+
+Linux packages for WebOne 0.10.0 was removed because WebOne used configuration file in installation directory, which is not a good practice in *nix. Version 0.10.1 has fixed this architecture mistake.
