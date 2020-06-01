@@ -13,7 +13,7 @@ If any parameter is not written in real configuration file or if the file cannot
 
 Default configuration file (and `/usr/share/WebOne/webone.conf.skel` on Linux) is containing optimal settings for most of users. However, some of them are not really default.
 
-_The article has been written for WebOne version 0.10.1.0._
+_The article has been written for WebOne version 0.10.2.0._
 
 ## [Server] options
 The section configures common proxy server settings.
@@ -29,6 +29,8 @@ The section configures common proxy server settings.
 * **DefaultHostName** - proxy host's name. It may be either `%HostName%` placeholder (default server PC name), a MS LAN Manager computer name, a IP address or a DNS name. By default WebOne is using local computer/host name for calling itself in network things, but UNIX/Linux/BSD clients don't understand Microsoft LAN Manager (Windows 7) computer names. Also if the server is working on Linux, any Windows PCs will not resolve it by its UNIX hostname. To solve such problems, enter here a IP/DNS address that can be used by clients to connect to the proxy server. Default: **`%HostName%`**.
 * **UserAgent** - user-agent string which servers will see on attempts to get something via this proxy. Default: **`%Original% WebOne/%WOVer%`**.
 * **TemporaryDirectory** - folder where WebOne should store temporary files (e.g. used by format converters, etc). It may be set to default system temporary directory by using `%TEMP%` or `$TEMP` mask. Default: **current directory**.
+* **LogFile** - path to file which should contain log of operations through the proxy. Default: **no log file**.
+* **AppedLogFile** - similar to LogFile, but the log file will be appended rather than erased on start time. Default: **no log file**.
 
 ## [ForceHttps] list
 WebOne can automatically convert HTTP traffic to HTTPS. But some sites have incorrect redirection from old HTTP to new and secure HTTPS. The example is phantom.sannata.org where (on July, 2019) still used a Meta-Refresh tag to redirect clients which is not a good practice. Those sites (domain names) should be added to the ForceHttps list. It's some looking like [[HSTS]] list in modern browsers so it also can be used for security purposes.
@@ -50,6 +52,9 @@ Since version 0.10, all edits are stored in [[Sets of edits]]. They are replaced
 The Set can contain detection rules (determining when the Set should be used) and edition rules (what should be edited to make the web site usable in particular browser).
 
 See full article about the [[Sets of edits]].
+
+## [Edit] sections
+See above.
 
 ## [FixableURL:] sections
 **Obsolete since v0.10.0. Please use Sets of edits with `AddRedirect` edition rule.**
@@ -136,3 +141,8 @@ To solve problems with encodings, the configuration file should be saved in UTF-
 ***
 
 See comments in default configuration file for notes about bugs in the current version and recent changes.
+
+Change log:
+[0.10.2](https://github.com/atauenis/webone/compare/v0.10.1...v0.10.2#diff-743d996a5c18ed161e322a393c2b0cc6)
+[0.10.1](https://github.com/atauenis/webone/compare/v0.10.0...v0.10.1#diff-743d996a5c18ed161e322a393c2b0cc6)
+[0.10.0](https://github.com/atauenis/webone/compare/v0.9.3...v0.10.0#diff-743d996a5c18ed161e322a393c2b0cc6) .
