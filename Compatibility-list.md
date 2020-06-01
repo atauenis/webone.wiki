@@ -3,7 +3,7 @@ List of host software, browsers and sites that are tested with WebOne.
 # Server operating systems
 WebOne since version 0.10 is designed to work in Microsoft .NET Core Runtime v3.1. So it is compatible with [all systems](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md) which can run the Runtime. Older versions of WebOne like 0.9.3 are designed for .NET Framework 4.x, and runs in WinXP SP3+/2003 SP2+ (but without TLS security updates, which are available only for Win7+, cannot work with some sites).
 
-The recommended platforms for WebOne are Windows 10 and Ubuntu 18.04 LTS. Antivirus software may slow down the proxy (due to traffic scanning) and may be disabled by hand to enlarge speed of WebOne.
+The recommended platforms for WebOne are Windows 8.1 and Ubuntu 18.04 LTS. Antivirus software may slow down the proxy (due to traffic scanning) and may be disabled by hand to enlarge speed of WebOne.
 
 On all Windows-based systems it's need to allow inbound traffic on port 80 (or other used) for `system` process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel).
 
@@ -23,8 +23,8 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |MS IE|6.0 SV1|Perfect|--//--|
 |MS IE|8.0|Perfect|--//--|
 |Win98 WebFolders|IE 5.00|Perfect|Office 2000's "Web Folders" have no problems|
-|Win2k WebFolders|IE 5.01 SP4|Usable|Read-only access to English-named files, some errors on Russian-named files|
-|WinXP WebFolders|IE 6.0 RTM|Usable|Read-only access|
+|Win2k WebFolders|IE 5.01 SP4|Perfect||
+|WinXP WebFolders|IE 6.0 RTM|Perfect||
 |Opera|3.51|Good|Requires transliteration on Russian pages & WinNT 3.51|
 |Opera|11.64|Perfect|
 |Opera|12.02|Perfect|
@@ -38,6 +38,7 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Firefox|1.5|Perfect||
 |Firefox|3.0.18|Perfect|Use [these](http://ipic.su/img/img7/fs/FirefoxConfig.1565296996.png) settings|
 |Firefox|3.6.0-yandex|Perfect||
+|Firefox|3.6.28|Perfect|Can play videos via VLC + Viewtube-Webone userscript|
 |Firefox CE|3.6.28 20171107|Perfect||
 |K-Meleon|75.1|Perfect|Most of sites are opening & working|
 |Galeon|1.2.0|Perfect||
