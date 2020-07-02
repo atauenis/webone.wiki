@@ -1,7 +1,9 @@
 List of host software, browsers and sites that are tested with WebOne.
 
 # Server operating systems
-WebOne since version 0.10 is designed to work in Microsoft .NET Core Runtime v3.1. So it is compatible with [all systems](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md) which can run the Runtime. Older versions of WebOne like 0.9.3 are designed for .NET Framework 4.x, and runs in WinXP SP3+/2003 SP2+ (but without TLS security updates, which are available only for Win7+, cannot work with some sites).
+WebOne since version 0.10 is designed to work in Microsoft .NET Core Runtime v3.1. So it is compatible with [all systems](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md) which can run the Runtime. Note that it using system network stack to connect to web sites, and rely on all updates for it.
+
+Older versions of WebOne like 0.9.3 are designed for .NET Framework 4.x, and running in WinXP SP3+/2003 SP2+ (but without TLS security updates, which are available only for Win7+, cannot work with some sites).
 
 The recommended platforms for WebOne are Windows 8.1 and Ubuntu 18.04 LTS. Antivirus software may slow down the proxy (due to traffic scanning) and may be disabled by hand to enlarge speed of WebOne.
 
@@ -42,9 +44,10 @@ All browsers that support HTTP Proxy servers are supported to be used with WebOn
 |Firefox CE|3.6.28 20171107|Perfect||
 |K-Meleon|75.1|Perfect|Most of sites are opening & working|
 |Galeon|1.2.0|Perfect||
+|Google Chrome|79|Tested|Can play videos via HTML5 + Viewtube-Webone userscript|
 |Telnet|Any|Good||
 |DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content (Win95B/i09_1251 russificators). Use transliteration|
-|Google Chrome|79|Tested|Can play videos via HTML5 + Viewtube-Webone userscript|
+|Amiga IBrowse|2.4|Bad|Cannot work with image converting: [bug #13](https://github.com/atauenis/webone/issues/13)|
 
 
 # Website compatibility
