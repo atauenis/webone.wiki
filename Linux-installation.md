@@ -17,6 +17,8 @@ DefaultHostName=192.168.0.5
 
 It will be used in Proxy Auto Configuration script and in all redirects to in-proxy services through HTTP.
 
+The WebOne is a console application, which starts inside terminal. Currently there are no GUI, but really it is not need. To start WebOne simply open it in Terminal, to stop press Ctrl+C or kill the `WebOne` process.
+
 ## List of required packages
 Basically, WebOne requiring only one package to be installed. It is `dotnet-runtime-3.1` from Microsoft repository. But file format converting is using external software:
 * image file converting (`convert`): ImageMagick
@@ -91,6 +93,7 @@ Some distributions (like Ubuntu 20.04 LTS in first few months after release) hav
    $ mkdir -p $HOME/dotnet && tar zxf dotnet-runtime-3.1.3-linux-x64.tar.gz -C $HOME/dotnet
    ```
    Note that the listed version 3.1.3 may be some different than your.
+   Also the architecture may be other than x64 if need.
 
 3. Add to `~/.bashrc` these lines:
    ```
@@ -123,6 +126,8 @@ Steps for installing on other distributions are similar to Ubuntu, but it is bet
 WebOne [should](https://github.com/dotnet/core/blob/master/samples/RaspberryPiInstructions.md) also run on all Linux ARM devices like Raspberry Pi. Currently there are no reports about successful or non-successful starts on ARM.
 
 For Raspbian 10 try to use `WebOne.version.linux-arm.deb` package, for latest Pidoras try `WebOne.version.linux-arm.rpm`.
+
+I haven't checked, but on rooted 32-bit Android devices ARM-version of WebOne can be used too. Use [steps above](#install-manually) for ARM-32 architecture. ARM-64 builds of WebOne will be provided soon if need. Note that you need a terminal emulator and a text editor to use WebOne.
 
 ## Manual run
 To use Windows builds of WebOne on Linux or macOS, it is possible to run them even if there are no native executable file:
