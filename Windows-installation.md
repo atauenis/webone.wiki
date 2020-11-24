@@ -1,4 +1,7 @@
-There are official builds of WebOne for Microsoft Windows.
+Official builds of WebOne for Microsoft Windows are available for download in [release archive](https://github.com/atauenis/webone/releases). They are provided as three ZIP archives. You need only one of them:
+* WebOne._ver_.win-_arch_.zip - only the proxy.
+* WebOne._ver_.win-_arch_-full.zip - full version with video- and YouTube-related stuff included.
+* WebOne._ver_.win-_arch_-full-self-contained.zip - same as full, but with .NET Core Runtime been included.
 
 ## Prerequisites
 WebOne Proxy Server requires an supported version of Windows (32 or 64 bit or ARM) and .NET Core Runtime 3.1.
@@ -13,7 +16,7 @@ The server host operating system can be:
 
 __*__ - Probably if all web sites can be opened correctly in Internet Explorer 11, all required updates are already installed.
 
-Even if the OS version is supported, there is **[Microsoft .NET Core Runtime 3.1](https://dotnet.microsoft.com/download/dotnet-core/3.1)** must be installed. It must be a console or desktop version, not for ASP.NET Core.
+Even if the OS version is supported, there is **[Microsoft .NET Core Runtime 3.1](https://dotnet.microsoft.com/download/dotnet-core/3.1)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. Not need for `full-self-contained` builds.
 
 At time of writing of this article, the latest version of Runtime is 3.1.4:
 * For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.4-windows-x86-installer .
@@ -23,27 +26,34 @@ At time of writing of this article, the latest version of Runtime is 3.1.4:
 ## Installing
 The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **msi** installer, but WebOne can run from any directory where the archive is unpacked.
 
-There is two versions are provided: `Win32` and `Win32-Full`. First archive is containing only the WebOne executable and ImageMagick converter. It can be used to connect old clients (web browsers) to modern web. However, it cannot convert video files and streams. Converting of video content can be done through FFmpeg application and corresponding stuff. It is available separately on developers' websites, but for easier installing, the **Full** version of WebOne with all video-related stuff included is available too.
+WebOne is a console application which requires administrator rights to run. So run it from "Command Prompt (as Administrator)" or simply right click the `WebOne.exe` icon, then click "Run as Administrator" and confirm this action.
 
-For version 0.10.2 there also a `WebOne.0.10.2.win-x86-full-self-contained.zip` experimental build exists which containing full WebOne build, all converters and portable version of .NET Core Runtime.
+On all Windows-based systems it's need to allow inbound traffic on TCP port 80 (or other used) for system process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel).
 
-Configuration file is `webone.conf`. It is not need to edit it to use your server with Windows-based clients. If any clients are planned to be not only Windows-based (or if the server is not visible in "My Network Places"/"Network Neighborhood" folder on clients), it is need to set IP address of server machine in `DefaultHostName` section of configuration file.
+The configuration file is `webone.conf`. It is not need to edit configuration file to use your proxy server with Windows-based clients inside LAN. If any clients are planned to be not only Windows-based (or if the server is not visible in "My Network Places"/"Network Neighborhood" folder from clients), it is need to set IP address of server machine in `DefaultHostName` section of configuration file.
 
 The configuration file also can be moved to `%AppData%\webone.conf` or `C:\ProgramData\webone.conf` paths. These files will be used if there is no `webone.conf` file in application's directory.
 
-WebOne is a console application which requires administrator rights to run. So run it from Command Prompt or simply right click the `WebOne.exe` icon, then click "Run as Administrator" and confirm this action.
-
 The operation log file is `C:\Users\username\AppData\Roaming\webone.log`.
+
+Basic build (WebOne._ver_.win-_arch_.zip) can be converted to Full by copying FFmpeg & Youtube-Dl binaries from their authors, and [yt.bat](https://github.com/atauenis/webone/blob/master/Win32-full/yt.bat) file from Git. But if you don't want to convert video streams on fly, they are don't need and will only waste disk space. Internal image file converter, ImageMagick, is included in all builds of WebOne.
 
 ## Troubleshooting
 To test working of the Proxy Server, you can open http://localhost/ in any browser on server machine.
 
-* If the server is running, but properly-configured clients aren't seeing the proxy (even there are no messages in console log window), open 80 port in Windows Firewall control panel.
+* If the server is running, but properly-configured clients can't see the proxy (even there are no messages in console log window), open 80 port in Windows Firewall control panel. Also this can be caused by LAN problems.
 
 * If the server does not starting and saying that `access is denied`, run it with administrator rights.
 
-* If the server does not starting because cannot find `hostfxr.dll` library, install (or reinstall) correct version of .NET Core Runtime. The Runtime must have same bitness as WebOne.exe.
+* If the server does not starting because cannot find `hostfxr.dll` library, install (or reinstall) correct version of .NET Core Runtime. The Runtime must have same bitness as WebOne.exe. Sometimes this also can be caused by absence of important OS updates on server machine.
 
-* If the server does not starting and displaying a `Failed to listen on prefix 'http://*:80' because it conflicts` [message](https://ibb.co/wLdk88Z), unload any software that is using specified port or change the `Port` setting in `webone.conf`. This means that Port 80 (default for HTTP & HTTP Proxies) is busy in local machine, and an other port should be used instead. Note that if the port is changed to a custom, it should be used in all requests. Even the status page will be at custom port (e.g. http://localhost:8080/ or http://localhost:1234/)
+* If the server does not starting and displaying a `Failed to listen on prefix 'http://*:80' because it conflicts` [message](https://ibb.co/wLdk88Z), unload any software that is using specified port or change the `Port` setting in `webone.conf`. This means that the Port 80 (default for HTTP Servers/Proxies) is busy in local machine, and an other port should be used instead. Note that if the port is changed to a custom, it should be used in all requests. Even the status page will be at custom port (e.g. http://localhost:8080/ or http://localhost:1234/)
+
+* A `The SSL connection could not be established, see inner exception` error on particular websites are displaying when WebOne cannot connect via Windows TLS stack to the website. Most likely this is caused by absence of Windows Updates related to schannel.dll/rsaenh.dll libraries. This can be checked via IE 11, which using same libraries as WebOne. If IE can open the site, set `SecurityProtocols=4032` in `webone.conf`.
 
 * If there are other problems, make sure that you're using the [latest version](https://github.com/atauenis/webone/releases) of WebOne. If upgrading does not help, find or get help in [VOGONS thread](http://www.vogons.org/viewtopic.php?f=24&t=67165) (English) or in [Polygon Of Ghosts thread](https://phantom.sannata.org/viewtopic.php?f=16&t=33291) (Russian).
+
+## WebOne Legacy (0.9.3 and earlier)
+Older versions of WebOne (0.1.0 - 0.9.3) used Microsoft .NET Framework 4 instead of .NET Core. They worked on Windows XP SP3 (POSReady) and Windows Server 2003 SP2.
+
+They are not usable now because Windows NT 5.x SChannel stack does not support ciphers which are using by modern HTTPS servers. Also they won't run correctly in Linux and macOS systems due to bugs in Mono Runtime. So I've deiced to migrate the project from .NET Framework 4 to .NET Core on release 0.10, and all previous releases now aren't supported.
