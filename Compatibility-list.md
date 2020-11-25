@@ -1,13 +1,14 @@
 List of host software, browsers and sites that are tested with WebOne.
 
-# Server operating systems
+# Server software
 WebOne since version 0.10 is designed to work in Microsoft .NET Core Runtime v3.1. So it is compatible with [all systems](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md) which can run the Runtime. Note that it is using system network stack to connect to web sites, and rely on all updates for it.
 
-Older versions of WebOne like 0.9.3 are designed for .NET Framework 4.x, and running in WinXP SP3+/2003 SP2+ (but nowadays useless because of weak TLS stack in these systems).
+The recommended platforms for WebOne are Windows 10 1607 and Ubuntu 18.04 LTS.
 
-The recommended platforms for WebOne are Windows 10 1607 and Ubuntu 18.04 LTS. Antivirus software may slow down the proxy (due to traffic scanning) and may be disabled by hand to enlarge speed of WebOne.
-
-On all Windows-based systems it's need to allow inbound traffic on port 80 (or other used) for `system` process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel).
+* Kaspersky Anti-Virus - sometimes can hardly slow down operation of Proxy due to traffic scan. If clients are losing images or some pages (due to time outs), disable HTTPS traffic scan.
+* Apache, IIS, Nginx (any version) - make sure that Web server and WebOne Proxy server are working on different ports.
+* MS Virtual PC - set real LAN card as Adapter 1 in Networking settings of virtual machine to access WebOne on host PC from guest.
+* Oracle VirtualBox - set Network Bridge in network settings of VM to access WebOne on host PC from guest.
 
 # Browser compatibility
 
@@ -45,10 +46,14 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |K-Meleon|75.1|Perfect|Most of sites are opening & working|
 |Galeon|1.2.0|Perfect||
 |Google Chrome|79|Tested|Can play videos via HTML5 + Viewtube-Webone userscript|
+|Android Browser|2.3.5|Good|Acid3 95/100 without proxy, 93/100 through proxy|
 |Telnet|Any|Good||
 |DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content. Use transliteration or a custom build of DOSLynx.|
 |Amiga IBrowse|2.4|Bad|Cannot work with image converting: [bug #13](https://github.com/atauenis/webone/issues/13) (marcoslm)|
 |palmOne Web Pro|3.5|Perfect|(Palmovod @ phantom.sannata.org)|
+|Blazer|4.3|Perfect|(Palmovod @ phantom.sannata.org)|
+|Netfront|3.0|Perfect|(Palmovod @ phantom.sannata.org)|
+|Netfront|3.5|Perfect|(Palmovod @ phantom.sannata.org)|
 
 The list does not include well-known limitations of browsers.
 
