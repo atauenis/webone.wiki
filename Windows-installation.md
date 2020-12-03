@@ -11,7 +11,7 @@ The server host operating system can be:
 * Windows Server 2008 R2 SP1 with all latest updates (until 14 January 2020). __*__
 * Windows 8.1 with latest updates. __*__
 * Windows Server 2012 R2 with latest updates. __*__
-* Windows 10 1607+ or Windows Server 2019+ (_recommended version_).
+* Windows 10 or Windows Server 2019+ (_recommended version_).
 * Or [[Linux|Linux installation]] /  [[macOS|MacOS X installation]]. See corresponding Wiki pages about them.
 
 __*__ - Probably if all web sites can be opened correctly in Internet Explorer 11, all required updates are already installed.
