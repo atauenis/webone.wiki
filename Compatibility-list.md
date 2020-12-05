@@ -73,6 +73,6 @@ Name|URL|Browser|WebOne version|Notes|
 |Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|Any|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Any|Any|Win7 server must have updates (at least KB2992611).|
 |The Drudge Report 2020| http://www.drudgereport.com|IE 3/Netscape 3|Any|Set `UserAgent=Mozilla/4.75 [en] (Windows NT 5.0; U)` to get away `error 1010` message.|
-|VOGONS|http://www.vogons.org/|Any|0.10.2|Need to remove `vogons.org` from ForceHttps list in webone.conf|
+|VOGONS|http://www.vogons.org/|Any|0.10.2|Need to remove `vogons.org` from ForceHttps list in webone.conf. **Fixed in 0.10.3pre.**|
 |VOGONS|http://www.vogons.org/|K-Meleon 75.1|0.10.2|No styles, can't log in.|
 |YouTube|http://www.youtube.com/watch?v=...|K-Meleon 75.1|0.10.2|No video playback: `Error: Untrusted URL: https://somedomain.googlevideo.com/videoplayback?......`|
