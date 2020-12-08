@@ -30,6 +30,8 @@ WebOne is a console application which requires administrator rights to run. So r
 
 On all Windows-based systems it's need to allow inbound traffic on TCP port 80 (or other used) for system process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel).
 
+See [below](#how-to-run-without-admin-privileges) how to run WebOne without admin privileges and how to open port in firewall.
+
 The configuration file is `webone.conf`. It is not need to edit configuration file to use your proxy server with Windows-based clients inside LAN. If any clients are planned to be not only Windows-based (or if the server is not visible in "My Network Places"/"Network Neighborhood" folder from clients), it is need to set IP address of server machine in `DefaultHostName` section of configuration file.
 
 The configuration file also can be moved to `%AppData%\webone.conf` or `C:\ProgramData\webone.conf` paths. These files will be used if there is no `webone.conf` file in application's directory.
@@ -52,6 +54,24 @@ To test working of the Proxy Server, you can open http://localhost/ in any brows
 * A `The SSL connection could not be established, see inner exception` error on particular websites are displaying when WebOne cannot connect via Windows TLS stack to the website. Most likely this is caused by absence of Windows Updates related to schannel.dll/rsaenh.dll libraries. This can be checked via IE 11, which using same libraries as WebOne. If IE can open the site, set `SecurityProtocols=4032` in `webone.conf`.
 
 * If there are other problems, make sure that you're using the [latest version](https://github.com/atauenis/webone/releases) of WebOne. If upgrading does not help, find or get help in [VOGONS thread](http://www.vogons.org/viewtopic.php?f=24&t=67165) (English) or in [Polygon Of Ghosts thread](https://phantom.sannata.org/viewtopic.php?f=16&t=33291) (Russian).
+
+## How to run without admin privileges
+Because Windows (since Vista) by default don't like running HTTP servers with user rights, it is need to execute two commands from CMD.EXE with Administrator rights:
+
+```
+C:\Windows\system32>netsh http add urlacl url=http://*:80/ user=USERNAME 
+C:\Windows\system32>netsh advfirewall firewall add rule name=HTTP dir=in action=allow protocol=TCP localport=80
+```
+Where: _USERNAME_ is the local user name (or "Everyone" in your OS language); _80_ is the port on which you want to use WebOne.
+
+Then WebOne will work even with user rights and will be accessible from LAN.
+
+To remove these rules (bring system back to original state), run these reverse commands:
+
+```
+netsh http delete urlacl url=http://*:80/
+netsh advfirewall firewall delete rule name=HTTP
+```
 
 ## WebOne Legacy (0.9.3 and earlier)
 Older versions of WebOne (0.1.0 - 0.9.3) used Microsoft .NET Framework 4 instead of .NET Core. They worked on Windows XP SP3 (POSReady) and Windows Server 2003 SP2.
