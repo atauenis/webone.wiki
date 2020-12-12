@@ -1,6 +1,6 @@
-Currently a lot of graphics on websites is a norm. But initial [Tim Bernes-Lee's HTML](http://info.cern.ch/hypertext/WWW/MarkUp/Tags.html) wasn't support any graphics. It was added a few months later by developers of browsers. Different browsers used different image formats, and in time the amount of formats was enlarged from single GIF in early 90's to approx. 15 formats in 2010ths.
+Currently a lot of graphics on websites is a norm. But initial [Tim Bernes-Lee's HTML](http://info.cern.ch/hypertext/WWW/MarkUp/Tags.html) wasn't support any graphics. It was added a few months later by developers of browsers. Different browsers used different image formats, and in time the amount of formats was enlarged from single GIF in early 90's to approx. 15 formats in 2020ths.
 
-WebOne can convert image files between most of formats, so even very old browsers now can display graphics in all modern formats.
+WebOne can convert image files between most of formats, so any old browser now can display graphics in all modern formats.
 
 ## GIF
 _Graphics Interchange Format_ (*.gif, image/gif). The current version, GIF89a, was introduced in 1989 year and was widely used on MS-DOS machines. It can store pictures with up to 256-colours and with 1-bit alpha channel (transparency). Few pictures with same size can be merged to a single GIF file to make animations.
@@ -26,25 +26,22 @@ Support for PNG was first appear in first betas of Microsoft Internet Explorer 4
 _Web Picture_ (.webp, image/webp). In 2010 Google developed a replacement for PNG, which the "Corporation of goodness" seemed obsolete (and not sufficiently unified with Google's WebM/VP8 video codec). Google Chrome and Opera [got](https://caniuse.com/#feat=webp) support for WebP almost immediately after introduction of the format. Android OS included this format support since Android 4.0. But support of WebP in Firefox was added only in version 65. Safari, MS IE and older versions of Edge cannot display anything in WebP. Support in Edge still remains limited.
 
 # Convertion
-WebOne since version 0.9.0 includes image file converter based on ImageMagick. It downloads original file, runs ImageMagick on it and then returns converted file to the client. The proxy server can detect attempt to download "too modern" picture by client's browser and redirect that attempt to converter.
+WebOne includes image file converter based on ImageMagick. On any attempt to download a "modern" image file WebOne converts it on fly to a correct format.
 
-Conversion of particular file type can be added via a new section of WebOne.conf:
+Conversion of particular file type can be added via a new edit set of WebOne.conf:
 
 ``` INI
-[FixableType:ORIGINAL TYPE]
-; Run a online converter on files with specific content type
-; IfUrl=run the converter only if file's URL matches this regexp mask
-; NotUrl=don't run the converter if URL matches this mask
-; Redirect=URL of online converter
-IfUrl=.*
-NotUrl=webdav
-Redirect=http://%ProxyHost%:%ProxyPort%/!convert/?url=%URL%&dest=EXTENSION&type=TYPE
+[Edit:.*]
+IgnoreUrl=webdav
+OnContentType=ORIGINAL TYPE
+AddConvert=convert
+AddConvertDest=EXTENSION
+AddResponseHeader=Content-Type: TYPE
 ```
 Where:
 * *ORIGINAL TYPE* is MIME content type of original image (e.g. `image/webp`);
 * *EXTENSION* is extension of destination type (e.g. `jpg`);
 * *TYPE* is MIME content type of destination type (e.g. `image/jpeg`);
-* *IfUrl* = RegExp mask for URLs where the conversion should do (e.g. `.*` means all URLs);
-* *NotUrl* = RegExp mask for URLs where original file should be delivered (e.g. `webdav` means not touching images in all WebDAV traffic).
+* *IgnoreUrl* = RegExp mask for URLs where original file should be delivered (e.g. `webdav` means not touching images in all WebDAV traffic). Optional.
 
 Hint: if converting doesn't work, try to open `http://proxyhost:port/!img-test/`. It will test possibility to run ImageMagick. On systems that can run `convert` utility from that package a wizard image should appear in the diagnostical web page. If test page displaying correctly, check your configuration file for mistakes and typos.
