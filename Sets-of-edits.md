@@ -74,8 +74,11 @@ _Added in v0.10.1._
 If the Set is applicable for current HTTP request/response, all of Set's editing rules will be applied to the operation.
 
 ### AddRedirect
-Return a HTTP-302 redirect to a particular URL. 
-_Added in v0.10.0._
+Return a HTTP-302 redirect to a particular URL.
+
+Since v0.10.3 it can utilize RegEx capture groups from Edit title. E.g. if there are single URL group in the section title (no `OnUrl` rules), it may look like `[Edit:(^http://.*/styles/prosilver/theme/)(.*)]`. This will hit on all phpBB forums with ProSilver theme. Then add a redirect to patched theme file: `AddRedirect=http://atauenis.github.io/webone-webfixes/prosilver/theme/$2`. So $2 will be replaced with file name.
+
+_Added in v0.10.0, enhanced in v0.10.3._
 
 ### AddInternalRedirect
 Same as AddRedirect, but return a page from that URL without saying to the browser that the requested page is really a one from the redirect destination. Ignored on response processing. 
