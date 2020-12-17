@@ -13,7 +13,7 @@ If any parameter is not written in real configuration file or if the file cannot
 
 Default configuration file (and `/usr/share/WebOne/webone.conf.skel` on Linux) is containing optimal settings for most of users. However, some of them are not really default.
 
-_The article has been written for WebOne version 0.10.2.0._
+_The article has been written for WebOne version 0.10.3.0._
 
 ## [Server] options
 The section configures common proxy server settings.
@@ -31,6 +31,7 @@ The section configures common proxy server settings.
 * **TemporaryDirectory** - folder where WebOne should store temporary files (e.g. used by format converters, etc). It may be set to default system temporary directory by using `%TEMP%` or `$TEMP` mask. Default: **current directory**.
 * **LogFile** - path to file which should contain log of operations through the proxy. Default: **no log file**.
 * **AppedLogFile** - similar to LogFile, but the log file will be appended rather than erased on start time. Default: **no log file**.
+* **AllowConfigFileDisplay** - enable or disable http://localhost:port/!webone.conf page which displays active configuration file. Default: **enable**.
 
 ## [ForceHttps] list
 WebOne can automatically convert HTTP traffic to HTTPS. But some sites have incorrect redirection from old HTTP to new and secure HTTPS. The example is phantom.sannata.org where (on July, 2019) still used a Meta-Refresh tag to redirect clients which is not a good practice. Those sites (domain names) should be added to the ForceHttps list. It's some looking like [[HSTS]] list in modern browsers so it also can be used for security purposes.
@@ -143,6 +144,7 @@ To solve problems with encodings, the configuration file should be saved in UTF-
 See comments in default configuration file for notes about bugs in the current version and recent changes.
 
 Change log:
+[0.10.3](https://github.com/atauenis/webone/compare/v0.10.2...v0.10.3#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.2](https://github.com/atauenis/webone/compare/v0.10.1...v0.10.2#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.1](https://github.com/atauenis/webone/compare/v0.10.0...v0.10.1#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.0](https://github.com/atauenis/webone/compare/v0.9.3...v0.10.0#diff-743d996a5c18ed161e322a393c2b0cc6) .
