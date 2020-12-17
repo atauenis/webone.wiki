@@ -44,6 +44,9 @@ There are DEB packages for Ubuntu 16.04 LTS (Xenial), 18.04 LTS (Bionic), 20.04 
    ```
    For other versions of Ubuntu or Debian, change `ubuntu/20.04` to your distribution name and version.
 3. Set configuration in `/etc/WebOne/webone.conf` file as you want.
+   ```
+   $ sudo nano /etc/WebOne/webone.conf
+   ```
 4. Run the proxy server.
    ```
    $ WebOne
@@ -69,6 +72,9 @@ There are RPM packages for Fedora 30 and newer. They also should work with forks
    ```
    All depends will be installed automatically. Version `0.10.2` can be replaced with other versions (for 0.10.1 see [bug #11](https://github.com/atauenis/webone/issues/11)).
 3. Set configuration in `/etc/WebOne/webone.conf` file as you want.
+   ```
+   $ sudo nano /etc/WebOne/webone.conf
+   ```
 4. Run the proxy server.
    ```
    $ WebOne
