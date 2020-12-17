@@ -18,19 +18,17 @@ __*__ - Probably if all web sites can be opened correctly in Internet Explorer 1
 
 Even if the OS version is supported, there is **[Microsoft .NET Core Runtime 3.1](https://dotnet.microsoft.com/download/dotnet-core/3.1)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. Not need for `full-self-contained` builds.
 
-At time of writing of this article, the latest version of Runtime is 3.1.4:
-* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.4-windows-x86-installer .
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.4-windows-x64-installer.
-* For **ARM** (Windows IoT Core) the Runtime should have ARM32 architecture: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.4-windows-arm32-binaries.
+At time of writing of this article, the latest version of Runtime is 3.1.10:
+* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.10-windows-x86-installer .
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.10-windows-x64-installer.
+* For **ARM** (Windows IoT Core) the Runtime should have ARM32 architecture: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.10-windows-arm32-binaries.
 
 ## Installing
 The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **msi** installer, but WebOne can run from any directory where the archive is unpacked.
 
-WebOne is a console application which requires administrator rights to run. So run it from "Command Prompt (as Administrator)" or simply right click the `WebOne.exe` icon, then click "Run as Administrator" and confirm this action.
+WebOne is a console application. It can be started from Command Prompt or from a shortcut. On first time it will configure system to work without administrator privileges. If you don't want to allow WebOne made these configurations, you may [do them manually](#how-to-run-without-admin-privileges).
 
-On all Windows-based systems it's need to allow inbound traffic on TCP port 80 (or other used) for system process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel).
-
-See [below](#how-to-run-without-admin-privileges) how to run WebOne without admin privileges and how to open port in firewall.
+On all Windows-based systems it's need to allow inbound traffic on TCP port 80 (or other used) for system process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel). On first run, WebOne will try to open the port automatically.
 
 The configuration file is `webone.conf`. It is not need to edit configuration file to use your proxy server with Windows-based clients inside LAN. If any clients are planned to be not only Windows-based (or if the server is not visible in "My Network Places"/"Network Neighborhood" folder from clients), it is need to set IP address of server machine in `DefaultHostName` section of configuration file.
 
@@ -65,6 +63,8 @@ C:\Windows\system32>netsh advfirewall firewall add rule name=HTTP dir=in action=
 Where: _USERNAME_ is the local user name (or "Everyone" in your OS language); _80_ is the port on which you want to use WebOne.
 
 Then WebOne will work even with user rights and will be accessible from LAN.
+
+By default, WebOne will try to run these commands (with UAC prompt) on first run without Administrator rights. It does not running them if started with Administrator rights.
 
 To remove these rules (bring system back to original state), run these reverse commands:
 
