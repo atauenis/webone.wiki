@@ -135,6 +135,30 @@ For Raspbian 10 try to use `WebOne.version.linux-arm.deb` package, for latest Pi
 
 Also I haven't checked, but on rooted 32-bit Android devices ARM-version of WebOne can be used too. Use [steps above](#install-manually) for ARM-32 architecture. ARM-64 builds of WebOne will be provided soon if need. Note that you need a terminal emulator and a text editor to use WebOne.
 
+
+## Start as systemd Service
+1. In `/etc/WebOne/webone.conf` in the section `[Server]` change the `Port` to something above 1024, e.g. 8080
+2. Create file `/etc/systemd/system/webone.service` with the following content:
+   ```
+   [Unit]
+   Description=WebOne Proxy
+   Requires=network-online.target
+   After=network-online.target
+
+   [Service]
+   Type=simple
+   DynamicUser=yes
+   ExecStart=/usr/local/bin/WebOne
+   StandardInput=tty-force
+
+   [Install]
+   WantedBy=default.target
+   ```
+3. Refresh systemd:
+   `systemctl daemon-reload`
+4. Start WebOne now, and also automatically after reboots:
+   `systemctl enable --now webone`
+
 ## Manual run
 To use Windows builds of WebOne on Linux or macOS, it is possible to run them even if there are no native executable file:
 ```
