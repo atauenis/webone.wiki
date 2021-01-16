@@ -151,7 +151,7 @@ Also I haven't checked, but on rooted 32-bit Android devices ARM-version of WebO
    Type=simple
    DynamicUser=yes
    ExecStart=/usr/local/bin/WebOne
-   # For some reason needs access to a real TTY, otherwise it continuously eats 100% CPU.
+   # For some reason WebOne needs access to a real TTY, otherwise it continuously eats 100% CPU.
    # TTY /dev/tty20 is usually unused so we connect to this.
    StandardInput=tty-force
    TTYPath=/dev/tty20
