@@ -137,7 +137,9 @@ Also I haven't checked, but on rooted 32-bit Android devices ARM-version of WebO
 
 
 ## Start as systemd Service
-1. In `/etc/WebOne/webone.conf` in the section `[Server]` change the `Port` to something above 1024, e.g. 8080
+1. In `/etc/WebOne/webone.conf`, section `[Server]`:
+   - Change the `Port` to something above 1024, e.g. 8080
+   - Comment out the line startwing with `LogFile`
 2. Create file `/etc/systemd/system/webone.service` with the following content:
    ```
    [Unit]
@@ -149,7 +151,11 @@ Also I haven't checked, but on rooted 32-bit Android devices ARM-version of WebO
    Type=simple
    DynamicUser=yes
    ExecStart=/usr/local/bin/WebOne
+   # For some reason needs access to a real TTY, otherwise it continuously eats 100% CPU.
+   # TTY /dev/tty20 is usually unused so we connect to this.
    StandardInput=tty-force
+   TTYPath=/dev/tty20
+   StandardOutput=journal
 
    [Install]
    WantedBy=default.target
