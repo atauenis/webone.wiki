@@ -26,7 +26,7 @@ At time of writing of this article, the latest version of Runtime is 3.1.10:
 ## Installing
 The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **msi** installer, but WebOne can run from any directory where the archive is unpacked.
 
-WebOne is a console application. It can be started from Command Prompt or from a shortcut. On first time it will configure system to work without administrator privileges. If you don't want to allow WebOne made these configurations, you may [do them manually](#how-to-run-without-admin-privileges).
+WebOne is a console application. It can be started from Command Prompt or from a shortcut. On first time it will configure system to work without administrator privileges. If you don't want to allow WebOne made these configurations, you may [do them manually](#how-to-run-without-admin-privileges) or simply run WebOne with administrator rights.
 
 On all Windows-based systems it's need to allow inbound traffic on TCP port 8080 (or other used) for system process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel). On first run, WebOne will try to open the port automatically.
 
