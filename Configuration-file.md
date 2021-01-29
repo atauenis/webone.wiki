@@ -1,7 +1,7 @@
-Settings of the program are stored in configuration file. By default it is the `webone.conf` file in current directory, but any other file may be used instead. To load an other configuration file launch the proxy server as `dotnet WebOne.dll path\filename.ext`.
+Settings of the program are stored in configuration file. By default it is the `webone.conf` file in current directory, but any other file may be used instead. To load an other configuration file launch the proxy server as `WebOne path\filename.ext`.
 
 ## Syntax
-The configuration file format is similar to INI format, but with some differences. It can contain sections that are list-based with no `parameter=value` pairs and section names can contain masks. Masked sections are used to apply some rules to some URLs or to some content and their section headers are looking like this: `[SectionType:Section mask]` (e.g. `[FixableURL:jquery.min.js]`).
+The configuration file format is similar to INI format, but with some differences. It can contain sections that are list-based with no `parameter=value` pairs and section names can contain masks. Masked sections are used to apply some rules to some URLs or to some content and their section headers are looking like this: `[SectionType:Section mask]` (e.g. `[Edit:jquery.min.js]`).
 
 The values of parameters (or options) can be a text, numbers or Boolean values. Boolean (binary) parameters can be set to 1/0, y/n, yes/no, on/off, enable/disable or true/false.
 
@@ -11,14 +11,14 @@ The file is case sensitive, so be aware on all parameter names and values.
 
 If any parameter is not written in real configuration file or if the file cannot be loaded, default values are used. All lists are empty by default.
 
-Default configuration file (and `/usr/share/WebOne/webone.conf.skel` on Linux) is containing optimal settings for most of users. However, some of them are not really default.
+Default configuration file is containing optimal settings for most of users. However, some of them are not really default (e.g. same as if they would't typed in configuration file at all).
 
-_The article has been written for WebOne version 0.10.3.0._
+_The article has been written for WebOne version 0.10.4.0._
 
 ## [Server] options
 The section configures common proxy server settings.
 
-* **Port** - TCP port where the server should be run. Default: **80**. Port can be overrided by starting server as `webone PORT` or `webone PORT CONFIGFILE`.
+* **Port** - TCP port where the server should be run. Default: **80**. Port can be overriden by starting server as `webone PORT` or `webone PORT CONFIGFILE`.
 * **OutputEncoding** - encoding (code page) of output content. WebOne can convert text-based content from source encoding to any set in this parameter. This may allow browsing non-English sites on MS-DOS/Unix machines or via non-Unicode-aware browser. Here you may set any code page number, `Windows` (to auto-detect `ANSI` code page for server's locale), `DOS` (to auto-detect `OEM` code page), `EBCDIC` (to auto-detect `IBM` code page) or `Mac` (to auto-detect `Apple` code page for server's locale). Or to do not touch the code page set it to `AsIs`. Default: **AsIs**.
 * **Authenticate** - HTTP Proxy authentication credentials. If you want to start the WebOne on a publicly accessible host set this protection from unwanted users. Any open proxy can be used to do illegal things. WebOne uses simple _basic_ authentication with `login:password` pair. Set them here to enable protection. Or do not set this parameter at all to make the server unprotected (for local networks). Кириллицу использовать нежелательно. Default: **empty** (no authentication).
 * **HideClientErrors** - hide any client's errors in WebOne log. If browser rejects packages from proxy (if user has clicked "Stop" button, closed the tab, the browser doesn't like format of the file, etc) WebOne begins to be sad. Because empty tears are not need to be logged, they may be ignored by this parameter. Default: **no** (errors will be shown).
@@ -29,12 +29,12 @@ The section configures common proxy server settings.
 * **DefaultHostName** - proxy host's name. It may be either `%HostName%` placeholder (default server PC name), a MS LAN Manager computer name, a IP address or a DNS name. By default WebOne is using local computer/host name for calling itself in network things, but UNIX/Linux/BSD clients don't understand Microsoft LAN Manager (Windows 7) computer names. Also if the server is working on Linux, any Windows PCs will not resolve it by its UNIX hostname. To solve such problems, enter here a IP/DNS address that can be used by clients to connect to the proxy server. Default: **`%HostName%`**.
 * **UserAgent** - user-agent string which servers will see on attempts to get something via this proxy. Default: **`%Original% WebOne/%WOVer%`**.
 * **TemporaryDirectory** - folder where WebOne should store temporary files (e.g. used by format converters, etc). It may be set to default system temporary directory by using `%TEMP%` or `$TEMP` mask. Default: **current directory**.
-* **LogFile** - path to file which should contain log of operations through the proxy. Default: **no log file**.
+* **LogFile** - path to file which should contain log of operations through the proxy. Default: **no log file**. LogFile can be overriden by starting server as `webone --log LOGFILENAME` or `webone --log no`.
 * **AppedLogFile** - similar to LogFile, but the log file will be appended rather than erased on start time. Default: **no log file**.
 * **AllowConfigFileDisplay** - enable or disable http://localhost:port/!webone.conf page which displays active configuration file. Default: **enable**.
 
 ## [ForceHttps] list
-WebOne can automatically convert HTTP traffic to HTTPS. But some sites have incorrect redirection from old HTTP to new and secure HTTPS. The example is phantom.sannata.org where (on July, 2019) still used a Meta-Refresh tag to redirect clients which is not a good practice. Those sites (domain names) should be added to the ForceHttps list. It's some looking like [[HSTS]] list in modern browsers so it also can be used for security purposes.
+WebOne can automatically convert HTTP traffic to HTTPS. But some sites have incorrect redirection from old HTTP to new and secure HTTPS. The example is phantom.sannata.org where (on January, 2021) still used a Meta-Refresh tag to redirect clients which is not a good practice. Those sites (domain names) should be added to the ForceHttps list. It's some looking like [[HSTS]] list in modern browsers so it also can be used for security purposes.
 
 Note that all sites with automatic HTTP->HTTPS security upgrades are adding to memory-stored version of this list until close of WebOne. So you don't need to add here all sites that are want to browse, except for security paranoia purposes.
 
@@ -48,7 +48,7 @@ If you're using code page conversion you might encounter lost of non-English cha
 WebOne applies edits only to text-based content, binary files are transferring as is. This section contains list of MIME types (or parts of types) that are corresponding to content which should be edited. By default it's **"text/", "javascript"** (means text/* and *javascript).
 
 ## [Edit:] sections
-Since version 0.10, all edits are stored in [[Sets of edits]]. They are replaced old FixableURL, FixableType and ContentPatch sections known from WebOne 0.3.x-0.9.x.
+All traffic edits are stored in [[Sets of edits]]. They are replaced old FixableURL, FixableType and ContentPatch sections known from WebOne 0.3.x-0.9.x.
 
 The Set can contain detection rules (determining when the Set should be used) and edition rules (what should be edited to make the web site usable in particular browser).
 
