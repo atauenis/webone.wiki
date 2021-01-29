@@ -28,7 +28,7 @@ The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **
 
 WebOne is a console application. It can be started from Command Prompt or from a shortcut. On first time it will configure system to work without administrator privileges. If you don't want to allow WebOne made these configurations, you may [do them manually](#how-to-run-without-admin-privileges).
 
-On all Windows-based systems it's need to allow inbound traffic on TCP port 80 (or other used) for system process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel). On first run, WebOne will try to open the port automatically.
+On all Windows-based systems it's need to allow inbound traffic on TCP port 8080 (or other used) for system process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel). On first run, WebOne will try to open the port automatically.
 
 The configuration file is `webone.conf`. It is not need to edit configuration file to use your proxy server with Windows-based clients inside LAN. If any clients are planned to be not only Windows-based (or if the server is not visible in "My Network Places"/"Network Neighborhood" folder from clients), it is need to set IP address of server machine in `DefaultHostName` section of configuration file.
 
@@ -41,13 +41,13 @@ Basic build (WebOne._ver_.win-_arch_.zip) can be converted to Full by copying FF
 ## Troubleshooting
 To test working of the Proxy Server, you can open http://localhost/ in any browser on server machine.
 
-* If the server is running, but properly-configured clients can't see the proxy (even there are no messages in console log window), open 80 port in Windows Firewall control panel. Also this can be caused by LAN problems.
+* If the server is running, but properly-configured clients can't see the proxy (even there are no messages in console log window), open 8080 port in Windows Firewall control panel. Also this can be caused by LAN problems.
 
 * If the server does not starting and saying that `access is denied`, run it with administrator rights.
 
 * If the server does not starting because cannot find `hostfxr.dll` library, install (or reinstall) correct version of .NET Core Runtime. The Runtime must have same bitness as WebOne.exe. Sometimes this also can be caused by absence of important OS updates on server machine.
 
-* If the server does not starting and displaying a `Failed to listen on prefix 'http://*:80' because it conflicts` [message](https://ibb.co/wLdk88Z), unload any software that is using specified port or change the `Port` setting in `webone.conf`. This means that the Port 80 (default for HTTP Servers/Proxies) is busy in local machine, and an other port should be used instead. Note that if the port is changed to a custom, it should be used in all requests. Even the status page will be at custom port (e.g. http://localhost:8080/ or http://localhost:1234/)
+* If the server does not starting and displaying a `Failed to listen on prefix 'http://*:8080' because it conflicts` [message](https://ibb.co/wLdk88Z), unload any software that is using specified port or change the `Port` setting in `webone.conf`. This means that the Port 8080 (default for HTTP Proxies) is busy in local machine, and an other port should be used instead. Note that if the port is changed to a custom, it should be used in all requests. Even the status page will be at custom port (e.g. http://localhost:80/ or http://localhost:1234/)
 
 * A `The SSL connection could not be established, see inner exception` error on particular websites are displaying when WebOne cannot connect via Windows TLS stack to the website. Most likely this is caused by absence of Windows Updates related to schannel.dll/rsaenh.dll libraries. This can be checked via IE 11, which using same libraries as WebOne. If IE can open the site, set `SecurityProtocols=4032` in `webone.conf`.
 
@@ -57,10 +57,10 @@ To test working of the Proxy Server, you can open http://localhost/ in any brows
 Because Windows (since Vista) by default don't like running HTTP servers with user rights, it is need to execute two commands from CMD.EXE with Administrator rights:
 
 ```
-C:\Windows\system32>netsh http add urlacl url=http://*:80/ user=USERNAME 
-C:\Windows\system32>netsh advfirewall firewall add rule name=HTTP dir=in action=allow protocol=TCP localport=80
+C:\Windows\system32>netsh http add urlacl url=http://*:8080/ user=USERNAME 
+C:\Windows\system32>netsh advfirewall firewall add rule name=HTTP dir=in action=allow protocol=TCP localport=8080
 ```
-Where: _USERNAME_ is the local user name (or "Everyone" in your OS language); _80_ is the port on which you want to use WebOne.
+Where: _USERNAME_ is the local user name (or "Everyone" in your OS language); _8080_ is the port on which you want to use WebOne.
 
 Then WebOne will work even with user rights and will be accessible from LAN.
 
@@ -69,7 +69,7 @@ By default, WebOne will try to run these commands (with UAC prompt) on first run
 To remove these rules (bring system back to original state), run these reverse commands:
 
 ```
-netsh http delete urlacl url=http://*:80/
+netsh http delete urlacl url=http://*:8080/
 netsh advfirewall firewall delete rule name=HTTP
 ```
 
