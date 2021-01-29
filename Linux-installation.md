@@ -19,9 +19,9 @@ It will be used in Proxy Auto Configuration script and in all redirects to in-pr
 
 WebOne is a console application, which starts inside terminal. Currently there are no GUI, but really it is not need. To start WebOne simply open it in Terminal, to stop press Ctrl+C or kill the `WebOne` process.
 
-By default WebOne is running on TCP Port 80, so it needs `root` privileges to start (or a `sudo`). If you don't want to run the app as `root`, go to webone.conf and change `Port` number to another. Or run WebOne as `$ WebOne 8080`.
+Since version 0.10.4 it also can run as systemd service. So it can be enabled or disabled using standard commands: `sudo systemctl enable webone`, `sudo systemctl disable webone`. Don't forget to restart the service after any configuration file changes (`sudo service webone restart`), or them will be ignored by running instance.
 
-Running WebOne as a daemon (service) is not currently implemented. However, on attempt to remove or update WebOne from package, all running instances will be automatically killed. Yes, WebOne can be launched multiple times on different ports.
+By default WebOne is running on TCP Port 8080. If you are using a firewall, you need to open this port in it. To use an other port, go to webone.conf and change `Port` number. Or run WebOne as `$ WebOne 1234` (for Port 1234). Note that to use ports less than 1024 a `root` privileges are required.
 
 ## List of required packages
 Basically, WebOne requiring only one package to be installed. It is `dotnet-runtime-3.1` from Microsoft repository. But file format converting is using external software:
@@ -34,29 +34,33 @@ To build WebOne from sources or debug, install `dotnet-sdk-3.1` package too.
 
 ## Install on Ubuntu, Debian
 There are DEB packages for Ubuntu 16.04 LTS (Xenial), 18.04 LTS (Bionic), 20.04 LTS (Focal) and Debian 9 (stretch), 10 (buster). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint or Kali).
-1. Download DEB package of WebOne.
-2. Install .NET Core Runtime and WebOne:
+1. Download and install .NET Core Runtime and WebOne:
    ```
    $ wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ sudo apt install ./WebOne.VER.linux-ARCH.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.10.4/WebOne.0.10.4.linux-x64.rpm
+   $ sudo apt install ./WebOne.0.10.4.linux-x64.deb
    ```
-   For other versions of Ubuntu or Debian, change `ubuntu/20.04` to your distribution name and version.
-3. Set configuration in `/etc/WebOne/webone.conf` file as you want.
+   For other versions of Ubuntu or Debian, change `ubuntu/20.04` to your distribution name and version. WebOne version and architecture (`0.10.4`&`linux-x64`) also may be different.
+2. Set configuration in `/etc/WebOne/webone.conf` file as you want.
    ```
    $ sudo nano /etc/WebOne/webone.conf
    ```
-4. Run the proxy server.
+3. Restart the proxy server
    ```
+   $ sudo service webone restart
+   or
    $ WebOne
    or
-   $ sudo WebOne
+   $ sudo WebOne 80
    or
    $ WebOne 8080
    or
    $ WebOne /home/test/myproxyconfig.conf
    ```
+
+To disable systemd service, run `$ sudo systemctl disable webone`. To enable: `$ sudo systemctl enable webone; sudo systemctl start webone`.
 
 ## Install on Fedora
 There are RPM packages for Fedora 30 and newer. They also should work with forks of these distributions (like CentOS 7+ and RHEL 7+).
@@ -68,18 +72,20 @@ There are RPM packages for Fedora 30 and newer. They also should work with forks
    ```
 2. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.10.2/WebOne.0.10.2.linux-x64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.10.4/WebOne.0.10.4.linux-x64.rpm
    ```
-   All depends will be installed automatically. Version `0.10.2` can be replaced with other versions (for 0.10.1 see [bug #11](https://github.com/atauenis/webone/issues/11)).
+   All depends will be installed automatically. Version `0.10.4` can be replaced with other versions (for 0.10.1 see [bug #11](https://github.com/atauenis/webone/issues/11)).
 3. Set configuration in `/etc/WebOne/webone.conf` file as you want.
    ```
    $ sudo nano /etc/WebOne/webone.conf
    ```
 4. Run the proxy server.
    ```
+   $ sudo systemctl restart webone
+   or
    $ WebOne
    or
-   $ sudo WebOne
+   $ sudo WebOne 80
    or
    $ WebOne 8080
    or
@@ -87,6 +93,8 @@ There are RPM packages for Fedora 30 and newer. They also should work with forks
    ```
 
 If a removal will be need, uninstall the package and remove `/etc/WebOne/webone.conf` manually.
+
+To disable systemd service, run `$ sudo systemctl disable webone`. To enable: `$ sudo systemctl enable webone; sudo systemctl start webone`.
 
 ## Install manually
 Some distributions (like Ubuntu 20.04 LTS in first few months after release) have no official packages for Microsoft .NET Core Runtime. However, WebOne still can be run on them.
@@ -118,6 +126,8 @@ Some distributions (like Ubuntu 20.04 LTS in first few months after release) hav
 
 Steps 3-6 can be used if the .NET Core Runtime is built from sources even on an unsupported OS (like Linux i386, FreeBSD). The `webone.dll` file is cross-platform CoreCLR binary which using Microsoft IL pseudo-code.
 
+Included `webone.service` file can be used as template to start WebOne as systemd service. See systemd manuals about how to add a service.
+
 ## Install on other distributions
 Steps for installing on other distributions are similar to Ubuntu, but it is better to follow Microsoft recommendations: 
 * https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-ubuntu-1910
@@ -136,34 +146,9 @@ For Raspbian 10 try to use `WebOne.version.linux-arm.deb` package, for latest Pi
 Also I haven't checked, but on rooted 32-bit Android devices ARM-version of WebOne can be used too. Use [steps above](#install-manually) for ARM-32 architecture. ARM-64 builds of WebOne will be provided soon if need. Note that you need a terminal emulator and a text editor to use WebOne.
 
 
-## Start as systemd Service
-1. In `/etc/WebOne/webone.conf`, section `[Server]`:
-   - Change the `Port` to something above 1024, e.g. 8080
-   - Comment out the line startwing with `LogFile`
-2. Create file `/etc/systemd/system/webone.service` with the following content:
-   ```
-   [Unit]
-   Description=WebOne Proxy
-   Requires=network-online.target
-   After=network-online.target
+## Run in Docker
+The project currently does not providing Docker packages, however community saying that WebOne can run inside Docker containers. See: https://github.com/atauenis/webone/issues/15#issuecomment-757252102
 
-   [Service]
-   Type=simple
-   DynamicUser=yes
-   ExecStart=/usr/local/bin/WebOne
-   # For some reason WebOne needs access to a real TTY, otherwise it continuously eats 100% CPU.
-   # TTY /dev/tty20 is usually unused so we connect to this.
-   StandardInput=tty-force
-   TTYPath=/dev/tty20
-   StandardOutput=journal
-
-   [Install]
-   WantedBy=default.target
-   ```
-3. Refresh systemd:
-   `systemctl daemon-reload`
-4. Start WebOne now, and also automatically after reboots:
-   `systemctl enable --now webone`
 
 ## Manual run
 To use Windows builds of WebOne on Linux or macOS, it is possible to run them even if there are no native executable file:
