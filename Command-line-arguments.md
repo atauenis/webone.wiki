@@ -12,7 +12,7 @@ All arguments, including Port number and Configuration file name are optional.
 `webone NAME.EXT` - use **`NAME.EXT`** configuration file instead of default webone.conf. May be used together with other arguments, even with both port selection: `webone 8080 configa.txt`.
 
 ## Log file 
-`webone -l X`, `webone --log X` - write operation log to file **`X`**. Equivalent to `LogFile` option of configuration file.
+`webone -l X`, `webone --log X` - write operation log to file **`X`**. Equivalent to `LogFile` option of configuration file. To disable logging, use `webone -l no`, `webone --log no`.
 
 ## Temporary directory 
 `webone -t X`, `webone --temp X` - specify a directory **`X`** for temporary files. Equivalent to `TemporaryDirectory` option of configuration file.
@@ -25,3 +25,6 @@ All arguments, including Port number and Configuration file name are optional.
 
 ## Header or body dumping
 `webone --dump-headers filename-%Url%-.log` or `webone --dump-requests filename-%Url%-.log` - add dumping of all headers or POST requests to a file, named through mask **`filename-%Url%-.log`** (`%Url%` will be replaced with actual URLs of that requests). See [[AddHeaderDumping|Sets of edits#addheaderdumping]] edit set rule for details and precautions.
+
+## Daemon mode
+`webone --daemon` - don't write log messages to console (STDOUT). This may be used to enlarge perfomance on high load or to prevent flooding in `/var/log/syslog` file on *nix when using systemd. All log messages will still writing to active log file. But if the log file cannot be opened for write, WebOne will report the error to console and then quit.
