@@ -39,7 +39,7 @@ There are DEB packages for Ubuntu 16.04 LTS (Xenial), 18.04 LTS (Bionic), 20.04 
    $ wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.10.4/WebOne.0.10.4.linux-x64.rpm
+   $ wget https://github.com/atauenis/webone/releases/download/v0.10.4/WebOne.0.10.4.linux-x64.deb
    $ sudo apt install ./WebOne.0.10.4.linux-x64.deb
    ```
    For other versions of Ubuntu or Debian, change `ubuntu/20.04` to your distribution name and version. WebOne version and architecture (`0.10.4`&`linux-x64`) also may be different.
