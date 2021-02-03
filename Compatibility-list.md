@@ -54,6 +54,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Blazer|4.3|Perfect|(Palmovod @ phantom.sannata.org)|
 |Netfront|3.0|Perfect|(Palmovod @ phantom.sannata.org)|
 |Netfront|3.5|Perfect|(Palmovod @ phantom.sannata.org)|
+|WinMosaic|0.6|Bad|Don't support proxies|
 
 The list does not include well-known limitations of browsers.
 
