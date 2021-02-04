@@ -28,9 +28,6 @@ In case of unavailability of the site due to content removal (on Server Not Foun
 
 Older browsers cannot correctly display "Wayback Machine doesn't have that page archived" messages from Internet Archive. For them there are possibility to replace the message with built into WebOne. To disable 404 message replacing, unset [_ShortenArchiveErrors_](https://github.com/atauenis/webone/wiki/Configuration-file#server-options) option.
 
-## Local server
-For some content patches it's need to replace entire JS or CSS file with a own self-made. To prevent requirement to post the patched file on a public server, the file can be placed in WebOne working directory and be get via special URL: http://proxyhost:port/!file/?name=filename.ext&type=text/plain.
-
 ## File format converting
 Because older browsers cannot correctly display pictures in WebP and PNG formats, WebOne can convert them to acceptable [[picture formats]] like GIF or even XBM. This feature also can be used to convert video files, if the Proxy is running on a fast modern machine with fast Internet connection. See more in [configuration manual](https://github.com/atauenis/webone/wiki/Configuration-file#fixabletype-lists).
 
