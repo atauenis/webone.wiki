@@ -77,3 +77,4 @@ Name|URL|Browser|WebOne version|Notes|
 |VOGONS|http://www.vogons.org/|Any|0.10.2|Need to remove `vogons.org` from ForceHttps list in webone.conf. **Fixed in 0.10.3pre.**|
 |VOGONS|http://www.vogons.org/|K-Meleon 75.1|0.10.2|No styles, can't log in.|
 |YouTube|http://www.youtube.com/watch?v=...|K-Meleon 75.1|0.10.2|No video playback: `Error: Untrusted URL: https://somedomain.googlevideo.com/videoplayback?......`|
+|GitHub|http://github.com/|Chrome 88|0.10.5|Cannot log in in local mode ("What‽ Your browser did something unexpected. Please contact us if the problem persists."). Probably, GitHub detecting that there is a proxy or bot.|
