@@ -73,6 +73,21 @@ _Added in v0.10.1._
 ## Editing rules
 If the Set is applicable for current HTTP request/response, all of Set's editing rules will be applied to the operation.
 
+#### Available masks
+Every editing rule can contain masks (e.g. `%UrlNoQuery%`), which will be replaced by actual content when processed by WebOne.
+
+* **%URL%** - original URL (non encoded). _Added in v0.4.0._
+* **%Url%** - URL-encoded original URL (https://example.com -> https%3A%2F%2Fexample.com), don't confuse with **%URL%** which is not encoded. _Added in v0.9.2._
+* **%UrlNoQuery%** - original URL without ?arguments=. _Added in v0.9.2._
+* **%UrlNoPort%** - original URL without port number (if any). _Added in v0.8.1._
+* **%UrlNoDomain%** - part of original URL without domain name. _Added in v0.6.1._
+* **%UrlDomain%** - domain name of the original URL. _Added in v0.10.5._
+* **%UrlHttps%** - original URL with forced HTTPS protocol. _Added in v0.9.2._
+* **%UrlHttp%** - original URL with forced insecure HTTP protocol. _Added in v0.9.2._
+* **%ProxyHost%** - proxy host name. May be useful for using of in-proxy converters. _Added in v0.9.0._
+* **%ProxyPort%** - proxy working port. _Added in v0.9.0._
+* **%Proxy%** - shortcode for **%ProxyHost%:%ProxyPort%** which also may be equal to DefaultHostName setting. _Added in v0.9.2._
+
 ### AddRedirect
 Return a HTTP-302 redirect to a particular URL.
 
