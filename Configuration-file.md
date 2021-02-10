@@ -13,7 +13,7 @@ If any parameter is not written in real configuration file or if the file cannot
 
 Default configuration file is containing optimal settings for most of users. However, some of them are not really default (e.g. same as if they would't typed in configuration file at all).
 
-_The article has been written for WebOne version 0.10.4.0._
+_The article has been written for WebOne version 0.10.5.0._
 
 ## [Server] options
 The section configures common proxy server settings.
@@ -32,6 +32,7 @@ The section configures common proxy server settings.
 * **LogFile** - path to file which should contain log of operations through the proxy. Default: **no log file**. LogFile can be overriden by starting server as `webone --log LOGFILENAME` or `webone --log no`.
 * **AppedLogFile** - similar to LogFile, but the log file will be appended rather than erased on start time. Default: **no log file**.
 * **AllowConfigFileDisplay** - enable or disable http://localhost:port/!webone.conf page which displays active configuration file. Default: **enable**.
+* **DisplayStatusPage** - configures content of proxy server status page (http://localhost:port/). It can be a `short` status page, `full` (with some debug information), or the page should `no` have content (to disable the status page). Default: **full**.
 
 ## [ForceHttps] list
 WebOne can automatically convert HTTP traffic to HTTPS. But some sites have incorrect redirection from old HTTP to new and secure HTTPS. The example is phantom.sannata.org where (on January, 2021) still used a Meta-Refresh tag to redirect clients which is not a good practice. Those sites (domain names) should be added to the ForceHttps list. It's some looking like [[HSTS]] list in modern browsers so it also can be used for security purposes.
@@ -59,26 +60,18 @@ See above.
 
 ## [FixableURL:] sections
 **Obsolete since v0.10.0. Please use Sets of edits with `AddRedirect` edition rule.**
+
 To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections are included in default webone.conf file.
 
 The section header should contain regular expression mask for detection of "unwanted" URL. Be careful here and don't forget to add string begin and string end anchors.
 
 * **ValidMask** - to simplify RegExp masks after entering the section the URL checks again to contain second RegExp from this parameter. If the URL containing something from it, any processing stops and no redirections occur.
-* **Redirect** - the redirection destination address. May contain masks:
-    * **%URL%** - original URL (non encoded).
-    * **%UrlNoQuery%** - original URL without ?arguments=
-    * **%UrlHttps%** - original URL with forced HTTPS protocol
-    * **%UrlHttp%** - original URL with forced insecure HTTP protocol
-    * **%Url%** - URL-encoded original URL (https://example.com -> https%3A%2F%2Fexample.com), don't confuse with **%URL%** which is not encoded.
-    * **%ProxyHost%** - proxy host name. May be useful for using of in-proxy converters.
-    * **%ProxyPort%** - proxy working port.
-    * **%Proxy%** - shortcode for **%ProxyHost%:%ProxyPort%** which also may be equal to DefaultHostName setting.
+* **Redirect** - the redirection destination address. May contain [masks](Sets-of-edits#available-masks).
 * **Internal** - the redirection can be hidden from browser. Enable internal redirectons to solve problems if any.
-
-In included default webone.conf this section is used to downgrade JavaScript frameworks used on pages to older versions and to redirect some URLs to their archived copies.
 
 ## [ContentPatch:] lists
 **Obsolete since v0.10.0. Please use Sets of edits with `AddFind` and `AddReplace` edit rules.**
+
 Some text-based stuff in traffic can be edited like "Find and replace" feature of most popular text editors. This section is analog of that feature. It can edit (or "apply patches") anything in files of types listed in TextTypes list. This may be useful for patching modern JavaScript code for running in Netscape 3 or to fix Microsoft CDF files.
 
 The section name containing Regular Expression mask and capture groups used to find blocks that should be edited.
@@ -89,21 +82,13 @@ The section name containing Regular Expression mask and capture groups used to f
 Tip: Use RegExp debuggers to create excellent masks and shorten time of Content Patch developing. I'm recommending [RegExr](https://regexr.com/) ([Flash](http://www.regexr.com/v1/WWWRegExr.swf)) and [Regular Expressions 101](https://regex101.com/).
 
 ## [FixableType:] lists
-**Obsolete since v0.10.0. Please use Sets of edits with `OnContentType` detection rule and `AddRedirect` edit rule or Sets of edits with `OnContentType` detection rule and `AddConvert` edit rules. The second way (seamless mode) is better. The first is a equivalent to [FixableType:], but have may cause some problems with CAPTCHAs and some servers.**
+**Obsolete since v0.10.0. Please use Sets of edits with `OnContentType` detection rule and `AddRedirect` edit rule or Sets of edits with `OnContentType` detection rule and `AddConvert` edit rules. The second way (seamless mode) is better. The first is a equivalent to [FixableType:], but may cause problems with CAPTCHAs and some servers, because such pictures are getting downloaded twice.**
 
 List of online file format converters that can be used with WebOne. They may be used, for example, to convert WebP graphics to GIF. The proxy server will redirect client on any attempt to download a file with MIME type from name of the section.
 
 * **IfUrl** - RegExp mask of URLs where the rule should be used.
 * **NotUrl** - RegExp mask of URLs wherу the rule should **not** be used.
-* **Redirect** - URL of a online converter which should make the conversion. May contain masks:
-    * **%URL%** - original URL (non encoded).
-    * **%UrlNoQuery%** - original URL without ?arguments=
-    * **%UrlHttps%** - original URL with forced HTTPS protocol
-    * **%UrlHttp%** - original URL with forced insecure HTTP protocol
-    * **%Url%** - URL-encoded original URL (https://example.com -> https%3A%2F%2Fexample.com), don't confuse with **%URL%** which is not encoded.
-    * **%ProxyHost%** - proxy host name. May be useful for using of in-proxy converters.
-    * **%ProxyPort%** - proxy working port.
-    * **%Proxy%** - shortcode for **%ProxyHost%:%ProxyPort%** which also may be equal to DefaultHostName setting.
+* **Redirect** - URL of a online converter which should make the conversion. May contain [masks](Sets-of-edits#available-masks).
 
 ## [Converters] list
 White list of file format converters that can be used inside WebOne as a equivalent to online converter(s). The converters are local executable files (on Windows - EXE, COM, BAT, CMD and such) that can get 2-4 arguments. Converter entry should contain converter executable file name and masks for all arguments (see below). The default converter is ImageMagick's `convert`, running as `convert %SRC% %ARG1% %DEST% %ARG2%` (`convert.exe SOURCE.EXT -ARGUMENT1 VALUE1 DESTINATION.EXT -ARGUMENT2 VALUE2`).
@@ -144,6 +129,8 @@ To solve problems with encodings, the configuration file should be saved in UTF-
 See comments in default configuration file for notes about bugs in the current version and recent changes.
 
 Change log:
+[0.10.5](https://github.com/atauenis/webone/compare/v0.10.4...v0.10.5#diff-743d996a5c18ed161e322a393c2b0cc6)
+[0.10.4](https://github.com/atauenis/webone/compare/v0.10.3...v0.10.4#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.3](https://github.com/atauenis/webone/compare/v0.10.2...v0.10.3#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.2](https://github.com/atauenis/webone/compare/v0.10.1...v0.10.2#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.1](https://github.com/atauenis/webone/compare/v0.10.0...v0.10.1#diff-743d996a5c18ed161e322a393c2b0cc6)
