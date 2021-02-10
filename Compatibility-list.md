@@ -65,16 +65,18 @@ Notes about known issues on opening some websites via WebOne.
 
 Name|URL|Browser|WebOne version|Notes|
 |---|---|---|---|---|
-|Yandex Maps|http://maps.ya.ru|K-Meleon 75.1|Any|Static page, gray canvas instead of map tiles. Anything doesn't work: `Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://yastatic.net/react/16.8.3/react-with-dom.min.js. This can be fixed by moving the resource to the same domain or enabling CORS.`. These errors are for all JSes of Yandex services.|
+|Yandex Maps|http://maps.ya.ru|K-Meleon 75.1|0.10.2|Static page, gray canvas instead of map tiles. Anything doesn't work: `Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://yastatic.net/react/16.8.3/react-with-dom.min.js. This can be fixed by moving the resource to the same domain or enabling CORS.`. These errors are for all JSes of Yandex services.|
 |Insane Pictures|http://ipic.su|Any|0.9.0|Refuses image uploading. **Fixed in 0.9.1.**|
 |Old-DOS|http://old-dos.ru|IE 3|0.9.0|Can't download archives (TrustFailure). **Fixed in 0.9.1.**|
-|VKontakte|http://m.vk.com|Any|0.9.1|Cannot log in, server refuses valid username/passwords.|
-|VKontakte|http://m.vk.com|FF 1.0|0.10a1|Endless reload.|
+|VKontakte|http://m.vk.com|Any|0.10.5|Cannot log in, server refuses valid username/passwords. `Login failed. Please make sure that you've entered your login and password correctly.`|
+|VKontakte|http://m.vk.com|FF 1.0-3.6|0.10.5|Endless reload if **JS is enabled**.|
 |Google Maps|http://maps.google.com:443|Any|Any|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|Any|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Any|Any|Win7 server must have updates (at least KB2992611).|
 |The Drudge Report 2020| http://www.drudgereport.com|IE 3/Netscape 3|Any|Set `UserAgent=Mozilla/4.75 [en] (Windows NT 5.0; U)` to get away `error 1010` message.|
-|VOGONS|http://www.vogons.org/|Any|0.10.2|Need to remove `vogons.org` from ForceHttps list in webone.conf. **Fixed in 0.10.3pre.**|
+|VOGONS|http://www.vogons.org/|Any|0.10.2|(2020) Need to remove `vogons.org` from ForceHttps list in webone.conf. **Fixed in 0.10.3.**|
+|VOGONS|http://www.vogons.org/|Any|0.10.5|(2021) Need to remove `vogons.org` from webone.conf at all. **Fixed in 0.10.6pre.**|
 |VOGONS|http://www.vogons.org/|K-Meleon 75.1|0.10.2|No styles, can't log in.|
+|VOGONS|http://www.vogons.org/|Any|0.10.5|Can't log in.|
 |YouTube|http://www.youtube.com/watch?v=...|K-Meleon 75.1|0.10.2|No video playback: `Error: Untrusted URL: https://somedomain.googlevideo.com/videoplayback?......`|
 |GitHub|http://github.com/|Chrome 88|0.10.5|Cannot log in in local mode ("What‽ Your browser did something unexpected. Please contact us if the problem persists."). Probably, GitHub detecting that there is a proxy or bot.|
