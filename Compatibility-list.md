@@ -3,14 +3,32 @@ List of host software, browsers and sites that are tested with WebOne.
 # Server software
 WebOne since version 0.10 is designed to work in Microsoft .NET Core Runtime v3.1. So it is compatible with [all systems](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md) which can run the Runtime. Note that it is using system network stack to connect to web sites, and rely on all updates for it.
 
-The recommended platforms for WebOne are Windows 10 1607 and Ubuntu 18.04 LTS.
+The recommended platforms for WebOne are Windows 10 1607 and Ubuntu 20.04 LTS.
 
 * Kaspersky Anti-Virus - sometimes can hardly slow down operation of Proxy due to traffic scan. If clients are losing images or some pages (due to time outs), disable HTTPS traffic scan.
+* Windows Defender Firewall - need to open inbound port to allow access from other PCs. Not need to use with browsers on localhost.
 * Apache, IIS, Nginx (any version) - make sure that Web server and WebOne Proxy server are working on different ports.
 * MS Virtual PC - set real LAN card as Adapter 1 in Networking settings of virtual machine to access WebOne on host PC from guest.
 * Oracle VirtualBox - set Network Bridge in network settings of VM to access WebOne on host PC from guest.
+* Linux - don't like running as systemd dynamic user without setting $HOME variable. There is a workaround in WebOne deb/rpm packages.
 
-# Browser compatibility
+## Tested server OSes
+
+* :heavy_check_mark: Windows 7 SP1 with updates, Windows 8.1 with updates, Windows 10: 1507, 1607, 2004, 20H2.
+* :heavy_check_mark: Ubuntu 18.04, Ubuntu 20.04, Debian 10, Debian 11 (January 2021).
+
+* :green_circle: Raspbian 10 (community-reported).
+* :green_circle: macOS 10.13+ (community-reported).
+
+* :white_check_mark: Windows 7 SP1 without updates (fresh install), Windows 8.1 without updates.
+
+* :x: Windows XP SP3, Windows Vista SP2, Windows Server 2008 SP2 with all non-ESU updates (v6.0.6003 from January 2020).
+* :x: MacOS X 10.7, 10.8.
+
+_Legend:_
+_**Green** - working. **White** - runs, but have some problems. **Red** - does not work at all._
+
+# Tested browsers
 
 All browsers that support HTTP Proxy servers can be used with WebOne. Known problems and workarounds are below:
 
@@ -20,6 +38,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |MS IE|2.0|Good|No FTP, Gopher|
 |MS IE|3.0|Perfect||
 |MS IE|4.0|Good||
+|MS IE|4.0 SP2|Perfect||
 |MS IE|5.x|Perfect|Write in `%windir%/system32/drivers/etc/hosts` file `192.168.x.y wpad` line to enable automatic detection of proxy in IE 5+.|
 |MS IE|6.0|Perfect|--//--|
 |MS IE|6.0 SP1|Perfect|--//--|
@@ -55,6 +74,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Netfront|3.0|Perfect|(Palmovod @ phantom.sannata.org)|
 |Netfront|3.5|Perfect|(Palmovod @ phantom.sannata.org)|
 |WinMosaic|0.6|Bad|Don't support proxies|
+|Highwire|?|Some|Work only in local mode. (Robv @ atari-forum.com)|
 
 The list does not include well-known limitations of browsers.
 
@@ -76,7 +96,8 @@ Name|URL|Browser|WebOne version|Notes|
 |The Drudge Report 2020| http://www.drudgereport.com|IE 3/Netscape 3|Any|Set `UserAgent=Mozilla/4.75 [en] (Windows NT 5.0; U)` to get away `error 1010` message.|
 |VOGONS|http://www.vogons.org/|Any|0.10.2|(2020) Need to remove `vogons.org` from ForceHttps list in webone.conf. **Fixed in 0.10.3.**|
 |VOGONS|http://www.vogons.org/|Any|0.10.5|(2021) Need to remove `vogons.org` from webone.conf at all. **Fixed in 0.10.6pre.**|
-|VOGONS|http://www.vogons.org/|K-Meleon 75.1|0.10.2|No styles, can't log in.|
+|VOGONS|http://www.vogons.org/|K-Meleon 75.1|0.10.2|No styles. **Fixed in v0.10.5.**|
 |VOGONS|http://www.vogons.org/|Any|0.10.5|Can't log in.|
 |YouTube|http://www.youtube.com/watch?v=...|K-Meleon 75.1|0.10.2|No video playback: `Error: Untrusted URL: https://somedomain.googlevideo.com/videoplayback?......`|
 |GitHub|http://github.com/|Chrome 88|0.10.5|Cannot log in in local mode ("What‽ Your browser did something unexpected. Please contact us if the problem persists."). Probably, GitHub detecting that there is a proxy or bot.|
+|phpBB 3.3 forums|e.g. http://atari-forum.com/|Any|0.10.5|Can't log in in local mode|
