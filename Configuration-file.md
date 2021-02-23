@@ -13,7 +13,7 @@ If any parameter is not written in real configuration file or if the file cannot
 
 Default configuration file is containing optimal settings for most of users. However, some of them are not really default (e.g. same as if they would't typed in configuration file at all).
 
-_The article has been written for WebOne version 0.10.5.0._
+_The article has been written for WebOne version 0.10.6.0._
 
 ## [Server] options
 The section configures common proxy server settings.
