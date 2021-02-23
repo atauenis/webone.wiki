@@ -3,6 +3,8 @@ Official builds of WebOne for Microsoft Windows are available for download in [r
 * WebOne._ver_.win-_arch_-full.zip - full version with video- and YouTube-related stuff included.
 * WebOne._ver_.win-_arch_-full-self-contained.zip - same as full, but with .NET Core Runtime been included.
 
+See also: [[Linux installation]] | [[MacOS X installation]].
+
 ## Prerequisites
 WebOne Proxy Server requires an supported version of Windows (32 or 64 bit or ARM) and .NET Core Runtime 3.1.
 
@@ -16,19 +18,19 @@ The server host operating system can be:
 
 __*__ - Probably if all web sites can be opened correctly in Internet Explorer 11, all required updates are already installed.
 
-Even if the OS version is supported, there is **[Microsoft .NET Core Runtime 3.1](https://dotnet.microsoft.com/download/dotnet-core/3.1)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. Not need for `full-self-contained` builds.
+Even if the OS version is supported, there is **[Microsoft .NET Core Runtime 3.1](https://dotnet.microsoft.com/download/dotnet-core/3.1)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. The Runtime isn't need for `full-self-contained` builds.
 
-At time of writing of this article, the latest version of Runtime is 3.1.10:
-* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.10-windows-x86-installer .
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.10-windows-x64-installer.
-* For **ARM** (Windows IoT Core) the Runtime should have ARM32 architecture: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.10-windows-arm32-binaries.
+At time of writing of this article, the latest version of Runtime is 3.1.12:
+* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.12-windows-x86-installer .
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.12-windows-x64-installer.
+* For **ARM** (Windows IoT Core) the Runtime should have ARM32 architecture: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.12-windows-arm32-binaries.
 
 ## Installing
 The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **msi** installer, but WebOne can run from any directory where the archive is unpacked.
 
 WebOne is a console application. It can be started from Command Prompt or from a shortcut. On first time it will configure system to work without administrator privileges. If you don't want to allow WebOne made these configurations, you may [do them manually](#how-to-run-without-admin-privileges) or simply run WebOne with administrator rights.
 
-On all Windows-based systems it's need to allow inbound traffic on TCP port 8080 (or other used) for system process (allowing only WebOne.exe is not enough as it using http.sys for network tasks, which is a hidden NT service running in kernel). On first run, WebOne will try to open the port automatically.
+On all Windows-based systems it's need to allow inbound traffic on TCP port 8080 (or other used) for system process (allowing only WebOne.exe is not enough as it using http.sys, the HTTP kernel-mode driver included in Windows). On first run, WebOne will try to open the port automatically.
 
 The configuration file is `webone.conf`. It is not need to edit configuration file to use your proxy server with Windows-based clients inside LAN. If any clients are planned to be not only Windows-based (or if the server is not visible in "My Network Places"/"Network Neighborhood" folder from clients), it is need to set IP address of server machine in `DefaultHostName` section of configuration file.
 
