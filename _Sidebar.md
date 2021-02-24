@@ -1,6 +1,9 @@
 * [Release Archive](https://github.com/atauenis/webone/releases)
 * [Website edits](https://github.com/atauenis/webone/discussions/categories/website-patches)
-* [Known bugs](https://github.com/atauenis/webone/issues?q=is%3Aissue+label%3Abug)
+* [[Website edits' syntax|Sets of edits]]
+* [Known bugs](https://github.com/atauenis/webone/issues?q=is%3Aissue+label%3Abug) / [Report a new bug](https://github.com/atauenis/webone/issues/new/choose)
 * [[Windows installation]]
 * [[Linux installation]]
-* [[MacOS X installation]]
+* [[macOS Installation|MacOS X installation]]
+* [[Configuration file]]
+* [[Command line arguments]]
