@@ -17,7 +17,7 @@ Links:
 1. http://msdn.microsoft.com/en-us/library/cc351024(VS.85).aspx ([archived](http://web.archive.org/web/20130110180430/http://msdn.microsoft.com/en-us/library/cc351024(VS.85).aspx) / [older archived version](http://web.archive.org/web/20080508154319/http://msdn.microsoft.com/en-us/library/cc351024(VS.85).aspx)).
 2. https://docs.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/platform-apis/ms532849(v=vs.85)
 
-IE 9/10 and early versions of IE 11 likes most of CSS3 stuff only with `-ms-` prefix. Some color-related parts of CSS3 have their analogs in IE 5.5-9 as DXImageTransform.
+IE 9/10 and early versions of IE 11 likes most of CSS3 stuff only with `-ms-` prefix. Some color-related parts of CSS3 have their analogs in IE 5.5-9 as DXImageTransform. Probably also should work in IE 4/5 too ([rtfm](https://docs.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/platform-apis/ms532847(v=vs.85)#downlevel-support-and-internet-explorer-40-filters)).
 
 IE 4-6 have non-standard CSS implementation and needs own stylesheets, not same as for other browsers.
 
