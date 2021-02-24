@@ -4,6 +4,6 @@
 * [Known bugs](https://github.com/atauenis/webone/issues?q=is%3Aissue+label%3Abug) / [Report a new bug](https://github.com/atauenis/webone/issues/new/choose)
 * [[Windows installation]]
 * [[Linux installation]]
-* [[macOS Installation|MacOS X installation]]
+* [[macOS installation|MacOS X installation]]
 * [[Configuration file]]
 * [[Command line arguments]]
