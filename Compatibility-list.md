@@ -101,3 +101,5 @@ Name|URL|Browser|WebOne version|Notes|
 |YouTube|http://www.youtube.com/watch?v=...|K-Meleon 75.1|0.10.2|No video playback: `Error: Untrusted URL: https://somedomain.googlevideo.com/videoplayback?......`|
 |GitHub|http://github.com/|Chrome 88|0.10.5|Cannot log in in local mode ("What‽ Your browser did something unexpected. Please contact us if the problem persists."). Probably, GitHub detecting that there is a proxy or bot.|
 |phpBB 3.3 forums|e.g. http://atari-forum.com/|Any|0.10.5|Can't log in in local mode|
+|IPv6 sites|e.g. http://6.ifconfig.pro/|Any|0.10.6|Operating correctly|
+|IPv6 sites by IP|e.g. http://[2604:180:f1::92]/|Any|0.10.6|Returning `Bad Request (Invalid url: http://[2604:8088/)`|
