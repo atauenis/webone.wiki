@@ -8,7 +8,7 @@ _Graphics Interchange Format_ (*.gif, image/gif). The current version, GIF89a, w
 This format is known by most of web browsers since introduction of inline pictures (`<IMG>` tag).
 
 ## XBM
-_X10 BitMap_ (*.xbm, image/x‑xbitmap). It is format of pictures in UNIX X Server since mid-1980s. This format is text-based (exactly, it's a dialect of C) and can contain black&white graphics. Because most of first web browsers were developed for UNIX-class systems, XBM was first graphics format used in the WWW.
+_X10 BitMap_ (*.xbm, image/x‑xbitmap). It is format of pictures in UNIX X Window System since mid-1980s. This format is text-based (exactly, it's a dialect of C) and can contain black&white graphics. Because most of first web browsers were developed for UNIX-class systems, XBM was first graphics format used in the WWW.
 
 This format is also known by most of web browsers, but even on UNIX it was marked as legacy in 1989 and support for XBM was dropped in most of modern browsers.
 
@@ -24,6 +24,9 @@ Support for PNG was first appear in first betas of Microsoft Internet Explorer 4
 
 ## WebP
 _Web Picture_ (.webp, image/webp). In 2010 Google developed a replacement for PNG, which the "Corporation of goodness" seemed obsolete (and not sufficiently unified with Google's WebM/VP8 video codec). Google Chrome and Opera [got](https://caniuse.com/#feat=webp) support for WebP almost immediately after introduction of the format. Android OS included this format support since Android 4.0. But support of WebP in Firefox was added only in version 65. Safari, MS IE and older versions of Edge cannot display anything in WebP. Support in Edge still remains limited.
+
+## SVG
+_Scalable Vector Graphics_ (.svg, image/svg+xml). This format differs from all other in the kind of which it stores. SVG is a format of vector pictures, using real graphic elements instead of pixels. These pictures can be easily scaled or displayed on any device or even printed without quality loss. The SVG format was introduced in 1999, however initially was supported only by third-party plugins like Adobe SVG Viewer (included in Adobe Acrobat Reader 5). Mozilla has added support for displaying SVG in `<object>`/`<embed>` tags in Gecko 1.8 / Firefox 1.5 (however [custom builds](http://web.archive.org/web/20030411024819/http://www.mozilla.org/projects/svg/build.html) of Mozilla Suite with SVG support became available earlier). Later released Firefox 4.0 got support for SVG pictures in `<img>` tag and CSS styles. There also is SVG support in Opera 8.0+, Apple Safari 3.1+, Android 3.0+, Microsoft Internet Explorer 9.0+.
 
 # Convertion
 WebOne includes image file converter based on ImageMagick. On any attempt to download a "modern" image file WebOne converts it on fly to a correct format.
