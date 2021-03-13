@@ -32,4 +32,6 @@ Older browsers cannot correctly display "Wayback Machine doesn't have that page 
 Because older browsers cannot correctly display pictures in WebP and PNG formats, WebOne can convert them to acceptable [[picture formats]] like GIF or even XBM. This feature also can be used to convert video files, if the Proxy is running on a fast modern machine with fast Internet connection. See more in [configuration manual](https://github.com/atauenis/webone/wiki/Configuration-file#fixabletype-lists).
 
 ## Anything more?
-I have many ideas what can be added to the Proxy, but if you have own suggestions, you may leave them in [GitHub Issues](https://github.com/atauenis/webone/issues) with `enhancement` tag.
+I (the main developer, Alexander "atauenis" Tauenis) have many ideas about what can be added to the Proxy, but if you have own suggestions, you may leave them in [GitHub Issues](https://github.com/atauenis/webone/issues) with `enhancement` tag.
+
+Also if you know C# and HTML/CSS/JS/HTTP/XML, the project wants your skill. We are welcome forks and pull requests with new features and bug fixes.
