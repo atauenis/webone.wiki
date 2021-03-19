@@ -12,6 +12,7 @@ Web standards timeline:
 * [[Graphics support|Picture formats]]
 * [[CSS support|Changes-in-CSS]]
 
-Internal stuff:
+Developer corner:
 * [Web Archive API](https://github.com/atauenis/webone/wiki/Wayback-Machine)
 * [[Compatibility list]]
+* [[Internal URLs]]
