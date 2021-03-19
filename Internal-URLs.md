@@ -1,0 +1,69 @@
+WebOne is not a simple HTTP Proxy Server. It also includes a small HTTP Server (running on same port as the proxy) which enables access to in-proxy internal pages.
+
+There is a list of them. Some pages have multiple URLs for easier access.
+
+## Status page
+* http://localhost:8080/
+* http://localhost:8080/!
+* http://localhost:8080/!/
+
+This page contains information about the server, its current load and debug information. The page look can be configured via `DisplayStatusPage` setting in webone.conf. It can be `short` (the default value, meaning that the page will contain only some status information), `full` (with all IP addresses of the machine and information about which is set as default in `DefaultHostName` setting) and `no` (the status page containing only WebOne version and nothing more).
+
+## File format converter
+* http://localhost:8080/!convert/
+
+WebOne can launch external programs (like ImageMagick, FFmpeg, etc) to perform converting file formats. They are used to convert images (e.g. from WebP to GIF) and to convert or download videos (e.g. to watch YouTube in VLC on slow machines).
+
+Required arguments:
+* **url=** - remote file URL. It will be downloaded and then converted.
+* _or_ **src=** - the path to the local file which should be converted. This option may be deprecated in future releases for security purposes.
+
+Optional arguments:
+* **util=** - the converter utility which should be used. Default if omitted: `convert` (ImageMagick).
+* **dest=** - destination file extension. Default if omitted: `xbm`.
+* **type=** - destination file MIME content-type. Default if omitted: `image/x-xbitmap`.
+* **arg=** - first argument for converter program.
+* **arg2=** - second argument for converter program.
+
+The converters are set up in [Converters](Configuration-file#converters-list) list in configuration file.
+
+## Image conversion test
+* http://localhost:8080/!img-test/
+
+This page can be used to verify if the ImageMagick picture converter is working.
+
+## Clear temporary files
+* http://localhost:8080/!clear/
+
+Some converters are producing temporary files. They are not used again at all, and can be removed by opening this page.
+
+## Proxy Automatic Configuration script
+* http://localhost:8080/!pac/
+* http://localhost:8080/auto/
+* http://localhost:8080/auto
+* http://localhost:8080/auto.pac
+* http://localhost:8080/wpad.dat
+* http://localhost:8080/wpad.da
+
+To allow automatic configuration in browsers, WebOne hosts a PAC script (WPAD in Microsoft terminology). WebOne also can handle bug in IE 6.0 SP2, which is looking for `wpad.da` file instead of `wpad.dat`.
+
+## Robots.txt
+* http://localhost:8080/robots.txt
+
+Because the proxy also can act in "local mode" (used to browse the Web via browsers that don't support proxies), it is need to hide it from Web Spiders. So Google will not index your proxy if it have a public-accessible IP and someone linked it on its website.
+
+# Deprecated pages
+## WebOne.conf display
+* http://localhost:8080/!webone.conf/
+
+Initially there was an idea to open a public accessible proxy server. But some people don't like this idea as they don't know server's configuration. They think that it can be configured to sniff passwords&cookies. I'm deiced to make the configuration file public accessible. This can be enabled/disabled via `AllowConfigFileDisplay` option in the webone.conf. However, in future releases this will be impossible, as I'm planning to add support for multiple-file configuration (like in most of modern software), and this page will be removed.
+
+## Local file server
+* http://localhost:8080/!file/
+
+WebOne before v0.10.3 contained an simple file server, which allowed users to download files from the server PC. It was a security hole, and I'm deiced to remove the feature at all.
+
+## Code page list
+* http://localhost:8080/!codepages/
+
+Early versions of WebOne had the page to help with setting output encoding (code page) for particular browsers. The encodings was set via their numbers (e.g. English DOS = 437, Cyrillic DOS = 866, Latin Windows = 1252, etc), so this page was a hint-list. Since v0.10.0 it doesn't work and seems to be not need as the code pages can be set via their names. The equivalent list at Microsoft Documentation: https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding.getencodings?view=netcore-3.1 .
