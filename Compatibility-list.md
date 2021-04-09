@@ -5,12 +5,15 @@ WebOne since version 0.10 is designed to work in Microsoft .NET Core Runtime v3.
 
 The recommended platforms for WebOne are Windows 10 1607 and Ubuntu 20.04 LTS.
 
+## Known issues
+
 * Kaspersky Anti-Virus - sometimes can hardly slow down operation of Proxy due to traffic scan. If clients are losing images or some pages (due to time outs), disable HTTPS traffic scan.
 * Windows Defender Firewall - need to open inbound port to allow access from other PCs. Not need to use with browsers on localhost.
 * Apache, IIS, Nginx (any version) - make sure that Web server and WebOne Proxy server are working on different ports.
 * MS Virtual PC - set real LAN card as Adapter 1 in Networking settings of virtual machine to access WebOne on host PC from guest.
 * Oracle VirtualBox - set Network Bridge in network settings of VM to access WebOne on host PC from guest.
 * Linux - don't like running as systemd dynamic user without setting $HOME variable. There is a workaround in WebOne deb/rpm packages.
+* HFS (HTTP File Server) - sometimes may conflict with WebOne due to unknown [bug](https://github.com/atauenis/webone/issues/32). Solution: upgrade to latest build of Windows 10.
 
 ## Tested server OSes
 
