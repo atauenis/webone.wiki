@@ -13,7 +13,7 @@ If any parameter is not written in real configuration file or if the file cannot
 
 Default configuration file is containing optimal settings for most of users. However, some of them are not really default (e.g. same as if they would't typed in configuration file at all).
 
-_The article has been written for WebOne version 0.10.6.0._
+_The article has been written for WebOne version 0.10.7.0._
 
 ## [Server] options
 The section configures common proxy server settings.
@@ -129,6 +129,8 @@ To solve problems with encodings, the configuration file should be saved in UTF-
 See comments in default configuration file for notes about bugs in the current version and recent changes.
 
 Change log:
+[0.10.7](https://github.com/atauenis/webone/compare/v0.10.6...v0.10.7#diff-743d996a5c18ed161e322a393c2b0cc6)
+[0.10.6](https://github.com/atauenis/webone/compare/v0.10.5...v0.10.6#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.5](https://github.com/atauenis/webone/compare/v0.10.4...v0.10.5#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.4](https://github.com/atauenis/webone/compare/v0.10.3...v0.10.4#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.3](https://github.com/atauenis/webone/compare/v0.10.2...v0.10.3#diff-743d996a5c18ed161e322a393c2b0cc6)
