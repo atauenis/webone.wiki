@@ -58,38 +58,6 @@ See full article about the [[Sets of edits]].
 ## [Edit] sections
 See above.
 
-## [FixableURL:] sections
-**Obsolete since v0.10.0. Please use Sets of edits with `AddRedirect` edition rule.**
-
-To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections are included in default webone.conf file.
-
-The section header should contain regular expression mask for detection of "unwanted" URL. Be careful here and don't forget to add string begin and string end anchors.
-
-* **ValidMask** - to simplify RegExp masks after entering the section the URL checks again to contain second RegExp from this parameter. If the URL containing something from it, any processing stops and no redirections occur.
-* **Redirect** - the redirection destination address. May contain [masks](Sets-of-edits#available-masks).
-* **Internal** - the redirection can be hidden from browser. Enable internal redirectons to solve problems if any.
-
-## [ContentPatch:] lists
-**Obsolete since v0.10.0. Please use Sets of edits with `AddFind` and `AddReplace` edit rules.**
-
-Some text-based stuff in traffic can be edited like "Find and replace" feature of most popular text editors. This section is analog of that feature. It can edit (or "apply patches") anything in files of types listed in TextTypes list. This may be useful for patching modern JavaScript code for running in Netscape 3 or to fix Microsoft CDF files.
-
-The section name containing Regular Expression mask and capture groups used to find blocks that should be edited.
-* **Replace** - replacement mask. Use multiple RegExp capture groups to make complex [[content patches]].
-* **IfURL** - apply the patch only to content with specified URL (RegExp mask). Default: **`.*`** (all pages)
-* **IfType** - apply the patch only to content with specified MIME content type (RegExp mask). Default: **`.*`** (all text types)
-
-Tip: Use RegExp debuggers to create excellent masks and shorten time of Content Patch developing. I'm recommending [RegExr](https://regexr.com/) ([Flash](http://www.regexr.com/v1/WWWRegExr.swf)) and [Regular Expressions 101](https://regex101.com/).
-
-## [FixableType:] lists
-**Obsolete since v0.10.0. Please use Sets of edits with `OnContentType` detection rule and `AddRedirect` edit rule or Sets of edits with `OnContentType` detection rule and `AddConvert` edit rules. The second way (seamless mode) is better. The first is a equivalent to [FixableType:], but may cause problems with CAPTCHAs and some servers, because such pictures are getting downloaded twice.**
-
-List of online file format converters that can be used with WebOne. They may be used, for example, to convert WebP graphics to GIF. The proxy server will redirect client on any attempt to download a file with MIME type from name of the section.
-
-* **IfUrl** - RegExp mask of URLs where the rule should be used.
-* **NotUrl** - RegExp mask of URLs wherу the rule should **not** be used.
-* **Redirect** - URL of a online converter which should make the conversion. May contain [masks](Sets-of-edits#available-masks).
-
 ## [Converters] list
 White list of file format converters that can be used inside WebOne as a equivalent to online converter(s). The converters are local executable files (on Windows - EXE, COM, BAT, CMD and such) that can get 2-4 arguments. Converter entry should contain converter executable file name and masks for all arguments (see below). The default converter is ImageMagick's `convert`, running as `convert %SRC% %ARG1% %DEST% %ARG2%` (`convert.exe SOURCE.EXT -ARGUMENT1 VALUE1 DESTINATION.EXT -ARGUMENT2 VALUE2`).
 
@@ -123,6 +91,70 @@ To enable transliteration, add a [Translit] section to configuration file. It sh
 
 To solve problems with encodings, the configuration file should be saved in UTF-8 encoding and have `OutputEncoding` option set to anything other than `AsIs`.
 
+
+## Removed sections
+All of them were used in early versions of WebOne. In v0.10.x their support was kept for compatibility purposes, but in v0.11.0 the support will be dropped. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
+
+### [FixableURL:] sections
+**Support removed.** To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections are included in default webone.conf file.
+
+The section header should contain regular expression mask for detection of "unwanted" URL. Be careful here and don't forget to add string begin and string end anchors.
+
+* **ValidMask** - to simplify RegExp masks after entering the section the URL checks again to contain second RegExp from this parameter. If the URL containing something from it, any processing stops and no redirections occur.
+* **Redirect** - the redirection destination address. May contain [masks](Sets-of-edits#available-masks).
+* **Internal** - the redirection can be hidden from browser. Enable internal redirectons to solve problems if any.
+
+Upgrade to:
+```INI
+[Edit:ex title]
+IgnoreUrl=ex ValidMask
+AddRedirect=ex Redirect (only when no ex Internal)
+AddInternalRedirect=ex Redirect (only when ex Internal=yes)
+```
+
+### [ContentPatch:] lists
+**Support removed.** Some text-based stuff in traffic can be edited like "Find and replace" feature of most popular text editors. This section is analog of that feature. It can edit (or "apply patches") anything in files of types listed in TextTypes list. This may be useful for patching modern JavaScript code for running in Netscape 3 or to fix Microsoft CDF files.
+
+The section name containing Regular Expression mask and capture groups used to find blocks that should be edited.
+
+* **Replace** - replacement mask. Use multiple RegExp capture groups to make complex [[content patches]].
+* **IfURL** - apply the patch only to content with specified URL (RegExp mask). Default: **`.*`** (all pages)
+* **IfType** - apply the patch only to content with specified MIME content type (RegExp mask). Default: **`.*`** (all text types)
+
+Tip: Use RegExp debuggers to create excellent masks and shorten time of Content Patch developing. I'm recommending [RegExr](https://regexr.com/) ([Flash](http://www.regexr.com/v1/WWWRegExr.swf)) and [Regular Expressions 101](https://regex101.com/).
+
+Upgrade to:
+```INI
+[Edit]
+OnUrl=ex IfURL
+OnContentType=ex IfType
+AddFind=ex section title
+AddReplace=ex Replace
+```
+
+### [FixableType:] lists
+**Support removed.** List of online file format converters that can be used with WebOne. They may be used, for example, to convert WebP graphics to GIF. The proxy server will redirect client on any attempt to download a file with MIME type from name of the section.
+
+* **IfUrl** - RegExp mask of URLs where the rule should be used.
+* **NotUrl** - RegExp mask of URLs wherу the rule should **not** be used.
+* **Redirect** - URL of a online converter which should make the conversion. May contain [masks](Sets-of-edits#available-masks).
+
+Upgrade to:
+```INI
+[Edit]
+OnContentType=ex section title
+IgnoreUrl=ex NotUrl
+AddConvert=convert
+AddConvertDest=gif
+AddResponseHeader=Content-Type: image/gif
+;conversion options may differ depending on task
+
+; or (may break CAPTCHAs, but more identical to [FixableType:] feel, so don't recommended)
+[Edit]
+OnContentType=ex section title
+IgnoreUrl=ex NotUrl
+AddRedirect=ex Redirect
+```
 
 ***
 
