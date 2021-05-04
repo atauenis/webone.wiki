@@ -21,7 +21,7 @@ IgnoreUrl=webdav
 AddFind=<meta http-equiv="Content-Security-Policy"[a-zA-Z\ 0-9\'\"\-\=\;\*\:]*>
 AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 ```
-* :warning: Add `AuthenticateFile=/etc/webone.conf.d/passwd` (#41) or multiple `Authenticate=login:password` lines in config file (better, I think, as allow multiple passwd files).
+* :heavy_check_mark: Add ~`AuthenticateFile=/etc/webone.conf.d/passwd` (#41) or~ multiple `Authenticate=login:password` lines in config file (better, I think, as allow multiple passwd files).
 * :warning: Add `AddHeaderFind`, `AddHeaderReplace`,`AddRequestHeaderFind`, `AddRequestHeaderReplace`.
 * :warning: Rewrite processing of Edit Set rules (from raw string processing in Transit to some object-oriented).
 * :warning: Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
