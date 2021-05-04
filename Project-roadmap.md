@@ -1,0 +1,46 @@
+Ideas and plans for future versions.
+
+Implementation status shown here may be old. See Git [commit log](https://github.com/atauenis/webone/commits/master) in **master** branch since last tag (stable release) for actual information.
+
+## TODO (v0.10.8):
+None. Concentrate on 0.11 dev.
+
+## TODO (v0.11.0):
+* :heavy_check_mark: Multiple webone.conf: `[Include:path/filename.ext]`.
+* :heavy_check_mark: New configuration file parser, which will like extra spaces and tabs, and which can register any errors on every line with its number.
+* :heavy_check_mark: `WebOne.dll` -> `webone.dll` (tip from VOGONS).
+* :heavy_check_mark: `/etc/WebOne/webone.conf` -> `/etc/webone.conf`, `/etc/webone.conf.d/*.conf`
+* :heavy_check_mark: `AddOutputEncoding`, `AddTranslit`
+* :heavy_check_mark: `AuthenticateMessage`, `AuthenticateRealm` 
+* :heavy_check_mark: fix 407 on PAC if proxy password is set.
+* :warning: **Regression bug.** Fix `<!--Content-Security-Policy meta isn't need through WebOne-->="X-UA-Compatible" content="IE=edge">` instead of `<meta http-equiv="X-UA-Compatible" content="IE=edge">` because of bug in:
+```
+; Remove CSP (mostly due to 'upgrade-insecure-requests')
+[Edit]
+IgnoreUrl=webdav
+AddFind=<meta http-equiv="Content-Security-Policy"[a-zA-Z\ 0-9\'\"\-\=\;\*\:]*>
+AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
+```
+* :warning: Add `AuthenticateFile=/etc/webone.conf.d/passwd` (#41) or multiple `Authenticate=login:password` lines in config file (better, I think, as allow multiple passwd files).
+* :warning: Add `AddHeaderFind`, `AddHeaderReplace`,`AddRequestHeaderFind`, `AddRequestHeaderReplace`.
+* :warning: Rewrite processing of Edit Set rules (from raw string processing in Transit to some object-oriented).
+* :warning: Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
+* :warning: Update docs at wiki!
+
+## TODO (v0.11.1?)
+* :grey_question: fix #21
+* :grey_question: fix #35
+
+These bugs currently too difficult for me (@atauenis).
+
+## TODO (v0.12?):
+* switch to .NET 5.0
+* client banlist?
+* URL banlist?
+* AdBlock Plus rule support (#34)
+* webone.conf: comments from "!" as in ABP syntax
+
+## TODO (v??.??):
+* Keep-Alive connection support
+* GUI?
+* https://github.com/wheever/ProxHTTPSProxyMII integration?
