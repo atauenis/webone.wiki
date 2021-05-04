@@ -13,7 +13,7 @@ None. Concentrate on 0.11 dev.
 * :heavy_check_mark: `AddOutputEncoding`, `AddTranslit`
 * :heavy_check_mark: `AuthenticateMessage`, `AuthenticateRealm` 
 * :heavy_check_mark: fix 407 on PAC if proxy password is set.
-* :warning: **Regression bug.** Fix `<!--Content-Security-Policy meta isn't need through WebOne-->="X-UA-Compatible" content="IE=edge">` instead of `<meta http-equiv="X-UA-Compatible" content="IE=edge">` because of bug in:
+* :heavy_check_mark: ~~**Regression bug.** Fix~~ Fixed `<!--Content-Security-Policy meta isn't need through WebOne-->="X-UA-Compatible" content="IE=edge">` instead of `<meta http-equiv="X-UA-Compatible" content="IE=edge">` because of bug in:
 ```
 ; Remove CSP (mostly due to 'upgrade-insecure-requests')
 [Edit]
