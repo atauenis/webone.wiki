@@ -47,3 +47,4 @@ These bugs currently too difficult for me (@atauenis).
 * Keep-Alive connection support
 * GUI?
 * https://github.com/wheever/ProxHTTPSProxyMII integration?
+* Docker package
