@@ -23,7 +23,7 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 ```
 * :heavy_check_mark: Add ~`AuthenticateFile=/etc/webone.conf.d/passwd` (#41) or~ multiple `Authenticate=login:password` lines in config file (better, I think, as allow multiple passwd files).
 * :heavy_check_mark: Fix slow exiting by Ctrl+C or window close.
-* :warning: Add `AddHeaderFind`, `AddHeaderReplace`,`AddRequestHeaderFind`, `AddRequestHeaderReplace`.
+* :heavy_check_mark: Add `AddRequestHeaderFind`, `AddRequestHeaderReplace`, `AddResponseHeaderFind`, `AddResponseHeaderReplace`.
 * :heavy_check_mark: Rewrite processing of Edit Set rules (from raw string processing in Transit to some object-oriented).
 * :warning: Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
 * :heavy_check_mark: Add username to log (if proxy is password protected).
