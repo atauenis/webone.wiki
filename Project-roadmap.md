@@ -29,6 +29,7 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 * :heavy_check_mark: Add username to log (if proxy is password protected).
 * :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
 * :warning: Update docs at wiki!
+* :warning: Rename deb/rpm packages: x64->amd64, arm->armhf. Need to read `dotnet-packaging` issues to find hints (someone already do this successfully AFAIR).
 
 ## TODO (v0.11.1?)
 * :grey_question: fix #21
