@@ -38,7 +38,7 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 These bugs currently too difficult for me (@atauenis).
 
 ## TODO (v0.12?):
-* switch to .NET 5.0
+* switch to .NET 5.0 (6.0?)
 * client banlist?
 * URL banlist?
 * AdBlock Plus rule support (#34)
@@ -49,3 +49,4 @@ These bugs currently too difficult for me (@atauenis).
 * GUI?
 * https://github.com/wheever/ProxHTTPSProxyMII integration?
 * Docker package
+* macOS package
