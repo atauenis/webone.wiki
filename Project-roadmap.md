@@ -29,16 +29,17 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 * :heavy_check_mark: Add username to log (if proxy is password protected).
 * :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
 * :warning: Update docs at wiki!
-* :warning: Rename deb/rpm packages: x64->amd64, arm->armhf. Need to read `dotnet-packaging` issues to find hints (someone already do this successfully AFAIR).
+* :heavy_check_mark: Rename deb/rpm packages: x64->amd64, arm->armhf. Need to read `dotnet-packaging` issues to find hints (someone already do this successfully AFAIR).
+* :grey_question: Think something about `chmod +x webone` in macOS tarball. Probably it is possible on build time.
 
 ## TODO (v0.11.1?)
 * :grey_question: fix #21
 * :grey_question: fix #35
 
-These bugs currently too difficult for me (@atauenis).
+These bugs currently too difficult for me (@atauenis). Help wanted.
 
 ## TODO (v0.12?):
-* switch to .NET 5.0 (6.0?)
+* switch to .NET 5.0 (6.0 LTS?)
 * client banlist?
 * URL banlist?
 * AdBlock Plus rule support (#34)
