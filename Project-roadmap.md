@@ -25,14 +25,15 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 * :heavy_check_mark: Fix slow exiting by Ctrl+C or window close.
 * :heavy_check_mark: Add `AddRequestHeaderFind`, `AddRequestHeaderReplace`, `AddResponseHeaderFind`, `AddResponseHeaderReplace`.
 * :heavy_check_mark: Rewrite processing of Edit Set rules (from raw string processing in Transit to some object-oriented).
-* :warning: Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
 * :heavy_check_mark: Add username to log (if proxy is password protected).
-* :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
 * :warning: Update docs at wiki!
 * :heavy_check_mark: Rename deb/rpm packages: x64->amd64, arm->armhf. Need to read `dotnet-packaging` issues to find hints (someone already do this successfully AFAIR).
-* :grey_question: Think something about `chmod +x webone` in macOS tarball. Probably it is possible on build time.
+* :warning: Fix `<META CHARSET="">` on 407 pages and/or fix code page on them. Currently `AuthenticateMessage` displaying as Latin-1, but should be in a `OutputEncoding` or other what's need.
 
 ## TODO (v0.11.1?)
+* :grey_question: Think something about `chmod +x webone` in macOS tarball. Probably it is possible on build time.
+* :warning: Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
+* :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
 * :grey_question: fix #21
 * :grey_question: fix #35
 
