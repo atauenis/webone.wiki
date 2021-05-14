@@ -37,7 +37,7 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 * :grey_question: fix #21
 * :grey_question: fix #35
 
-These bugs currently too difficult for me (@atauenis). Help wanted.
+Last 2 bugs listed are currently too difficult for me (@atauenis). Help wanted.
 
 ## TODO (v0.12?):
 * switch to .NET 5.0 (6.0 LTS?)
