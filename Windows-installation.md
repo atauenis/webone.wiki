@@ -1,7 +1,7 @@
 Official builds of WebOne for Microsoft Windows are available for download in [release archive](https://github.com/atauenis/webone/releases). They are provided as three ZIP archives. You need only one of them:
 * WebOne._ver_.win-_arch_.zip - only the proxy.
-* WebOne._ver_.win-_arch_-full.zip - full version with video- and YouTube-related stuff included.
-* WebOne._ver_.win-_arch_-full-self-contained.zip - same as full, but with .NET Core Runtime been included.
+* WebOne._ver_.win-_arch_.full.zip - full version with video- and YouTube-related stuff included.
+* WebOne._ver_.win-_arch_.full.self-contained.zip - same as full, but with .NET Core Runtime been included.
 
 See also: [[Linux installation]] | [[MacOS X installation]].
 
@@ -32,11 +32,11 @@ WebOne is a console application. It can be started from Command Prompt or from a
 
 On all Windows-based systems it's need to allow inbound traffic on TCP port 8080 (or other used) for system process (allowing only WebOne.exe is not enough as it using http.sys, the HTTP kernel-mode driver included in Windows). On first run, WebOne will try to open the port automatically.
 
-The configuration file is `webone.conf`. It is not need to edit configuration file to use your proxy server with Windows-based clients inside LAN. If any clients are planned to be not only Windows-based (or if the server is not visible in "My Network Places"/"Network Neighborhood" folder from clients), it is need to set IP address of server machine in `DefaultHostName` section of configuration file.
+The configuration file is `webone.conf` (and all `*.conf` files in program's directory). It is not need to edit configuration files to use your proxy server with Windows-based clients inside LAN. If any clients are planned to be not only Windows-based (or if the server is not visible in "My Network Places"/"Network Neighborhood" folder from clients), it is need to set IP address of server machine in `DefaultHostName` section of configuration file.
 
 The configuration file also can be moved to `%AppData%\webone.conf` or `C:\ProgramData\webone.conf` paths. These files will be used if there is no `webone.conf` file in application's directory.
 
-The operation log file is `C:\Users\username\AppData\Roaming\webone.log`.
+The operation log file is `C:\Users\ username \AppData\Roaming\webone.log`.
 
 Basic build (WebOne._ver_.win-_arch_.zip) can be converted to Full by copying FFmpeg & Youtube-Dl binaries from their authors, and [yt.bat](https://github.com/atauenis/webone/blob/master/Win32-full/yt.bat) file from Git. But if you don't want to convert video streams on fly, they are don't need and will only waste disk space. Internal image file converter, ImageMagick, is included in all builds of WebOne.
 
