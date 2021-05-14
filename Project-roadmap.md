@@ -2,10 +2,11 @@ Ideas and plans for future versions.
 
 Implementation status shown here may be old. See Git [commit log](https://github.com/atauenis/webone/commits/master) in **master** branch since last tag (stable release) for actual information.
 
-## TODO (v0.10.8):
+## ~~TODO~~ (v0.10.8):
 None. Concentrate on 0.11 dev.
 
-## TODO (v0.11.0):
+## ~~TODO~~ (v0.11.0):
+**Released.**
 * :heavy_check_mark: Multiple webone.conf: `[Include:path/filename.ext]`.
 * :heavy_check_mark: New configuration file parser, which will like extra spaces and tabs, and which can register any errors on every line with its number.
 * :heavy_check_mark: `WebOne.dll` -> `webone.dll` (tip from VOGONS).
@@ -26,11 +27,11 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 * :heavy_check_mark: Add `AddRequestHeaderFind`, `AddRequestHeaderReplace`, `AddResponseHeaderFind`, `AddResponseHeaderReplace`.
 * :heavy_check_mark: Rewrite processing of Edit Set rules (from raw string processing in Transit to some object-oriented).
 * :heavy_check_mark: Add username to log (if proxy is password protected).
-* :warning: Update docs at wiki!
 * :heavy_check_mark: Rename deb/rpm packages: x64->amd64, arm->armhf. Need to read `dotnet-packaging` issues to find hints (someone already do this successfully AFAIR).
-* :warning: Fix `<META CHARSET="">` on 407 pages and/or fix code page on them. Currently `AuthenticateMessage` displaying as Latin-1, but should be in a `OutputEncoding` or other what's need.
+* :heavy_check_mark: Fix `<META CHARSET="">` on 407 pages and/or fix code page on them. Currently `AuthenticateMessage` displaying as Latin-1, but should be in a `OutputEncoding` or other what's need.
+* :warning: Update docs at wiki!
 
-## TODO (v0.11.1?)
+## TODO (v0.11.1)
 * :grey_question: Think something about `chmod +x webone` in macOS tarball. Probably it is possible on build time.
 * :warning: Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
 * :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
