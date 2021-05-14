@@ -9,7 +9,7 @@ All arguments, including Port number and Configuration file name are optional.
 `webone -p X` , `webone --port X`, `webone --http-port X`, `webone X` - override Port number set in configuration file, and run HTTP Proxy on port **`X`**.
 
 ## Configuration file selection
-`webone NAME.EXT` - use **`NAME.EXT`** configuration file instead of default webone.conf. May be used together with other arguments, even with both port selection: `webone 8080 configa.txt`.
+`webone NAME.EXT` - use **`NAME.EXT`** configuration file instead of default webone.conf (and all files in webone.conf.d or program installation directory). May be used together with other arguments, even with both port selection: `webone 8080 configa.txt`.
 
 ## Log file 
 `webone -l X`, `webone --log X` - write operation log to file **`X`**. Equivalent to `LogFile` option of configuration file. To disable logging, use `webone -l no`, `webone --log no`.
@@ -21,7 +21,7 @@ All arguments, including Port number and Configuration file name are optional.
 `webone -h X`, `webone --host X`, `webone --hostname X` - override `DefaultHostName` setting in configuration file. May be useful with dynamic IP addresses of server and DDNS.
 
 ## Proxy authentication
-`webone -a login:password`, `webone --proxy-authenticate login:password` - override or set `Authenticate` setting in configuration file. This may be used to set a dynamic password for the proxy, created from scripts.
+`webone -a login:password`, `webone --proxy-authenticate login:password` - override or set `Authenticate` setting in configuration file. This may be used to set a dynamic password for the proxy, created from scripts. If configuration file(s) is (are) containing multiple authorization credentials, all of them will be overriden by single login:password pair set by this argument.
 
 ## Header or body dumping
 `webone --dump-headers filename-%Url%-.log` or `webone --dump-requests filename-%Url%-.log` - add dumping of all headers or POST requests to a file, named through mask **`filename-%Url%-.log`** (`%Url%` will be replaced with actual URLs of that requests). See [[AddHeaderDumping|Sets of edits#addheaderdumping]] edit set rule for details and precautions.
