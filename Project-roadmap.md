@@ -32,7 +32,7 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 * :warning: Update docs at wiki!
 
 ## TODO (v0.11.1)
-* :warning: Switch comments in webone.conf:
+* :heavy_check_mark: Switch comments in webone.conf:
 ```
 LogFile=%SYSLOGDIR%/webone.log
 ;AppendLogFile=%SYSLOGDIR%/webone.log
