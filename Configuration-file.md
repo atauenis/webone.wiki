@@ -34,7 +34,7 @@ The section configures common proxy server settings.
 * **UserAgent** - user-agent string which servers will see on attempts to get something via this proxy. Default: **`%Original% WebOne/%WOVer%`**.
 * **TemporaryDirectory** - folder where WebOne should store temporary files (e.g. used by format converters, etc). It may be set to default system temporary directory by using `%TEMP%` or `$TEMP` mask. Default: **current directory**.
 * **LogFile** - path to file which should contain log of operations through the proxy. Default: **no log file**. LogFile can be overriden by starting server as `webone --log LOGFILENAME` or `webone --log no`.
-* **AppedLogFile** - similar to LogFile, but the log file will be appended rather than erased on start time. Default: **no log file**.
+* **AppendLogFile** - similar to LogFile, but the log file will be appended rather than erased on start time. Default: **no log file**.
 * **DisplayStatusPage** - configures content of proxy server status page (http://localhost:port/). It can be a `short` status page, `full` (with some debug information), or the page should `no` have content (to disable the status page). Default: **full**.
 
 ## [Authenticate] options
