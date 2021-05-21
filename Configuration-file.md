@@ -1,11 +1,15 @@
-Settings of the program are stored in configuration file. By default it is the `webone.conf` file in current directory, but any other file may be used instead. To load an other configuration file launch the proxy server as `WebOne path\filename.ext`.
+Settings of the program are stored in configuration file. By default it is the `webone.conf` file in current directory on Windows and `/etc/webone.conf` on Linux and Macintosh. However any other file may be used instead. To load an other configuration file launch the proxy server as `webone path\filename.ext`.
+
+By default, WebOne can also load configuration (`*.conf` files) from `/etc/webone.conf.d/` directory (on Linux/macOS) or program installation directory on Windows. Those files will override all configuration in `webone.conf`, and is the better way to store user configuration, as these files will not be overwritten by software updates.
 
 ## Syntax
-The configuration file format is similar to INI format, but with some differences. It can contain sections that are list-based with no `parameter=value` pairs and section names can contain masks. Masked sections are used to apply some rules to some URLs or to some content and their section headers are looking like this: `[SectionType:Section mask]` (e.g. `[Edit:jquery.min.js]`).
+The configuration file format is similar to well-known INI format, but also can contain raw lists of strings.
 
-The values of parameters (or options) can be a text, numbers or Boolean values. Boolean (binary) parameters can be set to 1/0, y/n, yes/no, on/off, enable/disable or true/false.
+Section names may contain masks. Such sections are used to apply some rules to some URLs or to some content and their section headers are looking like this: `[SectionType:Section mask]` (e.g. `[Edit:jquery.min.js]`). Regular section names are looking simpler: `[Server]`.
 
-Comments must begin with "`;`" and starts only from the start of the line. Extra spaces everywhere are not allowed. Parameters must be written as `parameter=value`, not as `parameter = value` (with spaces).
+Parameters are looking as `parameter=value`. The values of parameters (or options) can be a text, numbers or Boolean values. Boolean (binary) parameters can be set to 1/0, y/n, yes/no, on/off, enable/disable or true/false.
+
+Comments must begin with "`;`". 
 
 The file is case sensitive, so be aware on all parameter names and values.
 
@@ -13,14 +17,14 @@ If any parameter is not written in real configuration file or if the file cannot
 
 Default configuration file is containing optimal settings for most of users. However, some of them are not really default (e.g. same as if they would't typed in configuration file at all).
 
-_The article has been written for WebOne version 0.10.7.0._
+_The article has been written for WebOne version 0.11.0._
 
 ## [Server] options
 The section configures common proxy server settings.
 
 * **Port** - TCP port where the server should be run. Default: **80**. Port can be overriden by starting server as `webone PORT` or `webone PORT CONFIGFILE`.
 * **OutputEncoding** - encoding (code page) of output content. WebOne can convert text-based content from source encoding to any set in this parameter. This may allow browsing non-English sites on MS-DOS/Unix machines or via non-Unicode-aware browser. Here you may set any code page number, `Windows` (to auto-detect `ANSI` code page for server's locale), `DOS` (to auto-detect `OEM` code page), `EBCDIC` (to auto-detect `IBM` code page) or `Mac` (to auto-detect `Apple` code page for server's locale). Or to do not touch the code page set it to `AsIs`. Default: **AsIs**.
-* **Authenticate** - HTTP Proxy authentication credentials. If you want to start the WebOne on a publicly accessible host set this protection from unwanted users. Any open proxy can be used to do illegal things. WebOne uses simple _basic_ authentication with `login:password` pair. Set them here to enable protection. Or do not set this parameter at all to make the server unprotected (for local networks). Кириллицу использовать нежелательно. Default: **empty** (no authentication).
+* **Authenticate** - HTTP Proxy authentication credentials. See [below](https://github.com/atauenis/webone/wiki/Configuration-file/#authenticate-options) for details. Default: **empty** (no authentication).
 * **HideClientErrors** - hide any client's errors in WebOne log. If browser rejects packages from proxy (if user has clicked "Stop" button, closed the tab, the browser doesn't like format of the file, etc) WebOne begins to be sad. Because empty tears are not need to be logged, they may be ignored by this parameter. Default: **no** (errors will be shown).
 * **SearchInArchive** - allow searching of archived copies of unavailable content via Internet Archive [[Wayback Machine]]. Default: **no**.
 * **ShortenArchiveErrors** - because very old browser can't correctly display Archive.org error pages, WebOne can show internal error pages that are friendly to retro browsers. They can be enabled by this parameter. Default: **no**.
@@ -33,6 +37,29 @@ The section configures common proxy server settings.
 * **AppedLogFile** - similar to LogFile, but the log file will be appended rather than erased on start time. Default: **no log file**.
 * **AllowConfigFileDisplay** - enable or disable http://localhost:port/!webone.conf page which displays active configuration file. Default: **enable**.
 * **DisplayStatusPage** - configures content of proxy server status page (http://localhost:port/). It can be a `short` status page, `full` (with some debug information), or the page should `no` have content (to disable the status page). Default: **full**.
+
+## [Authenticate] options
+To make the proxy be protected from unwanted users, you may use HTTP Proxy Authentication. It is a good thing if the Proxy Server is accessible from Internet (have a "white" IP or similar reason). Every unprotected proxy can be used by bad guys to do something bad.
+
+In simple case, write HTTP Proxy authentication credentials in the `[Authenticate]` section. WebOne is using _basic_ authentication with `login:password` pair. Multiple user accounts are supported. For shortness, you may use `Authenticate=login:password` setting in `[Server]` section too. It will be equivalent.
+
+To configure username request window (shown by browser), the section also may contain options:
+* **AuthenticateMessage** - message, shown in error page if user don't want to enter credentials (e.g. clicked "Cancel" button). Default: **`Hello! This Web 2.0-to-1.0 proxy server is private. Please reload this page and enter your credentials in browser's pop-up window.`**.
+ * **AuthenticateRealm** - authentication realm, which is used by Web browser to save credentials in password manager. Default: **`WebOne`**.
+
+Example:
+```INI
+[Authenticate]
+AuthenticateMessage=To get user name, ask administrator by sanya@example.com or call +7-977-123-45-67.
+AuthenticateRealm=PC Museum
+sanya:pass1
+elonmusk:pass2
+billgates:pass3
+stevejobs:pass4
+adabyron:pass5
+```
+
+**Note:** some browsers don't well support password-protected proxies.
 
 ## [ForceHttps] list
 WebOne can automatically convert HTTP traffic to HTTPS. But some sites have incorrect redirection from old HTTP to new and secure HTTPS. The example is phantom.sannata.org where (on January, 2021) still used a Meta-Refresh tag to redirect clients which is not a good practice. Those sites (domain names) should be added to the ForceHttps list. It's some looking like [[HSTS]] list in modern browsers so it also can be used for security purposes.
@@ -87,13 +114,15 @@ Because any converter is an application, to be used in WebOne it must be listed 
 ## [Translit] section
 Some browsers cannot display anything other than English letters (Code Page 437 or something). To add ability to display non-English content in such browsers, WebOne can change (transliterate) non-English letters to their equivalents from Latin alphabet. E.g. Cyrillic "Д" to Latin "D" or Greek "Σ" to Latin "S".
 
-To enable transliteration, add a [Translit] section to configuration file. It should contain original letter on left, then a "=" character, and then the latin letter (or letters) on the right. E.g. "Д=D". Note that the section is case sensitive, so д/Д and d/D are different letters.
+Transliteration rule should contain original letter on left, then a "=" character, and then the latin letter (or letters) on the right. E.g. "Д=D". Note that the section is case sensitive, so д/Д and d/D are different letters.
 
 To solve problems with encodings, the configuration file should be saved in UTF-8 encoding and have `OutputEncoding` option set to anything other than `AsIs`.
 
+To enable transliteration, add an Edit set with `AddTranslit=yes` editing rule.
+
 
 ## Removed sections
-All of them were used in early versions of WebOne. In v0.10.x their support was kept for compatibility purposes, but in v0.11.0 the support will be dropped. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
+All of them were used in early versions of WebOne. Since v0.10.0 they became obsolete (but support was kept for compatibility purposes), and in v0.11.0 their support was removed. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
 
 ### [FixableURL:] sections
 **Support removed.** To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections are included in default webone.conf file.
@@ -141,6 +170,13 @@ AddReplace=ex Replace
 
 Upgrade to:
 ```INI
+; identical to [FixableType:] feel, but can break CAPTCHAs:
+[Edit]
+OnContentType=ex section title
+IgnoreUrl=ex NotUrl
+AddRedirect=ex Redirect
+
+; better way:
 [Edit]
 OnContentType=ex section title
 IgnoreUrl=ex NotUrl
@@ -148,12 +184,6 @@ AddConvert=convert
 AddConvertDest=gif
 AddResponseHeader=Content-Type: image/gif
 ;conversion options may differ depending on task
-
-; or (may break CAPTCHAs, but more identical to [FixableType:] feel, so don't recommended)
-[Edit]
-OnContentType=ex section title
-IgnoreUrl=ex NotUrl
-AddRedirect=ex Redirect
 ```
 
 ***
@@ -161,6 +191,7 @@ AddRedirect=ex Redirect
 See comments in default configuration file for notes about bugs in the current version and recent changes.
 
 Change log:
+[0.11.0](https://github.com/atauenis/webone/compare/v0.10.7...v0.11.0#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.7](https://github.com/atauenis/webone/compare/v0.10.6...v0.10.7#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.6](https://github.com/atauenis/webone/compare/v0.10.5...v0.10.6#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.5](https://github.com/atauenis/webone/compare/v0.10.4...v0.10.5#diff-743d996a5c18ed161e322a393c2b0cc6)
