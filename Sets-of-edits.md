@@ -1,10 +1,12 @@
 The WWW has undergone many technological changes in recent years. Initially, browsers older than 5 years stopped opening web sites due to changes in image formats, HTML tags, JavaScript and CSS changes. Then traffic encryption (HTTPS) became a new trouble to old browsers. Also some interactive services in software, that using HTTP for network tasks, are stopped working after disable or change of servers.
 
-WebOne can make all corrections to make particular websites (services) usable in particular old browsers (applications). It only needs specific instructions. These instructions are called **Sets of edits**, and commands from instructions are the **Edits**.
+WebOne can make all corrections to make particular websites (services) usable in particular old browsers (applications). It only needs specific instructions. These instructions are called **Sets of edits**, and commands from instructions are the **Edits**. They are stored in WebOne configuration file(s).
 
 The Set of edits can contain detection rules (determining when the Set should be used) and edition rules (what should be edited to make the web site usable in particular browser).
 
 Most of rules are using [Regular Expressions](https://en.wikipedia.org/wiki/Regular_expression) (RegExp/RegEx). See WWW, books and magazines for more details about RegEx match masks, capture groups and replacement masks.
+
+Some rules are using 1/0, y/n, yes/no, on/off, enable/disable or true/false as value.
 
 ## Detection rules
 The section title contains first (or single) URL regular expression mask determining on which URLs the Set should be used.
@@ -13,7 +15,7 @@ Some rules can be checked for both HTTP client requests and HTTP server response
 
 ### OnUrl
 If the URL in the title is not single, additional URL masks can be added as OnUrl rules. Example:
-```
+```INI
 [Edit:jquery.min.js]
 OnUrl=jquery2.js
 
@@ -28,7 +30,7 @@ _Added in v0.10.0._
 
 ### IgnoreUrl
 If the OnUrl masks (or the mask in the title) is not so quite detailed, you may add similar masks that will determine URL black list. Example:
-```
+```INI
 [Edit:bootstrap.min.js]
 IgnoreUrl=2.3.1
 
@@ -59,7 +61,7 @@ _Added in v0.10.0._
 
 ### OnHeader
 Sometimes it is need to run the Set only when the client sends particular request header. E.g. only for browsers which sending concrete User-Agent string. For those cases there is OnHeader rule. Example:
-```
+```INI
 OnHeader=User-Agent: Mozilla/0
 OnHeader=User-Agent: Mozilla/1
 OnHeader=User-Agent: Mozilla/2
@@ -113,7 +115,7 @@ Convert the content using a external format converting utility. For example, con
 The argument is name of converter utility.
 
 This rule should be used together with additional parameter-setting rules: AddConvertDest, AddConvertArg1, AddConvertArg2, etc.
-```
+```INI
 ;Example: convert all PNGs and WEBPs to GIF.
 [Edit:.*]
 OnContentType=image/png
@@ -141,11 +143,25 @@ AddReplace=var _tmr = _tmr;
 ```
 _Added in v0.10.0._
 
+### AddResponseHeaderFind, AddResponseHeaderReplace
+Similar to above, but for HTTP response headers (their content only).
+ _Added in v0.11.0._
+
+### AddRequestHeaderFind, AddRequestHeaderReplace.
+Similar to AddFind, AddReplace, but for HTTP request headers (their content only).
+ _Added in v0.11.0._
+
+### AddOutputEncoding
+Set output encoding (code page) for this request. See `OutputEncoding` in [[configuration file]] for syntax. _Added in v0.11.0._
+
+### AddTranslit
+Enable (`AddTranslit=yes`) or force disable (`AddTranslit=no`) replacing of non-English letters in response body to their equivalents in Latin alphabet (text transliteration, e.g. Cyrillic "У" to Latin "U" or Greek "Σ" to Latin "S".). The configuration file(s) must have `[Translit]` section with transliteration table. _Added in v0.11.0._
+
 ### AddHeaderDumping
 While debugging web sites in modern browsers, web developers are using internal DevTools in browser. Older web browsers have no such functionality (the first was Firefox 1.x where Firebug was the first developer console), so there is no ways to see HTTP Headers.
 
 To enable HTTP request and response header saving (dumping) into particular file, use this edit rule:
-```
+```INI
 AddHeaderDumping=dump-%Url%.log
 ```
 `%Url%` will be replaced with address of the request's page. Do not use `%URL%` mask here as it will add characters disallowed in local paths.
