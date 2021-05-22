@@ -21,7 +21,7 @@ The recommended platforms for WebOne are Windows 10 1607 and Ubuntu 20.04 LTS.
 * :heavy_check_mark: Ubuntu 18.04, Ubuntu 20.04, Debian 10, Debian 11 (January 2021).
 
 * :green_circle: Raspbian 10 (community-reported).
-* :green_circle: macOS 10.13+ (community-reported).
+* :green_circle: macOS 10.15.7 (community-reported).
 
 * :white_check_mark: Windows 7 SP1 without updates (fresh install), Windows 8.1 without updates.
 
@@ -69,6 +69,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Galeon|1.2.0|Perfect||
 |Google Chrome|79|Tested|Can play videos via HTML5 + Viewtube-Webone userscript|
 |Android Browser|2.3.5|Good|Acid3 95/100 without proxy, 93/100 through proxy|
+|Android OS|2.3.5|Good|If proxy is password-protected, first enter login&password in Internet app, then all software will work over WebOne|
 |Telnet|Any|Good||
 |DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content. Use transliteration or a custom build of DOSLynx.|
 |Amiga IBrowse|2.4|Bad|Cannot work with image converting: [bug #13](https://github.com/atauenis/webone/issues/13) (marcoslm)|
@@ -91,7 +92,7 @@ Name|URL|Browser|WebOne version|Notes|
 |Yandex Maps|http://maps.ya.ru|K-Meleon 75.1|0.10.2|Static page, gray canvas instead of map tiles. Anything doesn't work: `Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://yastatic.net/react/16.8.3/react-with-dom.min.js. This can be fixed by moving the resource to the same domain or enabling CORS.`. These errors are for all JSes of Yandex services.|
 |Insane Pictures|http://ipic.su|Any|0.9.0|Refuses image uploading. **Fixed in 0.9.1.**|
 |Old-DOS|http://old-dos.ru|IE 3|0.9.0|Can't download archives (TrustFailure). **Fixed in 0.9.1.**|
-|VKontakte|http://m.vk.com|Any|0.10.5|Cannot log in, server refuses valid username/passwords. `Login failed. Please make sure that you've entered your login and password correctly.`|
+|VKontakte|http://m.vk.com|Any|0.11.0|Cannot log in, server refuses valid username/passwords. `Login failed. Please make sure that you've entered your login and password correctly.`|
 |VKontakte|http://m.vk.com|FF 1.0-3.6|0.10.5|Endless reload if **JS is enabled**.|
 |Google Maps|http://maps.google.com:443|Any|Any|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|Any|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
@@ -100,7 +101,7 @@ Name|URL|Browser|WebOne version|Notes|
 |VOGONS|http://www.vogons.org/|Any|0.10.2|(2020) Need to remove `vogons.org` from ForceHttps list in webone.conf. **Fixed in 0.10.3.**|
 |VOGONS|http://www.vogons.org/|Any|0.10.5|(2021) Need to remove `vogons.org` from webone.conf at all. **Fixed in 0.10.6pre.**|
 |VOGONS|http://www.vogons.org/|K-Meleon 75.1|0.10.2|No styles. **Fixed in v0.10.5.**|
-|VOGONS|http://www.vogons.org/|Any|0.10.5|Can't log in.|
+|VOGONS|http://www.vogons.org/|Any|0.11.0|Can't log in.|
 |YouTube|http://www.youtube.com/watch?v=...|K-Meleon 75.1|0.10.2|No video playback: `Error: Untrusted URL: https://somedomain.googlevideo.com/videoplayback?......`|
 |GitHub|http://github.com/|Chrome 88|0.10.5|Cannot log in in local mode ("What‽ Your browser did something unexpected. Please contact us if the problem persists."). Probably, GitHub detecting that there is a proxy or bot.|
 |phpBB 3.3 forums|e.g. http://atari-forum.com/|Any|0.10.5|Can't log in in local mode|
