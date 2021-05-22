@@ -1,6 +1,6 @@
-WebOne is not a simple HTTP Proxy Server. It also includes a small HTTP Server (running on same port as the proxy) which enables access to in-proxy internal pages.
+WebOne Proxy Server also includes a small HTTP Server (running on same port as the proxy) which enables access to in-proxy internal pages. They are useful help for the Proxy.
 
-There is a list of them. Some pages have multiple URLs for easier access.
+This is a list of them. Some pages have multiple URLs for easier access.
 
 ## Status page
 * http://localhost:8080/
@@ -56,7 +56,7 @@ Because the proxy also can act in "local mode" (used to browse the Web via brows
 ## WebOne.conf display
 * http://localhost:8080/!webone.conf/
 
-Initially there was an idea to open a public accessible proxy server. But some people don't like this idea as they don't know server's configuration. They think that it can be configured to sniff passwords&cookies. I'm deiced to make the configuration file public accessible. This can be enabled/disabled via `AllowConfigFileDisplay` option in the webone.conf. However, in future releases this will be impossible, as I'm planning to add support for multiple-file configuration (like in most of modern software), and this page will be removed.
+Initially there was an idea to open a public accessible proxy server. But some people don't like this idea as they don't know server's configuration. They think that it can be configured to sniff passwords&cookies. I'm deiced to make the configuration file public accessible. This can be enabled/disabled via `AllowConfigFileDisplay` option in the webone.conf. However, since v0.11.0 WebOne got support for multiple configuration files, which required full rewrite of code for this page, and the page wasn't became popular. So I had removed it at all.
 
 ## Local file server
 * http://localhost:8080/!file/
@@ -66,4 +66,4 @@ WebOne before v0.10.3 contained an simple file server, which allowed users to do
 ## Code page list
 * http://localhost:8080/!codepages/
 
-Early versions of WebOne had the page to help with setting output encoding (code page) for particular browsers. The encodings was set via their numbers (e.g. English DOS = 437, Cyrillic DOS = 866, Latin Windows = 1252, etc), so this page was a hint-list. Since v0.10.0 it doesn't work and seems to be not need as the code pages can be set via their names. The equivalent list at Microsoft Documentation: https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding.getencodings?view=netcore-3.1 .
+Early versions of WebOne had this page to help with setting output encoding (code page) for particular browsers. The encodings was set via their numbers (e.g. English DOS = 437, Cyrillic DOS = 866, Latin Windows = 1252, etc), so this page was a hint-list. Since v0.10.0 it doesn't work correctly and seems to be not need as the code pages now can be set via their names. The equivalent list at Microsoft Documentation: https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding.getencodings?view=netcore-3.1 .
