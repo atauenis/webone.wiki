@@ -39,6 +39,7 @@ LogFile=%SYSLOGDIR%/webone.log
 ```
 **Forgotten at v0.11.0 dev time.**
 * :grey_question: Think something about `chmod +x webone` in macOS tarball. Probably it is possible on build time.
+* ⚠️ Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
 * :warning: Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
 * :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
 * :grey_question: fix #21
