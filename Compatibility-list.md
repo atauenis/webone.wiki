@@ -1,9 +1,9 @@
 List of host software, browsers and sites that are tested with WebOne.
 
 # Server software
-WebOne since version 0.10 is designed to work in Microsoft .NET Core Runtime v3.1. So it is compatible with [all systems](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md) which can run the Runtime. Note that it is using system network stack to connect to web sites, and rely on all updates for it.
+WebOne is designed to work in Microsoft .NET Core Runtime v3.1. So it is compatible with [all systems](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md) which can run the Runtime. Note that it is using system network stack to connect to web sites, and rely on all updates for it.
 
-The recommended platforms for WebOne are Windows 10 1607 and Ubuntu 20.04 LTS.
+The recommended platforms for WebOne are Windows 10 2004 and Ubuntu 20.04 LTS.
 
 ## Known issues
 
@@ -17,7 +17,8 @@ The recommended platforms for WebOne are Windows 10 1607 and Ubuntu 20.04 LTS.
 
 ## Tested server OSes
 
-* :heavy_check_mark: Windows 7 SP1 with updates, Windows 8.1 with updates, Windows 10: 1507, 1607, 2004, 20H2.
+* :heavy_check_mark: Windows 7 SP1 with updates, Windows 8.1 with updates, Windows Server 2012 R2 with updates.
+* :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, 21H1, Windows 11 10.0.22000.
 * :heavy_check_mark: Ubuntu 18.04, Ubuntu 20.04, Debian 10, Debian 11 (January 2021).
 
 * :green_circle: Raspbian 10 (community-reported).
@@ -61,6 +62,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Mozilla|1.0|Perfect||
 |Mozilla|1.7|Perfect||
 |Firefox|1.5|Perfect||
+|Firefox|2.0.0.20|Perfect||
 |Firefox|3.0.18|Perfect|Use [these](http://ipic.su/img/img7/fs/FirefoxConfig.1565296996.png) settings|
 |Firefox|3.6.0-yandex|Perfect||
 |Firefox|3.6.28|Perfect|Can play videos via VLC + Viewtube-Webone userscript|
@@ -79,6 +81,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Netfront|3.5|Perfect|(Palmovod @ phantom.sannata.org)|
 |WinMosaic|0.6|Bad|Don't support proxies|
 |Highwire|?|Some|Work only in local mode. (Robv @ atari-forum.com)|
+|MSN Messenger|Any|Bad|Don't work over HTTP gateway to Escargot, but can work with direct MSNP connection to it.|
 
 The list does not include well-known limitations of browsers.
 
