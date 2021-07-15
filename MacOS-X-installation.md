@@ -30,3 +30,23 @@ See also: [[Linux installation]] | [[Windows installation]].
     - Configuration files may be moved to these locations:
        - webone.conf -> /etc/webone.conf
        - codepage.conf -> /etc/webone.conf.d/codepage.conf
+
+:heavy_check_mark:  Thanks to khawkins98 for this article.
+
+## Autorun
+
+There is a known way to start WebOne on system launch time:
+ 
+* https://forums.macrumors.com/threads/webone-proxy-for-old-browsers-to-make-them-web-2-0-capable.2195386/post-28572487
+
+That post was written for WebOne 0.10.x. To use it with latest WebOne 0.11 builds, replace "WebOne" with "webone" or use case-insensitive file system.
+
+Also it is better to add `--daemon` argument:
+```XML
+        <key>ProgramArguments</key>
+        <array>
+                <string>/usr/local/share/dotnet/dotnet</string>
+                <string>webone.dll</string>
+                <string>--daemon</string> <!--Add this-->
+        </array>
+```
