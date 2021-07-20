@@ -32,18 +32,19 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 * :warning: Update docs at wiki!
 
 ## TODO (v0.11.1)
-* :heavy_check_mark: Switch comments in webone.conf:
-```
-LogFile=%SYSLOGDIR%/webone.log
-;AppendLogFile=%SYSLOGDIR%/webone.log
-```
-**Forgotten at v0.11.0 dev time.**
+* :heavy_check_mark: Switch comments in webone.conf (**forgotten at v0.11.0 dev time**):
+  ```
+  LogFile=%SYSLOGDIR%/webone.log
+  ;AppendLogFile=%SYSLOGDIR%/webone.log
+  ```
+  
 * :grey_question: Think something about `chmod +x webone` in macOS tarball. Probably it is possible on build time.
-* ⚠️ Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
+* :warning: Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
 * :warning: Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
 * :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
+  * :grey_question: May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time.
+* :warning: fix #35
 * :grey_question: fix #21
-* :grey_question: fix #35
 
 Last 2 bugs listed are currently too difficult for me (@atauenis). Help wanted.
 
@@ -60,3 +61,4 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). Help wanted.
 * https://github.com/wheever/ProxHTTPSProxyMII integration?
 * Docker package
 * macOS package
+* Android version
