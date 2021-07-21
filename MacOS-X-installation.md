@@ -22,7 +22,7 @@ See also: [[Linux installation]] | [[Windows installation]].
 1. Create personal configuration file: `touch my.conf` (the name may be any).
 1. Open your configuration file in **TextEdit**.
    - Enter real IP address of your Mac in it:
-   ```
+   ```INI
    [Server]
    DefaultHostName=192.168.0.5
    ```
