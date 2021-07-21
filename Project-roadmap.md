@@ -39,6 +39,7 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
   ```
   
 * :grey_question: Think something about `chmod +x webone` in macOS tarball. Probably it is possible on build time.
+* :warning: Fix or make workaround for `Cannot use log file /var/log/webone.log: Access to the path '/var/log/webone.log' is denied.` on macOS.
 * :warning: Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
 * :warning: Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
 * :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
