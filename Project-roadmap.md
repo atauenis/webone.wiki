@@ -1,9 +1,11 @@
 Ideas and plans for future versions.
 
-Implementation status shown here may be old. See Git [commit log](https://github.com/atauenis/webone/commits/master) in **master** branch since last tag (stable release) for actual information.
+Implementation status shown here may be outdated. See Git [commit log](https://github.com/atauenis/webone/commits/master) in **master** branch since last tag (stable release) for actual information.
+
 
 ## ~~TODO~~ (v0.10.8):
 None. Concentrate on 0.11 dev.
+
 
 ## ~~TODO~~ (v0.11.0):
 **Released.**
@@ -29,7 +31,8 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 * :heavy_check_mark: Add username to log (if proxy is password protected).
 * :heavy_check_mark: Rename deb/rpm packages: x64->amd64, arm->armhf. Need to read `dotnet-packaging` issues to find hints (someone already do this successfully AFAIR).
 * :heavy_check_mark: Fix `<META CHARSET="">` on 407 pages and/or fix code page on them. Currently `AuthenticateMessage` displaying as Latin-1, but should be in a `OutputEncoding` or other what's need.
-* :warning: Update docs at wiki!
+* :heavy_check_mark: Update docs at wiki!
+
 
 ## TODO (v0.11.1)
 * :heavy_check_mark: Switch comments in webone.conf (**forgotten at v0.11.0 dev time**):
@@ -38,16 +41,20 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
   ;AppendLogFile=%SYSLOGDIR%/webone.log
   ```
   
-* :grey_question: Think something about `chmod +x webone` in macOS tarball. Probably it is possible on build time.
+* :grey_question: Think something about `chmod +x webone` in macOS tarball. ~~Probably it is possible on build time.~~
+  - May be go again to `zip` and build it directly on OSX?
 * :warning: Fix or make workaround for `Cannot use log file /var/log/webone.log: Access to the path '/var/log/webone.log' is denied.` on macOS.
+  - Move to `~/Library/Logs/webone.log` on OSX?
+* :warning: Fix processing of "`~`" in paths on Linux, macOS. Should be a "home directory", not a regular character. But not on Windows!
 * :warning: Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
 * :warning: Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
 * :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
-  * :grey_question: May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time.
+  - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
 * :warning: fix #35
 * :grey_question: fix #21
 
 Last 2 bugs listed are currently too difficult for me (@atauenis). Help wanted.
+
 
 ## TODO (v0.12?):
 * switch to .NET 5.0 (6.0 LTS?)
@@ -55,6 +62,7 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). Help wanted.
 * URL banlist?
 * AdBlock Plus rule support (#34)
 * webone.conf: comments from "!" as in ABP syntax
+
 
 ## TODO (v??.??):
 * Keep-Alive connection support
