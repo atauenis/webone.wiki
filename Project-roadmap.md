@@ -40,7 +40,7 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
   LogFile=%SYSLOGDIR%/webone.log
   ;AppendLogFile=%SYSLOGDIR%/webone.log
   ```
-  
+* :heavy_check_mark: Fixed installation on Linux if there is no `systemd` (bug #45) and/or `killall`.
 * :warning: Fix processing of "`~`" in paths on Linux, macOS. Should be a "home directory", not a regular character. But not on Windows!
 * :warning: Fix or make workaround for `Cannot use log file /var/log/webone.log: Access to the path '/var/log/webone.log' is denied.` on macOS.
   - Move to `~/Library/Logs/webone.log` on OSX?
