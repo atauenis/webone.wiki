@@ -46,10 +46,11 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
   - Move to `~/Library/Logs/webone.log` on OSX?
 * :grey_question: Think something about `chmod +x webone` in macOS tarball. ~~Probably it is possible on build time.~~
   - May be go again to `zip` and build it directly on OSX?
-* :warning: Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
 * :warning: :heavy_check_mark:  **(Half done)** Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
+* :warning: Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
 * :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
   - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
+* :warning: **Verify work on clean Debian 11, Ubuntu 21.04!** It will be great if build also will be tested. I'm see that Git is ignoring filename case because commits are uploading from Windows.
 * :warning: fix #35
 * :grey_question: fix #21
 
@@ -67,11 +68,10 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). Help wanted.
 * AdBlock Plus rule support (#34)
 * webone.conf: comments from "!" as in ABP syntax
 
-
 ## TODO (v??.??):
 * Keep-Alive connection support
-* GUI?
-* https://github.com/wheever/ProxHTTPSProxyMII integration?
 * Docker package
+* HTTPS/TLS proxy mode a-la https://github.com/wheever/ProxHTTPSProxyMII
+* GUI?
 * macOS package
 * Android version
