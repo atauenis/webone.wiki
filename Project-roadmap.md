@@ -42,12 +42,12 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
   ```
 * :heavy_check_mark: Fixed installation on Linux if there is no `systemd` (bug #45) and/or `killall`.
 * :heavy_check_mark: Fix processing of "`~`" in paths on Linux, macOS. Should be a "home directory", not a regular character. But not on Windows!
-* :warning: Fix or make workaround for `Cannot use log file /var/log/webone.log: Access to the path '/var/log/webone.log' is denied.` on macOS.
+* :heavy_check_mark: Fix or make workaround for `Cannot use log file /var/log/webone.log: Access to the path '/var/log/webone.log' is denied.` on macOS.
   - Move to `~/Library/Logs/webone.log` on OSX?
 * :grey_question: Think something about `chmod +x webone` in macOS tarball. ~~Probably it is possible on build time.~~
   - May be go again to `zip` and build it directly on OSX?
 * :warning: Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
-* :warning: :heavy_check_mark: Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
+* :warning: :heavy_check_mark:  **(Half done)** Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
 * :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
   - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
 * :warning: fix #35
