@@ -58,7 +58,7 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). Help wanted.
 
 ## TODO (v0.11.2?):
 * Add support for partial header editing.
-
+* Add URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
 
 ## TODO (v0.12?):
 * switch to .NET 5.0 (6.0 LTS?)
