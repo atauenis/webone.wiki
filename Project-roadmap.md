@@ -51,6 +51,9 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
 * :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
   - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
 * :warning: **Verify work on clean Debian 11, Ubuntu 21.04!** It will be great if build also will be tested. I'm see that Git is ignoring filename case because commits are uploading from Windows.
+* :warning: **Check work of %URL% mask together with RegExp groups in AddRedirect/AddInternalRedirect. There may be a regression bug.**
+* :warning: Replace dead pages -> web.archive.org redirection method from 302 to InternalRedirect. https://github.com/atauenis/webone/issues/48
+* :heavy_check_mark: Pages from Internet Archive are now displaying without Archive.org's toolbar, which don't work in old browsers and only issuing JScript errors.
 * :warning: fix #35
 * :grey_question: fix #21
 
