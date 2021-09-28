@@ -57,6 +57,7 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). Help wanted.
     ```
 * AdBlock Plus rule support (#34)
 * webone.conf: allow comments from "!" as in ABP syntax
+* Cookie storage simulation for browsers without cookie support. E.g. add received cookies to all URLs as argument and resend them as headers when clicked.
 
 ## TODO (v??.??):
 * Keep-Alive connection support
