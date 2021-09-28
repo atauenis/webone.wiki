@@ -4,34 +4,11 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 
 
 ## ~~TODO~~ (v0.10.8):
-None. Concentrate on 0.11 dev.
+**None**. Concentrate on 0.11 dev.
 
 
 ## ~~TODO~~ (v0.11.0):
 **Released.**
-* :heavy_check_mark: Multiple webone.conf: `[Include:path/filename.ext]`.
-* :heavy_check_mark: New configuration file parser, which will like extra spaces and tabs, and which can register any errors on every line with its number.
-* :heavy_check_mark: `WebOne.dll` -> `webone.dll` (tip from VOGONS).
-* :heavy_check_mark: `/etc/WebOne/webone.conf` -> `/etc/webone.conf`, `/etc/webone.conf.d/*.conf`
-* :heavy_check_mark: `AddOutputEncoding`, `AddTranslit`
-* :heavy_check_mark: `AuthenticateMessage`, `AuthenticateRealm` 
-* :heavy_check_mark: fix 407 on PAC if proxy password is set.
-* :heavy_check_mark: ~~**Regression bug.** Fix~~ Fixed `<!--Content-Security-Policy meta isn't need through WebOne-->="X-UA-Compatible" content="IE=edge">` instead of `<meta http-equiv="X-UA-Compatible" content="IE=edge">` because of bug in:
-```
-; Remove CSP (mostly due to 'upgrade-insecure-requests')
-[Edit]
-IgnoreUrl=webdav
-AddFind=<meta http-equiv="Content-Security-Policy"[a-zA-Z\ 0-9\'\"\-\=\;\*\:]*>
-AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
-```
-* :heavy_check_mark: Add ~`AuthenticateFile=/etc/webone.conf.d/passwd` (#41) or~ multiple `Authenticate=login:password` lines in config file (better, I think, as allow multiple passwd files).
-* :heavy_check_mark: Fix slow exiting by Ctrl+C or window close.
-* :heavy_check_mark: Add `AddRequestHeaderFind`, `AddRequestHeaderReplace`, `AddResponseHeaderFind`, `AddResponseHeaderReplace`.
-* :heavy_check_mark: Rewrite processing of Edit Set rules (from raw string processing in Transit to some object-oriented).
-* :heavy_check_mark: Add username to log (if proxy is password protected).
-* :heavy_check_mark: Rename deb/rpm packages: x64->amd64, arm->armhf. Need to read `dotnet-packaging` issues to find hints (someone already do this successfully AFAIR).
-* :heavy_check_mark: Fix `<META CHARSET="">` on 407 pages and/or fix code page on them. Currently `AuthenticateMessage` displaying as Latin-1, but should be in a `OutputEncoding` or other what's need.
-* :heavy_check_mark: Update docs at wiki!
 
 
 ## TODO (v0.11.1)
@@ -64,7 +41,7 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). Help wanted.
   - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
 
 ## TODO (v0.12?):
-* switch to .NET 5.0 (6.0 LTS?)
+* switch to .NET 6.0 LTS
 * Add URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
 * URL banlist?
 * client banlist?
