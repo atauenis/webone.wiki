@@ -23,11 +23,11 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
   - Move to `~/Library/Logs/webone.log` on OSX?
 * :grey_question: Think something about `chmod +x webone` in macOS tarball. ~~Probably it is possible on build time.~~
   - May be go again to `zip` and build it directly on OSX?
-* :warning: :heavy_check_mark:  **(Half done)** Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
+* :heavy_check_mark:  Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
 * :warning: Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
 * :warning: **Verify work on clean Debian 11, Ubuntu 21.04!** It will be great if build also will be tested. I'm see that Git is ignoring filename case because commits are uploading from Windows.
 * :warning: **Check work of %URL% mask together with RegExp groups in AddRedirect/AddInternalRedirect. There may be a regression bug.**
-* :warning: Replace dead pages -> web.archive.org redirection method from 302 to InternalRedirect. https://github.com/atauenis/webone/issues/48
+* :heavy_check_mark: Replace dead pages -> web.archive.org redirection method from 302 to InternalRedirect. https://github.com/atauenis/webone/issues/48
 * :heavy_check_mark: Pages from Internet Archive are now displaying without Archive.org's toolbar, which don't work in old browsers and only issuing JScript errors.
 * :warning: fix VOGONS & VK log-in. https://github.com/atauenis/webone/issues/35
 * :grey_question: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
