@@ -48,28 +48,38 @@ AddReplace=<!--Content-Security-Policy meta isn't need through WebOne-->
   - May be go again to `zip` and build it directly on OSX?
 * :warning: :heavy_check_mark:  **(Half done)** Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
 * :warning: Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
-* :warning: Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
-  - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
 * :warning: **Verify work on clean Debian 11, Ubuntu 21.04!** It will be great if build also will be tested. I'm see that Git is ignoring filename case because commits are uploading from Windows.
 * :warning: **Check work of %URL% mask together with RegExp groups in AddRedirect/AddInternalRedirect. There may be a regression bug.**
 * :warning: Replace dead pages -> web.archive.org redirection method from 302 to InternalRedirect. https://github.com/atauenis/webone/issues/48
 * :heavy_check_mark: Pages from Internet Archive are now displaying without Archive.org's toolbar, which don't work in old browsers and only issuing JScript errors.
-* :warning: fix #35
-* :grey_question: fix #21
+* :warning: fix VOGONS & VK log-in. https://github.com/atauenis/webone/issues/35
+* :grey_question: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
 
 Last 2 bugs listed are currently too difficult for me (@atauenis). Help wanted.
 
 
 ## TODO (v0.11.2?):
 * Add support for partial header editing.
-* Add URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
+* Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
+  - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
 
 ## TODO (v0.12?):
 * switch to .NET 5.0 (6.0 LTS?)
-* client banlist?
+* Add URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
 * URL banlist?
+* client banlist?
+* Allow some scripting in Edit Sets.
+  - ```INI
+    ; Idea
+    [Edit:^http://example.com]
+    SetCondition=EXAMPLE
+
+    [Edit]
+    OnCondition=EXAMPLE
+    AddRedirect=http://foo.bar/%URL%
+    ```
 * AdBlock Plus rule support (#34)
-* webone.conf: comments from "!" as in ABP syntax
+* webone.conf: allow comments from "!" as in ABP syntax
 
 ## TODO (v??.??):
 * Keep-Alive connection support
