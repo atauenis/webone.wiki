@@ -24,8 +24,7 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 * :grey_question: Think something about `chmod +x webone` in macOS tarball. ~~Probably it is possible on build time.~~
   - May be go again to `zip` and build it directly on OSX?
 * :heavy_check_mark:  Rewrite processing of %masks% everywhere. Probably a common function should be made instead of multiple similar functions in may places.
-* :warning: Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
-* :warning: **Verify work on clean Debian 11, Ubuntu 21.04!** It will be great if build also will be tested. I'm see that Git is ignoring filename case because commits are uploading from Windows.
+* :heavy_check_mark: Verify work on clean Debian 11, Ubuntu 21.04! It will be great if build also will be tested. I'm see that Git is ignoring filename case because commits are uploading from Windows. **Done - all okay, `dotnet` is case-insensitive.**
 * :heavy_check_mark: ~~**Check work of %URL% mask together with RegExp groups in AddRedirect/AddInternalRedirect. There may be a regression bug.**~~ Yes, there was a bug, fixed.
 * :heavy_check_mark: Replace dead pages -> web.archive.org redirection method from 302 to InternalRedirect. https://github.com/atauenis/webone/issues/48
 * :heavy_check_mark: Pages from Internet Archive are now displaying without Archive.org's toolbar, which don't work in old browsers and only issuing JScript errors.
@@ -33,6 +32,7 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 
 
 ## TODO (v0.11.2?):
+* :warning: Add hints for popular error messages. Like "server not found" or SSL errors (https://github.com/atauenis/webone/issues/43#issuecomment-860034946).
 * Add support for partial header editing.
 * Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
   - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
