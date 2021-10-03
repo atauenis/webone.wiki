@@ -78,4 +78,6 @@ There is a known way to start WebOne on system launch time:
 ```
 2. Then run `sudo launchctl -w local.dotnet.webone.api` from the `LaunchDaemons` directory (`unload` stops it).
 
+To view the server log, you may look in **Applications/Utilities** for the **Console** application, then select `~/Librady/Logs` folder and `webone.log` file. The display is live, so it is not need to reload log to view new messages.
+
 :heavy_check_mark: Thanks to tweedy7736 @ MacRumors for initial version of the script.
