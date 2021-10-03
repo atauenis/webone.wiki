@@ -1,10 +1,11 @@
-WebOne has some **experimental** support for Apple macOS. If you have problems with running WebOne on macOS, first try to follow steps for [[Linux installation]], then if they won't help, try older versions of WebOne. The [project bug tracker](https://github.com/atauenis/webone/issues) is a good place to report about problems or errors.
+WebOne have **experimental** support for Apple macOS. If you have problems with running WebOne on macOS, first try to follow steps for manual [[Linux installation]], then if they won't help, try older versions of WebOne. The [project bug tracker](https://github.com/atauenis/webone/issues) is a good place to report about problems or errors.
 
 See also: [[Linux installation]] | [[Windows installation]].
 
 ## Prerequisites
 
 1. A 64-bit macOS installation. [Supported versions](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md#macos).
+    - ARM versions of macOS 11+ probably should run WebOne through Rosetta too.
 1. [Download and install the **.NET Core 3.1 Runtime** from Microsoft](https://dotnet.microsoft.com/download/dotnet-core/3.1).
     - Note: Using the Installer will simplify the macOS permissions. [Hint](https://ibb.co/XVBbYk0).
 1. [Download and unzip the **WebOne for Mac**](https://github.com/atauenis/webone/releases).
@@ -15,10 +16,7 @@ See also: [[Linux installation]] | [[Windows installation]].
 1. Ensure the correct dotnet version is installed by typing `dotnet --version`.
     - If it returns an error or a version other than `3.1.xxx`, see the prerequisite section.
 1. Change to the extracted directory.
-    - Example: `cd ~/Downloads/WebOne.0.11.0.osx-x64/`
-1. Make the download executable. 
-    - `chmod +x webone`
-    - It's a known bug, and will be fixed in future.
+    - Example: `cd ~/Downloads/WebOne.0.11.1.osx-x64/`
 1. Create personal configuration file: `touch my.conf` (the name may be any).
 1. Open your configuration file in **TextEdit**.
    - Enter real IP address of your Mac in it:
@@ -29,7 +27,7 @@ See also: [[Linux installation]] | [[Windows installation]].
    - Later you can use this file to store your WebOne settings and rules.
 1. Execute: 
     - `./webone`
-    - The first time you execute WebOne you're likely to get a security prompt from macOS that "WebOne cannot be opened because the developer cannot be verified." Open your **Security & Privacy** settings in the **System Preferences** and click "**Allow Anyway**".
+    - The first time you execute WebOne you're likely to get a security prompt from macOS, saying "_WebOne cannot be opened because the developer cannot be verified._" Open your **Security & Privacy** settings in the **System Preferences** and click "**Allow Anyway**".
 1. Your WebOne environment is now running and ready for incoming connections.
 
     Additional notes:
@@ -37,7 +35,7 @@ See also: [[Linux installation]] | [[Windows installation]].
     - [Configuration guide](https://github.com/atauenis/webone/wiki/Configuration-file).
     - Example and default configuration is in the downloaded `webone.conf`.
 
-:heavy_check_mark:  Thanks to khawkins98 for this article.
+:heavy_check_mark:  Thanks to khawkins98 for initial version of this article.
 
 ## Autorun
 
@@ -45,12 +43,7 @@ _Caution: Daemon mode on macOS is currently not fully tested by developer._
 
 There is a known way to start WebOne on system launch time:
  
-1. Create a log file via **Terminal**:
-```
-sudo touch /var/log/webone.log
-sudo chmod 666 /var/log/webone.log
-```
-2. Create `local.dotnet.WebOne.api.plist` in `/Library/LaunchDaemons/`:
+1. Create `local.dotnet.webone.api.plist` in `/Library/LaunchDaemons/`:
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -63,7 +56,7 @@ sudo chmod 666 /var/log/webone.log
         <key>KeepAlive</key>
         <true/>
         <key>Label</key>
-        <string>local.dotnet.WebOne.api</string>
+        <string>local.dotnet.webone.api</string>
         <key>ProgramArguments</key>
         <array>
                 <string>/usr/local/share/dotnet/dotnet</string>
@@ -77,12 +70,12 @@ sudo chmod 666 /var/log/webone.log
         <key>StandardOutPath</key>
         <string>/tmp/dotnet-api-stdout.log</string>
         <key>UserName</key>
-        <string>_www</string>
+        <string>USER NAME</string> <!--Enter here your Mac user name-->
         <key>WorkingDirectory</key>
         <string>/home/USER/Downloads/WebOne.0.11.0.osx-x64/</string> <!--Make sure is it a real directory!-->
 </dict>
 </plist>
 ```
-3. Then run `sudo launchctl -w local.dotnet.WebOne.api` from the `LaunchDaemons` directory (`unload` stops it).
+2. Then run `sudo launchctl -w local.dotnet.webone.api` from the `LaunchDaemons` directory (`unload` stops it).
 
-:heavy_check_mark: Thanks to tweedy7736 @ MacRumors for the script.
+:heavy_check_mark: Thanks to tweedy7736 @ MacRumors for initial version of the script.
