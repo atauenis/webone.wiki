@@ -1,6 +1,8 @@
-Settings of the program are stored in configuration file. By default it is the `webone.conf` file in current directory on Windows and `/etc/webone.conf` on Linux and Macintosh. However any other file may be used instead. To load an other configuration file launch the proxy server as `webone path\filename.ext`.
+Settings of the program are stored in configuration file. By default it is the `webone.conf` file in current directory on Windows and Macintosh and `/etc/webone.conf` on Linux. However any other file may be used instead. To load an other configuration file launch the proxy server as `webone path\filename.ext`.
 
-By default, WebOne can also load configuration (`*.conf` files) from `/etc/webone.conf.d/` directory (on Linux/macOS) or program installation directory on Windows. Those files will override all configuration in `webone.conf`, and is the better way to store user configuration, as these files will not be overwritten by software updates.
+By default, WebOne can also load configuration (`*.conf` files) from `/etc/webone.conf.d/` directory (on Linux) or program installation directory on Windows/macOS. Those files will override all configuration in `webone.conf`, and is the better way to store user configuration, as these files will not be overwritten by software updates.
+
+_The article has been written for WebOne version 0.11.1._
 
 ## Syntax
 The configuration file format is similar to well-known INI format, but also can contain raw lists of strings.
@@ -17,8 +19,6 @@ If any parameter is not written in real configuration file or if the file cannot
 
 Default configuration file is containing optimal settings for most of users. However, some of them are not really default (e.g. same as if they would't typed in configuration file at all).
 
-_The article has been written for WebOne version 0.11.0._
-
 ## [Server] options
 The section configures common proxy server settings.
 
@@ -27,6 +27,8 @@ The section configures common proxy server settings.
 * **Authenticate** - HTTP Proxy authentication credentials. See [below](https://github.com/atauenis/webone/wiki/Configuration-file/#authenticate-options) for details. Default: **empty** (no authentication).
 * **HideClientErrors** - hide any client's errors in WebOne log. If browser rejects packages from proxy (if user has clicked "Stop" button, closed the tab, the browser doesn't like format of the file, etc) WebOne begins to be sad. Because empty tears are not need to be logged, they may be ignored by this parameter. Default: **no** (errors will be shown).
 * **SearchInArchive** - allow searching of archived copies of unavailable content via Internet Archive [[Wayback Machine]]. Default: **no**.
+* **HideArchiveRedirect** - return archived pages just as they are still live. Default: **no**.
+* **ArchiveUrlSuffix** - may be `fw_` to hide archive.org toolbar, `id_` to keep original links or empty to return default archive.org pages. Default: **no suffix**.
 * **ShortenArchiveErrors** - because very old browser can't correctly display Archive.org error pages, WebOne can show internal error pages that are friendly to retro browsers. They can be enabled by this parameter. Default: **no**.
 * **SecurityProtocols** - possible workaround for SSL/TLS errors. It enables or disables particular security protocols. This setting is based on [SecurityProtocolType Enum](https://docs.microsoft.com/en-us/dotnet/api/system.net.securityprotocoltype?view=netframework-4.8) and can be either a single type or an OR-ed combination of them. Default: unset or **4032** (`4032 = 192 | 768 | 3072`) depending on OS version and MS IE settings.
 * **ValidateCertificates** - enable or disable TLS certificate validation. May be useful if the server have incorrect date and time or if you need to browse websites with incorrect certificates. Default: **enable**.
@@ -51,11 +53,11 @@ Example:
 [Authenticate]
 AuthenticateMessage=To get user name, ask administrator by sanya@example.com or call +7-977-123-45-67.
 AuthenticateRealm=PC Museum
-sanya:pass1
-elonmusk:pass2
-billgates:pass3
-stevejobs:pass4
-adabyron:pass5
+sanya:qwerty
+elonmusk:lada2101
+billgates:12345
+stevejobs:54321
+adabyron:mysuperstrongpassword
 ```
 
 **Note:** some browsers don't well support password-protected proxies.
@@ -121,7 +123,7 @@ To enable transliteration, add an Edit set with `AddTranslit=yes` editing rule.
 
 
 ## Removed sections
-All of them were used in early versions of WebOne. Since v0.10.0 they became obsolete (but support was kept for compatibility purposes), and in v0.11.0 their support was removed. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
+All of them were used in early versions of WebOne. Since v0.10.0 they became obsolete (but support was kept for compatibility purposes), and in v0.11+ their support was removed. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
 
 ### [FixableURL:] sections
 **Support removed.** To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections are included in default webone.conf file.
@@ -190,6 +192,7 @@ AddResponseHeader=Content-Type: image/gif
 See comments in default configuration file for notes about bugs in the current version and recent changes.
 
 Change log:
+[0.11.1](https://github.com/atauenis/webone/compare/v0.11.0...v0.11.1#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.11.0](https://github.com/atauenis/webone/compare/v0.10.7...v0.11.0#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.7](https://github.com/atauenis/webone/compare/v0.10.6...v0.10.7#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.6](https://github.com/atauenis/webone/compare/v0.10.5...v0.10.6#diff-743d996a5c18ed161e322a393c2b0cc6)
