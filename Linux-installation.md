@@ -33,16 +33,16 @@ So for full work of WebOne there are need only 3 packages (and all of their depe
 To build WebOne from sources or debug, install `dotnet-sdk-3.1` package too.
 
 ## Install on Ubuntu, Debian
-There are DEB packages for Ubuntu 16.04 LTS (Xenial), 18.04 LTS (Bionic), 20.04 LTS (Focal) and Debian 9 (stretch), 10 (buster). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint or Kali).
+There are DEB packages for Ubuntu 16.04 LTS, 18.04 LTS, 20.04 LTS (Xenial/Bionic/Focal) and Debian 9/10/11 (stretch/buster/bullseye). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint or Kali).
 1. Download and install .NET Core Runtime and WebOne:
    ```
    $ wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.11.0/webone.0.11.0.linux-amd64.deb
-   $ sudo apt install ./webone.0.11.0.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.11.1/webone.0.11.1.linux-amd64.deb
+   $ sudo apt install ./webone.0.11.1.linux-amd64.deb
    ```
-   For other versions of Ubuntu or Debian, change `ubuntu/20.04` to your distribution name and version. WebOne version and architecture (`0.11.0`&`linux-amd64`) also may be different. Note that WebOne 0.10.0-0.10.7 had used `x64` architecture name instead of correct `amd64` and `arm` instead of `armhf`.
+   For other versions of Ubuntu or Debian, change `ubuntu/20.04` to your distribution name and version. WebOne version and architecture (`0.11.1`&`linux-amd64`) also may be different. Note that WebOne 0.10.0-0.10.7 had used `x64` architecture name instead of correct `amd64` and `arm` instead of `armhf`.
 2. Set configuration in `/etc/webone.conf.d/my.conf` file as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -74,9 +74,9 @@ There are RPM packages for Fedora 30 and newer. They also should work with forks
    ```
 2. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.11.0/webone.0.11.0.linux-amd64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.11.1/webone.0.11.1.linux-amd64.rpm
    ```
-   All depends will be installed automatically. Note that `0.11.0` version and `amd64` architecture are given as example.
+   All depends will be installed automatically. Note that `0.11.1` version and `amd64` architecture are given as example.
 3. Set configuration in `/etc/webone.conf.d/my.conf` file as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -119,7 +119,7 @@ Some distributions (like Ubuntu 20.04 LTS in first few months after release) hav
 4. Download WebOne binary packages or archives for same-architecture Linux, macOS or Windows.
 5. Unpack them manually.
 
-   Hint: On Debian/Ubuntu machines you can unpack DEB package with this command: `dpkg -x webone.0.11.0.linux-armhf.deb ~/WebOneDeb`.
+   Hint: On Debian/Ubuntu machines you can unpack DEB package with this command: `dpkg -x webone.0.11.1.linux-armhf.deb ~/WebOneDeb`.
 6. Configure and run WebOne:
    ```
    $ nano webone.conf
