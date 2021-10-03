@@ -1,6 +1,6 @@
 Official builds of WebOne for Microsoft Windows are available for download in [release archive](https://github.com/atauenis/webone/releases). They are provided as three ZIP archives. You need only one of them:
-* WebOne._ver_.win-_arch_.zip - only the proxy.
-* WebOne._ver_.win-_arch_.full.zip - full version with video- and YouTube-related stuff included.
+* WebOne._ver_.win-_arch_.zip - only the proxy server.
+* WebOne._ver_.win-_arch_.full.zip - full version of proxy server with video- and YouTube-related stuff included.
 * WebOne._ver_.win-_arch_.full.self-contained.zip - same as full, but with .NET Core Runtime been included.
 
 See also: [[Linux installation]] | [[MacOS X installation]].
@@ -13,17 +13,18 @@ The server host operating system can be:
 * Windows Server 2008 R2 SP1 with all updates until 14 January 2020 (or ESU). __*__
 * Windows 8.1 with latest updates. __*__
 * Windows Server 2012 R2 with latest updates. __*__
-* Windows 10/11 or Windows Server 2019+ (_recommended version_).
+* Windows 10 or Windows Server 2019+ (_recommended version_).
+* Windows 11.
 * Or [[Linux|Linux installation]] /  [[macOS|MacOS X installation]]. See corresponding Wiki pages about them.
 
-___*__ - If you can connect to any website via Internet Explorer 11, all required updates are already installed._
+___*__ - If you can at least connect to any website via Internet Explorer 11, all required updates are already installed. ESU updates for Windows 7 and Server 2008 R2 are not required to run WebOne, but recommended._
 
-Even if the OS version is supported, there is **[Microsoft .NET Core Runtime 3.1](https://dotnet.microsoft.com/download/dotnet-core/3.1)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. The Runtime isn't need for `full-self-contained` builds.
+Even if the OS version is supported, there is **[Microsoft .NET Core Runtime 3.1](https://dotnet.microsoft.com/download/dotnet-core/3.1)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. The Runtime isn't need for `full.self-contained` builds.
 
-At time of writing of this article, the latest version of Runtime is 3.1.18:
-* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.18-windows-x86-installer.
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.18-windows-x64-installer.
-* For **ARM** (Windows IoT Core) the Runtime should have ARM32 architecture: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.18-windows-arm32-binaries.
+At time of writing of this article, the latest version of Runtime is 3.1.19:
+* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.19-windows-x86-installer.
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.19-windows-x64-installer.
+* For **ARM** (Windows IoT Core) the Runtime should have ARM32 architecture: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.19-windows-arm32-binaries.
 
 ## Installing
 The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **msi** installer, but WebOne can run from any directory where the archive is unpacked.
@@ -78,4 +79,4 @@ netsh advfirewall firewall delete rule name=HTTP
 ## WebOne Legacy (0.9.3 and earlier)
 Older versions of WebOne (0.1.0 - 0.9.3) used Microsoft .NET Framework 4 instead of .NET Core. They worked on Windows XP SP3 (POSReady) and Windows Server 2003 SP2.
 
-They are not usable now because Windows NT 5.x SChannel stack does not support ciphers which are using by modern HTTPS servers. Also they won't run correctly in Linux and macOS systems due to bugs in Mono Runtime. So I've deiced to migrate the project from .NET Framework 4 to .NET Core on release 0.10, and all previous releases now aren't supported.
+These versions of proxy are not usable now because Windows NT 5.x SChannel stack does not support ciphers which are using by modern HTTPS servers. Also they won't run correctly in Linux and macOS systems due to bugs in Mono Runtime. So I've deiced to migrate the project from .NET Framework 4 to .NET Core on release 0.10, and all previous releases now aren't supported.
