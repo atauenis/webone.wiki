@@ -7,15 +7,14 @@ See also: [[Windows installation]] | [[MacOS X installation]].
 ## Common things
 WebOne [[configuration file]] is placed at `/etc/webone.conf` or `./webone.conf`. By default, WebOne also loads all files from `/etc/webone.conf.d/*.conf` (they overriding all options stored in main file). It is better to store user configuration in `/etc/webone.conf.d/` directory, as these files will not be overwritten by software updates.
 
-The HTTP Proxy protocol requires that the Proxy Server must be accessible by clients. By default, WebOne calls itself in network packets as local server host name. But this may not work in most of cases, so need to enter a correct host name in `DefaultHostName` section in configuration file. It should be a local IP address, a public IP address or a DNS domain name of the Proxy. Example:
+The HTTP Proxy protocol requires that the Proxy Server must be accessible by clients. By default, WebOne calls itself in network traffic as local server host name (that which probably you see in Bash prompt). In most cases it doesn't work, so need to enter a correct host name in `DefaultHostName` section in configuration file. It should be a local IP address, a public IP address or a DNS domain name of the Proxy. Example:
 ```INI
 [Server]
-...
 DefaultHostName=192.168.0.5
-...
 ```
+This address will be used in Proxy Auto Configuration script and in all redirects to in-proxy services through HTTP.
 
-It will be used in Proxy Auto Configuration script and in all redirects to in-proxy services through HTTP.
+If the server have a dynamic IP address, the address must be updated every time, or you may set DNS name of the server if there is it.
 
 WebOne is a console application, which starts inside terminal. Currently there are no GUI, but really it is not need. To start WebOne simply open it in Terminal, to stop press Ctrl+C or kill the `webone` process.
 
