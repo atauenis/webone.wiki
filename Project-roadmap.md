@@ -8,7 +8,7 @@ This list is for anyone who want to contribute some code or help in debugging. T
 ## TODO (v0.11.2):
 * :heavy_check_mark: DEB, RPM: Move ffmpeg from deps to recommendations.
 * :heavy_check_mark: New build script with dotnet-packaging auto update.
-* :warning: Make ARM64 builds.
+* :heavy_check_mark: Make ARM64 builds.
 * :warning: Make hints for popular network errors.
   * `Status=NameResolutionFailure` -> "Server not found. Make sure that URL is correct."
   * `Status=Timeout` -> "Timeout. Suggest try an archived version: click here (link)."
@@ -29,7 +29,8 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). **Help wanted
 
 ## TODO (v0.12):
 * switch to .NET 6.0 LTS
-  * _Probably release v0.12 Beta based on .NET Core 3.1 too?_
+  * Probably release v0.12 Beta based on .NET Core 3.1 too?
+  * **Blocking**: Find how to run .NET SDK 6 in Visual Studio in Windows pre-1909!
 * URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
 * URL ban list.
 * client IP ban list.
