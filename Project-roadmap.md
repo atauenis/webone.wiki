@@ -9,7 +9,7 @@ This list is for anyone who want to contribute some code or help in debugging. T
 * :heavy_check_mark: DEB, RPM: Move ffmpeg from deps to recommendations.
 * :heavy_check_mark: New build script with dotnet-packaging auto update.
 * :heavy_check_mark: Make ARM64 builds.
-* :warning: Make hints for popular network errors.
+* :heavy_check_mark: :warning: Make hints for popular network errors. _Almost complete._
   * `Status=NameResolutionFailure` -> "Server not found. Make sure that URL is correct."
   * `Status=Timeout` -> "Timeout. Suggest try an archived version: click here (link)."
   * `Status=UnknownError && exception.message contains "SSL"` -> "TLS decoding error. Make sure that your server OS have latest updates." ([#43](https://github.com/atauenis/webone/issues/43))
