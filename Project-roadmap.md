@@ -14,18 +14,18 @@ This list is for anyone who want to contribute some code or help in debugging. T
   * `Status=Timeout` -> "Timeout. Suggest try an archived version: click here (link)."
   * `Status=UnknownError && exception.message contains "SSL"` -> "TLS decoding error. Make sure that your server OS have latest updates." ([#43](https://github.com/atauenis/webone/issues/43))
   * `Status=UnknownError` -> report as is?
-  * `Other errors` -> link to a FAQ? Write such FAQ or report errors as is.
-  * There is some code was already written for it and worked in 0.9.3, 0.10.x. But seems that it doesn't work! **Check!**
 * :warning: Fix `ShortenArchiveErrors=yes`. **No longer works!** May be new changes in web.archive.org HTML. 
   * Add other error pages, not only "Hrm. The Wayback Machine has not archived that URL.".
   * As quick code review found, implementation of this feature is ugly. Probably need to rewrite from scratch and better.
-* :warning: Include edit sets for all IE4 Active Channels based on URLs from CHL??_??.CAB files from IE4 distribution.
+
+## TODO (v0.11.3):
+* :grey_exclamation:  Include edit sets for all IE4 Active Channels based on URLs from CHL??_??.CAB files from IE4 distribution.
 * :grey_question: Add support for partial header editing. (maybe for 0.12?)
 * :grey_question: Server hostname list (for VPS and similar proxy hosts).
 * :warning: fix VK log-in. https://github.com/atauenis/webone/issues/35
 * :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
 
-Last 2 bugs listed are currently too difficult for me (@atauenis). **Help wanted.**
+Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is need.**
 
 ## TODO (v0.12):
 * switch to .NET 6.0 LTS
@@ -38,7 +38,7 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). **Help wanted
 * Cookie storage simulation for browsers without cookie support. E.g. add received cookies to all URLs as argument and resend them as headers when clicked.
 * Allow some scripting in Edit Sets.
   - ```INI
-    ; Idea
+    ; Early idea
     [Edit:^http://example.com]
     SetCondition=EXAMPLE
 
