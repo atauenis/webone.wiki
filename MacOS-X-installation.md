@@ -5,7 +5,7 @@ See also: [[Linux installation]] | [[Windows installation]].
 ## Prerequisites
 
 1. A 64-bit macOS installation. [Supported versions](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md#macos).
-    - ARM versions of macOS 11+ probably should run WebOne through Rosetta too.
+    - On macOS 11+ and Apple Silicon processor, WebOne should run through Rosetta too.
 1. [Download and install the **.NET Core 3.1 Runtime** from Microsoft](https://dotnet.microsoft.com/download/dotnet-core/3.1).
     - Note: Using the Installer will simplify the macOS permissions. [Hint](https://ibb.co/XVBbYk0).
 1. [Download and unzip the **WebOne for Mac**](https://github.com/atauenis/webone/releases).
@@ -16,7 +16,7 @@ See also: [[Linux installation]] | [[Windows installation]].
 1. Ensure the correct dotnet version is installed by typing `dotnet --version`.
     - If it returns an error or a version other than `3.1.xxx`, see the prerequisite section.
 1. Change to the extracted directory.
-    - Example: `cd ~/Downloads/WebOne.0.11.1.osx-x64/`
+    - Example: `cd ~/Downloads/WebOne.0.11.2.osx-x64/`
 1. Create personal configuration file: `touch my.conf` (the name may be any).
 1. Open your configuration file in **TextEdit**.
    - Enter real IP address of your Mac in it:
@@ -34,6 +34,7 @@ See also: [[Linux installation]] | [[Windows installation]].
     - To exit: `Control + C`.
     - [Configuration guide](https://github.com/atauenis/webone/wiki/Configuration-file).
     - Example and default configuration is in the downloaded `webone.conf`.
+    - To allow image file converting, install [ImageMagick](https://imagemagick.org/script/download.php#macosx).
 
 :heavy_check_mark:  Thanks to khawkins98 for initial version of this article.
 
