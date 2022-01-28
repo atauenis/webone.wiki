@@ -5,15 +5,14 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 This list is for anyone who want to contribute some code or help in debugging. To ask questions about future features, use [Discussions](https://github.com/atauenis/webone/discussions).
 
 
-## ~~TODO (v0.11.2):~~
-:heavy_check_mark:  **Released**.
-
 ## TODO (v0.11.3?):
-* :grey_question: Include edit sets for all IE4 Active Channels based on URLs from CHL??_??.CAB files from IE4 distribution.
+* :heavy_check_mark: Include edit sets for all IE4 Active Channels based on URLs from CHL??_??.CAB files from IE4 distribution.
 * :warning: fix VK log-in. https://github.com/atauenis/webone/issues/35
 * :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
 
 Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is need.**
+
+:grey_question: May be skip this version and go to 0.12?
 
 ## TODO (v0.12):
 * switch to .NET 6.0 LTS
