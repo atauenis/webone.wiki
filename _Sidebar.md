@@ -7,6 +7,7 @@
 * [[Configuration file]]
 * [[Command line arguments]]
 * [[Using with ViewTube]]
+* [[Using with virtual machines]]
 
 Web standards timeline:
 * [[Graphics support|Picture formats]]
