@@ -1,0 +1,26 @@
+An example of case where WebOne can be used - connecting virtual machines with older browsers to modern WWW via host computer.
+
+This article is about how to configure virtual machines and emulators to use WebOne running on host system.
+
+## Oracle VirtualBox
+1. Open target virtual machine **Settings**.
+2. Go to **Network** tab.
+3. Set adapters properties:
+     - If you want to keep direct connection to WWW as alternative route or for non-HTTP protocols:
+       - Set **Adapter 1** to **NAT** mode.
+       - Enable **Adapter 2** and set it to **Host-only Adapter**.
+     - If you don't want to keep direct connection of VM to WWW, set single network adapter to **Host-only Adapter** mode. This will disable work of FTP, IRC, MSN, ICQ and similar protocols, but HTTP will work (and SMB too, if the host machine is running Windows).
+4. Start the virtual machine and ping the host computer to find its IP address. This IP will be which is needs to be set in web browser settings.
+
+## Microsoft Virtual PC
+1. Open target virtual machine **Settings**.
+2. Go to **Networking** configuration.
+3. Set **Number of network adapters** to **1**.
+4. Open **Adapter 1** type selection, and choose your real network card name.
+5. Start the virtual machine and ping the host computer to find its IP address. This IP will be which is needs to be set in web browser settings.
+   - All protocols will work, including HTTP, SMB, IRC, FTP.
+   - Be careful, as the VM can access all local network, connected via chosen adapter. Don't run unknown applications such as keygens and cracks, as the may contain network worms. Modern OSes are not gets affected by most of them, but some still can make unhappiness.
+
+## 86box, PCem, Basilisk II, SheepShaver and similar
+- Making connections from guest system to host is impossible via SLIRP. Use PCAP mode.
+- Another method is to rent a virtual hosting (VPS), and run WebOne on it. So the proxy server will have a public white IP and will be accessible through Internet. In such case it is important to set proxy password, as the server will be found via port scanners and will be used by hackers too.
