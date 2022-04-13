@@ -13,6 +13,8 @@ The recommended platforms for WebOne are Windows 10 2004 and Ubuntu 20.04 LTS.
 * MS Virtual PC, Oracle VirtualBox, PCem, SheepShaver, etc - read more here: [[Using with virtual machines]].
 * Linux - don't like running as systemd dynamic user without setting $HOME variable. There is a workaround in WebOne deb/rpm packages.
 * HFS (HTTP File Server) - sometimes may conflict with WebOne due to unknown [bug](https://github.com/atauenis/webone/issues/32). Solution: upgrade to latest build of Windows 10.
+* Apache - May cause error `Cannot start server: The process cannot access the file because it is being used by another process!`.
+* Armbian 22.02.01 - `webone : Depends: libssl1.1 but it is not installable`. Sollution: install [libssl1.1](http://ftp.debian.org/debian/pool/main/o/openssl/libssl1.1_1.1.1n-0+deb11u1_armhf.deb) from Debian.
 
 ## Tested server OSes
 
