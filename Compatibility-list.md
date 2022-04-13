@@ -15,6 +15,7 @@ The recommended platforms for WebOne are Windows 10 2004 and Ubuntu 20.04 LTS.
 * HFS (HTTP File Server) - sometimes may conflict with WebOne due to unknown [bug](https://github.com/atauenis/webone/issues/32). Solution: upgrade to latest build of Windows 10.
 * Apache - May cause error `Cannot start server: The process cannot access the file because it is being used by another process!`.
 * Armbian 22.02.01 - `webone : Depends: libssl1.1 but it is not installable`. Sollution: install [libssl1.1](http://ftp.debian.org/debian/pool/main/o/openssl/libssl1.1_1.1.1n-0+deb11u1_armhf.deb) from Debian.
+* Windows Subsystem for Linux 1.0 - does not starts systemd service (due to castrated systemd on WSL's Debian).
 
 ## Tested server OSes
 
