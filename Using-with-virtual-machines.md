@@ -23,4 +23,13 @@ This article is about how to configure virtual machines and emulators to use Web
 
 ## 86box, PCem, Basilisk II, SheepShaver and similar
 - Making connections from guest system to host is impossible via SLIRP. Use PCAP mode.
-- Another method is to rent a virtual hosting (VPS), and run WebOne on it. So the proxy server will have a public white IP and will be accessible through Internet. In such case it is important to set proxy password, as the server will be found via port scanners and will be used by hackers too.
+- Another method is to rent a virtual hosting (VPS), and run WebOne on it. So the proxy server will have a public white IP and will be accessible through Internet even via SLIRP on your PC. In case of using a VPS it is important to set proxy password, as the server will be found via port scanners and will be used by hackers too.
+
+## UniPCemu
+On VOGONS, author of UniPCemu (superfury) said interesting things about work with WebOne.
+
+* https://www.vogons.org/viewtopic.php?p=811811#p811811 (and below)
+* https://www.vogons.org/viewtopic.php?p=1037578#p1037578
+* https://www.vogons.org/viewtopic.php?p=1061620#p1061620
+
+Currently I have not tested all, but all sounds very interesting.
