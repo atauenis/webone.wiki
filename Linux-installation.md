@@ -134,11 +134,13 @@ Steps for installing on other distributions are similar to Ubuntu, but it is bet
 * https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-sles15
 
 ## Install on ARM devices
-WebOne [should](https://github.com/dotnet/core/blob/master/samples/RaspberryPiInstructions.md) also run on all Linux ARM devices like Raspberry Pi. However this is not checked as the author have no such board, and can only rely on feedback on forums.
+WebOne [should](https://github.com/dotnet/core/blob/master/samples/RaspberryPiInstructions.md) also run on all Linux ARM devices like Raspberry Pi. However this is not fully tested as the author have no such board, and can only rely on feedback on forums.
 
 For Raspbian 10 try to use `webone.version.linux-armhf.deb` package, for latest Pidoras try `webone.version.linux-armhf.rpm`.
 
-Also I haven't checked, but probably on rooted Android devices ARM-version of WebOne can be used too. Use [steps above](#install-manually) for ARM-32/64 architectures. Note that you need a terminal emulator and a text editor to use WebOne.
+On Armbian 22.02.01 it is need to install [libssl1.1 DEB package](https://packages.debian.org/bullseye/armhf/libssl1.1/download) from Debian 11/armhf by hand. Then official WebOne package for armhf architecture can be installed.
+
+Theoretically, ARM-version of WebOne can be run on rooted Android devices (but this is not checked at all). Use [steps above](#install-manually) for ARM-32/64 architectures. Note that you need a terminal emulator and a text editor to use WebOne.
 
 
 ## Run in Docker
