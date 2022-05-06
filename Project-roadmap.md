@@ -17,21 +17,23 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is nee
 ## TODO (v0.12):
 * switch to .NET 6.0 LTS
   * Probably release v0.12 Beta based on .NET Core 3.1 too?
+  * _@atauenis: Do this while .NET 3.1 is still supported. :)_
 * Add support for patching HTTP headers: `AddHeaderFind`, `AddHeaderReplace`.
 * Server hostname list (for VPS and similar proxy hosts).
 * URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
 * URL ban list.
 * client IP ban list.
 * client IP white list mode.
-* Web-FTP client (to read FTP directories and download files from FTP via browsers without FTP support, like MSIE 1.x and Firefox 88+).
 
-## TODO (v0.13/0.14):
+## TODO (v0.13):
+* Web-FTP client (to read FTP directories and download files from FTP via browsers without FTP support, like MSIE 1.x and Firefox 88+).
 * AdBlock Plus rule import support (https://github.com/atauenis/webone/issues/34)
 * Allow some scripting in Edit Sets.
 * Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
   - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
 * Add HTML/CSS cleanup support for simplifying pages for very slow PCs (or with small RAM).
 * Cookie storage simulation for browsers without cookie support. E.g. store cookies on proxy side for each client.
+* Some web-GUI for configuring? At least for Web Archive options (or not only).
 
 ## TODO (v??.??):
 * Keep-Alive connection support
