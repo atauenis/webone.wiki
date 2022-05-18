@@ -6,6 +6,7 @@
 * [[macOS installation|MacOS X installation]]
 * [[Configuration file]]
 * [[Command line arguments]]
+* [[YouTube playback]]
 * [[Using with ViewTube]]
 * [[Using with virtual machines]]
 
