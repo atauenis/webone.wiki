@@ -6,6 +6,9 @@ This list is for anyone who want to contribute some code or help in debugging. T
 
 
 ## TODO (v0.11.3?):
+* :heavy_check_mark: Fixed `Warning: Converter "yt.bat" in Edit Set at webone.conf, line 212 is not present in lists of converters.`.
+* :warning: Update yt.bat and webone.conf lines to fix inconsistence with both.
+* :warning: Made yt.bat clone for Linux?
 * :heavy_check_mark: Include edit sets for all IE4 Active Channels based on URLs from CHL??_??.CAB files from IE4 distribution.
 * :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
 * :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
@@ -19,6 +22,7 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is nee
   * Probably release v0.12 Beta based on .NET Core 3.1 too?
   * _@atauenis: Do this while .NET 3.1 is still supported. :)_
 * Add support for patching HTTP headers: `AddHeaderFind`, `AddHeaderReplace`.
+  - or made syntax like `Request.Cookie.Find/Replace` & `Response.Set-Cookie.Find/Replace`?
 * Server hostname list (for VPS and similar proxy hosts).
 * URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
 * URL ban list.
