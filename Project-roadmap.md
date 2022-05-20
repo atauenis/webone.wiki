@@ -5,35 +5,32 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 This list is for anyone who want to contribute some code or help in debugging. To ask questions about future features, use [Discussions](https://github.com/atauenis/webone/discussions). If you want to help development, it is great. :+1:
 
 
-## TODO (v0.11.3?):
-* :heavy_check_mark: Fixed `Warning: Converter "yt.bat" in Edit Set at webone.conf, line 212 is not present in lists of converters.`.
-* :heavy_check_mark: Update yt.bat and webone.conf lines to fix inconsistence with both.
-* :warning: :grey_question: Made yt.bat clone for Linux?
-* :heavy_check_mark: Include edit sets for all IE4 Active Channels based on URLs from CHL??_??.CAB files from IE4 distribution.
-* :heavy_check_mark: ~Test creating of `netsh` rules on Windows! At least 1 time found that webone crashes after creating of netsh rules, but restart helps. By the idea, webone should not require manual restart after `netsh` rules creation. But only if the procedure was success.~ Fixed.
-* :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
-* :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
-
-Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is need.**
+## TODO (v0.11.3):
+:heavy_check_mark: Released.
 
 ## TODO (v0.12):
-* switch to .NET 6.0 LTS
+* :warning: switch to .NET 6.0 LTS
   * Probably release v0.12 Beta based on .NET Core 3.1 too?
   * _@atauenis: Do this while .NET 3.1 is still supported. :)_
-* Add support for patching HTTP headers: `AddHeaderFind`, `AddHeaderReplace`.
+* :warning: Add support for patching HTTP headers: `AddHeaderFind`, `AddHeaderReplace`.
   - or made syntax like `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
-* Add support for creating variables. So this will be useful to save videos from yt.bat with right `Content-Disposition` header:
+* :warning: Add support for creating variables. So this will be useful to save videos from yt.bat with right `Content-Disposition` header:
   ```INI
   [Edit:^(http://www\.|http://)youtube.com/watch?v=(.*)]
   AddConvert=yt.bat
   Response.Content-Type=video/MP2T
   Response.Content-Disposition=attachment; filename="%$2%.M2TS"
   ```
-* Server hostname list (for VPS and similar proxy hosts).
-* URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
-* URL ban list.
-* client IP ban list.
-* client IP white list mode.
+* :warning: Server hostname list (for VPS and similar proxy hosts).
+* :warning: URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
+* :warning: URL ban list.
+* :warning: client IP ban list.
+* :warning: client IP white list mode.
+* :warning: :grey_question: Made yt.bat clone for Linux?
+* :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
+* :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
+
+Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is need.**
 
 ## TODO (v0.13):
 * Web-FTP client (to read FTP directories and download files from FTP via browsers without FTP support, like MSIE 1.x and Firefox 88+).
