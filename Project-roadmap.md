@@ -16,14 +16,19 @@ This list is for anyone who want to contribute some code or help in debugging. T
 
 Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is need.**
 
-Almost ready to be released.
-
 ## TODO (v0.12):
 * switch to .NET 6.0 LTS
   * Probably release v0.12 Beta based on .NET Core 3.1 too?
   * _@atauenis: Do this while .NET 3.1 is still supported. :)_
 * Add support for patching HTTP headers: `AddHeaderFind`, `AddHeaderReplace`.
   - or made syntax like `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
+* Add support for creating variables. So this will be useful to save videos from yt.bat with right `Content-Disposition` header:
+  ```INI
+  [Edit:^(http://www\.|http://)youtube.com/watch?v=(.*)]
+  AddConvert=yt.bat
+  Response.Content-Type=video/MP2T
+  Response.Content-Disposition=attachment; filename="%$2%.M2TS"
+  ```
 * Server hostname list (for VPS and similar proxy hosts).
 * URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
 * URL ban list.
