@@ -1,8 +1,8 @@
-Settings of the program are stored in configuration file. By default it is the `webone.conf` file in current directory on Windows and Macintosh and `/etc/webone.conf` on Linux. However any other file may be used instead. To load an other configuration file launch the proxy server as `webone path\filename.ext`.
+Settings of the program are stored in configuration file. By default it is the `webone.conf` file in current directory on Windows & macOS and `/etc/webone.conf` on Linux. However any other file may be used instead. To load an other configuration file launch the proxy server as `webone path\filename.ext`.
 
-By default, WebOne can also load configuration (`*.conf` files) from `/etc/webone.conf.d/` directory (on Linux) or program installation directory on Windows/macOS. Those files will override all configuration in `webone.conf`, and is the better way to store user configuration, as these files will not be overwritten by software updates.
+Also WebOne can load configuration (`*.conf` files) from `/etc/webone.conf.d/` directory (on Linux) or program installation directory (on Windows/macOS). Those files will override all configuration in `webone.conf`, and are the better way to store user configuration, as these files will not be overwritten by software updates.
 
-_The article has been written for WebOne version 0.11.1._
+_The article has been written for WebOne version 0.11.3._
 
 ## Syntax
 The configuration file format is similar to well-known INI format, but also can contain raw lists of strings.
@@ -17,7 +17,7 @@ The file is case sensitive, so be aware on all parameter names and values.
 
 If any parameter is not written in real configuration file or if the file cannot be loaded, default values are used. All lists are empty by default.
 
-Default configuration file is containing optimal settings for most of users. However, some of them are not really default (e.g. same as if they would't typed in configuration file at all).
+Default pre-installed configuration file is containing optimal settings for most of users. Note that some options in it is not strictly default (that's if they would't typed in configuration file at all).
 
 ## [Server] options
 The section configures common proxy server settings.
@@ -28,7 +28,7 @@ The section configures common proxy server settings.
 * **HideClientErrors** - hide any client's errors in WebOne log. If browser rejects packages from proxy (if user has clicked "Stop" button, closed the tab, the browser doesn't like format of the file, etc) WebOne begins to be sad. Because empty tears are not need to be logged, they may be ignored by this parameter. Default: **no** (errors will be shown).
 * **SearchInArchive** - allow searching of archived copies of unavailable content via Internet Archive [[Wayback Machine]]. Default: **no**.
 * **HideArchiveRedirect** - return archived pages just as they are still live. Default: **no**.
-* **ArchiveUrlSuffix** - may be `fw_` to hide archive.org toolbar, `id_` to keep original links or empty to return default archive.org pages. Default: **no suffix**.
+* **ArchiveUrlSuffix** - may be `fw_` to hide archive.org toolbar, `id_` to keep original links or empty to return default archive.org pages. Default: **empty** (no suffix).
 * **ShortenArchiveErrors** - because very old browser can't correctly display Archive.org error pages, WebOne can show internal error pages that are friendly to retro browsers. They can be enabled by this parameter. Default: **no**.
 * **SecurityProtocols** - possible workaround for SSL/TLS errors. It enables or disables particular security protocols. This setting is based on [SecurityProtocolType Enum](https://docs.microsoft.com/en-us/dotnet/api/system.net.securityprotocoltype?view=netframework-4.8) and can be either a single type or an OR-ed combination of them. Default: unset or **4032** (`4032 = 192 | 768 | 3072`) depending on OS version and MS IE settings.
 * **ValidateCertificates** - enable or disable TLS certificate validation. May be useful if the server have incorrect date and time or if you need to browse websites with incorrect certificates. Default: **enable**.
@@ -77,7 +77,7 @@ If you're using code page conversion you might encounter lost of non-English cha
 WebOne applies edits only to text-based content, binary files are transferring as is. This section contains list of MIME types (or parts of types) that are corresponding to content which should be edited. By default it's **"text/", "javascript"** (means text/* and *javascript).
 
 ## [Edit:] sections
-All traffic edits are stored in [[Sets of edits]]. They are replaced old FixableURL, FixableType and ContentPatch sections known from WebOne 0.3.x-0.9.x.
+All changes to WWW traffic, doing by the proxy, are stored in [[Sets of edits]]. They describe edits applied to HTTP headers, requests, responses, page bodies and file contents. Edit Sets replaced old FixableURL, FixableType and ContentPatch sections known from WebOne 0.3.x-0.9.x. 
 
 The Set can contain detection rules (determining when the Set should be used) and edition rules (what should be edited to make the web site usable in particular browser).
 
@@ -126,7 +126,7 @@ To enable transliteration, add an Edit set with `AddTranslit=yes` editing rule.
 All of them were used in early versions of WebOne. Since v0.10.0 they became obsolete (but support was kept for compatibility purposes), and in v0.11+ their support was removed. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
 
 ### [FixableURL:] sections
-**Support removed.** To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections are included in default webone.conf file.
+**Support removed.** To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections ~are~ was included in default webone.conf file.
 
 The section header should contain regular expression mask for detection of "unwanted" URL. Be careful here and don't forget to add string begin and string end anchors.
 
@@ -192,6 +192,8 @@ AddResponseHeader=Content-Type: image/gif
 See comments in default configuration file for notes about bugs in the current version and recent changes.
 
 Change log:
+[0.11.3](https://github.com/atauenis/webone/compare/v0.11.2...v0.11.3#diff-743d996a5c18ed161e322a393c2b0cc6)
+[0.11.2](https://github.com/atauenis/webone/compare/v0.11.1...v0.11.2#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.11.1](https://github.com/atauenis/webone/compare/v0.11.0...v0.11.1#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.11.0](https://github.com/atauenis/webone/compare/v0.10.7...v0.11.0#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.7](https://github.com/atauenis/webone/compare/v0.10.6...v0.10.7#diff-743d996a5c18ed161e322a393c2b0cc6)
@@ -201,4 +203,4 @@ Change log:
 [0.10.3](https://github.com/atauenis/webone/compare/v0.10.2...v0.10.3#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.2](https://github.com/atauenis/webone/compare/v0.10.1...v0.10.2#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.1](https://github.com/atauenis/webone/compare/v0.10.0...v0.10.1#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.10.0](https://github.com/atauenis/webone/compare/v0.9.3...v0.10.0#diff-743d996a5c18ed161e322a393c2b0cc6) .
+[0.10.0](https://github.com/atauenis/webone/compare/v0.9.3...v0.10.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) .
