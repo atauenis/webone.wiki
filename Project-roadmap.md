@@ -9,24 +9,24 @@ This list is for anyone who want to contribute some code or help in debugging. T
 :heavy_check_mark: Released.
 
 ## TODO (v0.12):
-* :warning: switch to .NET 6.0 LTS
+* :warning: :warning: :warning: switch to .NET 6.0 LTS (#62)
   * Probably release v0.12 Beta based on .NET Core 3.1 too?
   * _@atauenis: Do this while .NET 3.1 is still supported. :)_
-* :warning: Add support for patching HTTP headers: `AddHeaderFind`, `AddHeaderReplace`.
+* :warning: Server hostname list (for VPS and similar proxy hosts).
+* :warning: URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
+* :warning: URL ban list.
+* :warning: client IP ban list.
+* :warning: client IP white list mode.
+* :grey_question: Made yt.bat clone for Linux?
+* :grey_question: Add support for patching HTTP headers: `AddHeaderFind`, `AddHeaderReplace`.
   - or made syntax like `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
-* :warning: Add support for creating variables. So this will be useful to save videos from yt.bat with right `Content-Disposition` header:
+* :grey_question: Add support for creating variables. So this will be useful to save videos from yt.bat with right `Content-Disposition` header:
   ```INI
   [Edit:^(http://www\.|http://)youtube.com/watch?v=(.*)]
   AddConvert=yt.bat
   Response.Content-Type=video/MP2T
   Response.Content-Disposition=attachment; filename="%$2%.M2TS"
   ```
-* :warning: Server hostname list (for VPS and similar proxy hosts).
-* :warning: URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
-* :warning: URL ban list.
-* :warning: client IP ban list.
-* :warning: client IP white list mode.
-* :warning: :grey_question: Made yt.bat clone for Linux?
 * :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
 * :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
 
