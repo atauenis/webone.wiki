@@ -12,7 +12,8 @@ This list is for anyone who want to contribute some code or help in debugging. T
 * :warning: :warning: :warning: switch to .NET 6.0 LTS (#62)
   * **There is no .NET Core 3.1 runtime for Ubuntu 22.04 LTS, 22.10!!!**
   * Urgent.
-  * Breaks development under Win7 (no VS 2022 here, only 2019 w/o .NET 6 support), but there are no ways to add Ubuntu 22.xx support. :(
+  * Causes `warning NETSDK1182` under VS 2019 and Win7, but there are no ways to add Ubuntu 22.xx support.
+  * Probably release first an v0.12 Alpha version for Ubuntu 22.xx users?
 * :warning: Server hostname list (for VPS and similar proxy hosts).
 * :warning: URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
 * :warning: URL ban list.
