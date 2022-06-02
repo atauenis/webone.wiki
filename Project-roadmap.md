@@ -9,11 +9,15 @@ This list is for anyone who want to contribute some code or help in debugging. T
 :heavy_check_mark: Released.
 
 ## TODO (v0.12):
-* :warning: :warning: :warning: switch to .NET 6.0 LTS (#62)
+* :heavy_check_mark: switch to .NET 6.0 LTS (#62)
   * **There is no .NET Core 3.1 runtime for Ubuntu 22.04 LTS, 22.10!!!**
   * Urgent.
   * Causes `warning NETSDK1182` under VS 2019 and Win7, but there are no ways to add Ubuntu 22.xx support.
   * Probably release first an v0.12 Alpha version for Ubuntu 22.xx users?
+  * Todo:
+    - :heavy_check_mark: Migrate to `net6.0` instead of `netcoreapp3.1`.
+    - :warning: Fix deb/rpm deps list, it should contain `dotnet-runtime-6.0`, but it is missing.
+    - :warning: Do full regression test! Probably, an 0.12a1 version may be published to help this.
 * :warning: Server hostname list (for VPS and similar proxy hosts).
 * :warning: URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
 * :warning: URL ban list.
