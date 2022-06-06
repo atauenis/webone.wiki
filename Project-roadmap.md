@@ -16,7 +16,7 @@ This list is for anyone who want to contribute some code or help in debugging. T
   * Probably release first an v0.12 Alpha version for Ubuntu 22.xx users?
   * Todo:
     - :heavy_check_mark: Migrate to `net6.0` instead of `netcoreapp3.1`.
-    - :warning: Fix deb/rpm deps list, it should contain `dotnet-runtime-6.0`, but it is missing.
+    - :heavy_check_mark: Fix deb/rpm deps list, it should contain `dotnet-runtime-6.0`, but it is missing.
     - :warning: Do full regression test! Probably, an 0.12a1 version may be published to help this.
 * :warning: Server hostname list (for VPS and similar proxy hosts).
 * :warning: URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
