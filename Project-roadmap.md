@@ -11,18 +11,23 @@ This list is for anyone who want to contribute some code or help in debugging. T
 ## TODO (v0.12):
 * :heavy_check_mark: switch to .NET 6.0 LTS (#62)
   * **There is no .NET Core 3.1 runtime for Ubuntu 22.04 LTS, 22.10!!!**
-  * Urgent.
-  * Causes `warning NETSDK1182` under VS 2019 and Win7, but there are no ways to add Ubuntu 22.xx support.
-  * Probably release first an v0.12 Alpha version for Ubuntu 22.xx users?
+  * :heavy_check_mark: Urgent.
+  * :heavy_check_mark: Causes `warning NETSDK1182` under VS 2019 and Win7, but there are no ways to add Ubuntu 22.xx support.
   * Todo:
     - :heavy_check_mark: Migrate to `net6.0` instead of `netcoreapp3.1`.
     - :heavy_check_mark: Fix deb/rpm deps list, it should contain `dotnet-runtime-6.0`, but it is missing.
-    - :warning: Do full regression test! Probably, an 0.12a1 version may be published to help this.
+    - :warning: Do full regression test! Probably, an :heavy_check_mark: v0.12b1 release may be published to help this.
 * :warning: Server hostname list (for VPS and similar proxy hosts).
 * :warning: URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
 * :warning: URL ban list.
 * :warning: client IP ban list.
 * :warning: client IP white list mode.
+* :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
+* :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
+
+Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is need.**
+
+## TODO (v0.13?):
 * :grey_question: Made yt.bat clone for Linux?
 * :grey_question: Add support for patching HTTP headers: `AddHeaderFind`, `AddHeaderReplace`.
   - or made syntax like `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
@@ -33,12 +38,8 @@ This list is for anyone who want to contribute some code or help in debugging. T
   Response.Content-Type=video/MP2T
   Response.Content-Disposition=attachment; filename="%$2%.M2TS"
   ```
-* :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
-* :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
 
-Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is need.**
-
-## TODO (v0.13):
+## TODO (v0.14?):
 * Web-FTP client (to read FTP directories and download files from FTP via browsers without FTP support, like MSIE 1.x and Firefox 88+).
 * AdBlock Plus rule import support (https://github.com/atauenis/webone/issues/34)
 * Allow some scripting in Edit Sets.
