@@ -1,4 +1,4 @@
-WebOne can be started on GNU/Linux servers. It is supporting all distributions that can run [.NET Core 3.1](https://docs.microsoft.com/ru-ru/dotnet/core/install/dependencies?tabs=netcore31&pivots=os-linux).
+WebOne can be started on GNU/Linux servers. It is supporting all distributions that can run [.NET Core 3.1](https://docs.microsoft.com/ru-ru/dotnet/core/install/dependencies?tabs=netcore31&pivots=os-linux) ([.NET 6.0](https://github.com/dotnet/core/blob/main/release-notes/6.0/supported-os.md#linux) for WebOne 0.12 Beta).
 
 The project is providing official packages for Debian/Ubuntu (**.deb**) and Fedora/CentOS (**.rpm**) for **amd64**, **armhf** and **arm64** architectures in [release archive](https://github.com/atauenis/webone/releases).
 
@@ -31,17 +31,22 @@ The ImageMagick is in dependences of installation package, as many older browser
 
 To build WebOne from sources or debug, install `dotnet-sdk-3.1` package too.
 
+Note: for WebOne 0.12 Beta, use `dotnet-runtime-6.0` or `dotnet-sdk-6.0` packages.
+
 ## Install on Ubuntu, Debian
 There are DEB packages for Ubuntu 16.04 LTS, 18.04 LTS, 20.04 LTS (Xenial/Bionic/Focal) and Debian 9/10/11 (stretch/buster/bullseye). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint or Kali).
+
+**Ubuntu 22.04, 22.10 is compatible only with WebOne v0.12 Beta release.**
+
 1. Download and install .NET Core Runtime and WebOne:
    ```
    $ wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.11.2/webone.0.11.2.linux-amd64.deb
-   $ sudo apt install ./webone.0.11.2.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.11.3/webone.0.11.3.linux-amd64.deb
+   $ sudo apt install ./webone.0.11.3.linux-amd64.deb
    ```
-   For other versions of Ubuntu or Debian, change `ubuntu/20.04` to your distribution name and version. WebOne version and architecture (`0.11.2`&`linux-amd64`) also may be different. Note that WebOne 0.10.0-0.10.7 had used `x64` architecture name instead of correct `amd64` and `arm` instead of `armhf`.
+   For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.11.3`**&**`amd64`**) also may be different.
 2. Set configuration in `/etc/webone.conf.d/my.conf` file as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -154,7 +159,7 @@ $ dotnet webone.dll
 ```
 
 ## Older WebOne versions
-* WebOne 0.9.3 also can be launched on Linux through `mono-complete` (not `mono-runtime`) but Mono have some bugs related to HTTPS (exactly, TLS 1.2/1.3) decoding so it is not usable. This is a reason why I've moved the project from .NET Framework/Mono to .NET Core.
+* WebOne 0.9.3 also can be launched on Linux through `mono-complete` (not `mono-runtime`) but Mono have some bugs on HTTPS/TLS processing, so it is not usable. This is a reason why I've moved the project from .NET Framework/Mono to .NET Core.
 
 * Linux packages for WebOne 0.10.0 were removed because WebOne used configuration file in installation directory, which is not a good practice in *nix. Version 0.10.1 has fixed this architecture mistake.
 
@@ -163,3 +168,5 @@ $ dotnet webone.dll
 * WebOne 0.10.0 - 0.10.2 hadn't support for systemd service mode. It was introduced in version 0.10.3. Also WebOne <0.10.1 used STDOUT pipe instead of log file.
 
 * Support for ARM64 was introduced in WebOne 0.11.2.
+
+* WebOne 0.10.x and 0.11.x used .NET Core 3.1 runtime instead of .NET 6.0, used since version 0.12.
