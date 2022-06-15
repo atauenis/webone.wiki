@@ -18,18 +18,18 @@ This list is for anyone who want to contribute some code or help in debugging. T
     - :heavy_check_mark: Fix deb/rpm deps list, it should contain `dotnet-runtime-6.0`, but it is missing.
     - :warning: Do full regression test! Probably, an :heavy_check_mark: v0.12b1 release may be published to help this.
     - :heavy_check_mark: Fix `/!codepages/` page regarding to .NET 5/6 changes in code page processing.
-* :warning: Server hostname list (for VPS and similar proxy hosts).
-* :warning: URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
-* :warning: URL ban list.
+* :heavy_check_mark: Server hostname list (for VPS and similar proxy hosts).
+* :heavy_check_mark: URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
+* :heavy_check_mark: URL ban list.
 * :heavy_check_mark: client IP ban list.
 * :heavy_check_mark: client IP white list mode.
+* :grey_question: Made yt.bat clone for Linux?
 * :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
 * :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
 
 Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is need.**
 
 ## TODO (v0.13?):
-* :grey_question: Made yt.bat clone for Linux?
 * :grey_question: Add support for patching HTTP headers: `AddHeaderFind`, `AddHeaderReplace`.
   - or made syntax like `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
 * :grey_question: Add support for creating variables. So this will be useful to save videos from yt.bat with right `Content-Disposition` header:
