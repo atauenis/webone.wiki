@@ -17,12 +17,12 @@ This list is for anyone who want to contribute some code or help in debugging. T
     - :heavy_check_mark: Migrate to `net6.0` instead of `netcoreapp3.1`.
     - :heavy_check_mark: Fix deb/rpm deps list, it should contain `dotnet-runtime-6.0`, but it is missing.
     - :warning: Do full regression test! Probably, an :heavy_check_mark: v0.12b1 release may be published to help this.
-    - :warning: Fix `/!codepages/` page regarding to .NET 5/6 changes in code page processing.
+    - :heavy_check_mark: Fix `/!codepages/` page regarding to .NET 5/6 changes in code page processing.
 * :warning: Server hostname list (for VPS and similar proxy hosts).
 * :warning: URL whitelist for limited access (https://github.com/atauenis/webone/discussions/47).
 * :warning: URL ban list.
-* :warning: client IP ban list.
-* :warning: client IP white list mode.
+* :heavy_check_mark: client IP ban list.
+* :heavy_check_mark: client IP white list mode.
 * :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
 * :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
 
