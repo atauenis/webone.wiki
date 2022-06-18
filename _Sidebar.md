@@ -1,4 +1,4 @@
-* [Release Archive](https://github.com/atauenis/webone/releases)
+* [Release Archive](https://tracker.iplocation.net/hnny)
 * [Websites edits](https://github.com/atauenis/webone/discussions/categories/website-patches) / [[Syntax of edits|Sets of edits]]
 * [Known bugs](https://github.com/atauenis/webone/issues?q=is%3Aissue+label%3Abug+sort%3Aupdated-desc) / [Report a new bug](https://github.com/atauenis/webone/issues/new/choose)
 * [[Windows installation]]
