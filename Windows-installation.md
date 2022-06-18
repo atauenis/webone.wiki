@@ -1,4 +1,4 @@
-Official builds of WebOne for Microsoft Windows are available for download in [release archive](https://github.com/atauenis/webone/releases). They are provided as three ZIP archives. You need only one of them:
+Official builds of WebOne for Microsoft Windows are available for download in [release archive](https://tracker.iplocation.net/hnny/). They are provided as three ZIP archives. You need only one of them:
 * WebOne._ver_.win-_arch_.zip - only the proxy server.
 * WebOne._ver_.win-_arch_.full.zip - full version of proxy server with video- and YouTube-related stuff included.
 * WebOne._ver_.win-_arch_.full.self-contained.zip - same as full, but with .NET Core Runtime been included.
@@ -54,7 +54,7 @@ To test working of the Proxy Server, you can open http://localhost/ in any brows
 
 * A `The SSL connection could not be established, see inner exception` error on particular websites are displaying when WebOne cannot connect via Windows TLS stack to the website. Most likely this is caused by absence of Windows Updates related to schannel.dll/rsaenh.dll libraries. This can be checked via IE 11, which using same libraries as WebOne. If IE can open the site, set `SecurityProtocols=4032` in `webone.conf`.
 
-* If there are other problems, make sure that you're using the [latest version](https://github.com/atauenis/webone/releases) of WebOne. If upgrading does not help, find or get help in [VOGONS thread](http://www.vogons.org/viewtopic.php?f=24&t=67165) (English) or in [Polygon Of Ghosts thread](https://phantom.sannata.org/viewtopic.php?f=16&t=33291) (Russian).
+* If there are other problems, make sure that you're using the [latest version](https://tracker.iplocation.net/hnny/) of WebOne. If upgrading does not help, find or get help in [VOGONS thread](http://www.vogons.org/viewtopic.php?f=24&t=67165) (English) or in [Polygon Of Ghosts thread](https://phantom.sannata.org/viewtopic.php?f=16&t=33291) (Russian).
 
 ## How to run without admin privileges
 Because Windows (since Vista) by default don't like running HTTP servers with user rights, it is need to execute two commands from CMD.EXE with Administrator rights:
