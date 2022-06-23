@@ -14,14 +14,14 @@ The recommended platforms for WebOne are Windows 10 2004 and Ubuntu 20.04 LTS.
 * Linux - don't like running as systemd dynamic user without setting $HOME variable. There is a workaround in WebOne deb/rpm packages.
 * HFS (HTTP File Server) - sometimes may conflict with WebOne due to unknown [bug](https://github.com/atauenis/webone/issues/32). Solution: upgrade to latest build of Windows 10.
 * Apache - May cause error `Cannot start server: The process cannot access the file because it is being used by another process!`.
-* Armbian 22.02.01 - `webone : Depends: libssl1.1 but it is not installable`. Sollution: install [libssl1.1](http://ftp.debian.org/debian/pool/main/o/openssl/libssl1.1_1.1.1n-0+deb11u1_armhf.deb) from Debian.
+* Armbian 22.02.01 - `webone : Depends: libssl1.1 but it is not installable`. Solution: install [libssl1.1](http://ftp.debian.org/debian/pool/main/o/openssl/libssl1.1_1.1.1n-0+deb11u1_armhf.deb) from Debian.
 * Windows Subsystem for Linux 1.0 - does not starts systemd service (due to castrated systemd on WSL's Debian).
 
 ## Tested server OSes
 
 * :heavy_check_mark: Windows 7 SP1 with updates, Windows 8.1 with updates, Windows Server 2012 R2 with updates.
 * :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, 21H1, Windows 11 10.0.22000.
-* :heavy_check_mark: Ubuntu 18.04, Ubuntu 20.04, Ubuntu 21.10, Debian 10, Debian 11.
+* :heavy_check_mark: Ubuntu 18.04, Ubuntu 20.04, Ubuntu 21.10, 22.04, Debian 10, Debian 11.
 * :heavy_check_mark: macOS 10.14.6.
 
 * :green_circle: Raspbian 10 (community-reported).
@@ -31,7 +31,6 @@ The recommended platforms for WebOne are Windows 10 2004 and Ubuntu 20.04 LTS.
 
 * :x: Windows XP SP3, Windows Vista SP2, Windows Server 2008 SP2 with all non-ESU updates (v6.0.6003 from January 2020).
 * :x: MacOS X 10.7, 10.8.
-* :red_circle: Ubuntu 22.04 LTS, 22.10 canary.
 
 _Legend:_
 _**Green** - working. **White** - runs, but have some problems. **Red** - does not work at all._
@@ -39,9 +38,6 @@ _**Green** - working. **White** - runs, but have some problems. **Red** - does n
 ### Notes:
 - TLS 1.3 connections does not work on Windows 7, 8.1 and 10 1507. Currently this is not a problem, as 99,9% of web sites are working with TLS 1.2.
 - On Windows 7/8.1, 2008R2/2012R2 it is required to have ~2014-2019 year updates installed. Otherwise WebOne can't decode TLS chiphers.
-- Ubuntu 22.xx don't have .NET Core 3.1 runtime support by default. Try to install `dotnet-runtime-3.1` .deb package, made for Ubuntu 21.10.
-  - Support for new Ubuntu versions will be added in next WebOne release, which will use .NET 6.0 instead of .NET Core 3.1.
-  - Now you can try to build it from sources in Git, they are already based on .NET 6.0.
 
 # Client software
 
