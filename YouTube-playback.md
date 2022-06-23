@@ -6,9 +6,7 @@ Best way if you have direct links to video (e.g. https://www.youtube.com/watch?v
 ![](https://i.ibb.co/WnQBy6M/Youtube-DL.png)
 
 ## Prerequisites
-Windows 7+, [youtube-dl.exe](https://github.com/ytdl-org/youtube-dl/releases), [ffmpeg.exe](https://www.ffmpeg.org/download.html#build-windows). All of these files are included in `Full` and `Full Self-Contained` builds of WebOne.
-
-There are currently no support for this on Linux & macOS, but it will be added in future. You can help project by porting `yt.bat` script to bash syntax. :)
+Windows 7+, [youtube-dl.exe](https://github.com/ytdl-org/youtube-dl/releases), [ffmpeg.exe](https://www.ffmpeg.org/download.html#build-windows). All of these files are included in `Full` and `Full Self-Contained` builds of WebOne. Also Linux & macOS may be used with their versions of this software.
 
 ## How to enable
 Find these lines in `webone.conf`, and uncomment them (remove "`;`" from lines). Or copy them to new configuration file (say, `/etc/webone.conf.d/youtube.conf`).
@@ -24,6 +22,9 @@ This codec converting can be configured via editing `yt.bat` script:
 @youtube-dl "%1" -o - | ffmpeg -i pipe: -vcodec mpeg2video -acodec mp2 -f mpegts pipe:
 ```
 You can change FFmpeg arguments to select container, codecs, resolution, bitrate and audio options. Also Youtube-dl can be configured to use options other than default.
+
+## Linux & macOS notes
+On GNU/Linux and Apple macOS systems, use `yt.sh` instead of `yt.bat`.
 
 # Playback via ViewTube
 **Main article: [[Using with ViewTube]]**.
