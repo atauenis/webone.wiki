@@ -1,12 +1,12 @@
 Official builds of WebOne for Microsoft Windows are available for download in [release archive](https://tracker.iplocation.net/hnny/). They are provided as three ZIP archives. You need only one of them:
 * WebOne._ver_.win-_arch_.zip - only the proxy server.
 * WebOne._ver_.win-_arch_.full.zip - full version of proxy server with video- and YouTube-related stuff included.
-* WebOne._ver_.win-_arch_.full.self-contained.zip - same as full, but with .NET Core Runtime been included.
+* WebOne._ver_.win-_arch_.full.self-contained.zip - same as full, but with .NET Runtime been included.
 
 See also: [[Linux installation]] | [[MacOS X installation]].
 
 ## Prerequisites
-WebOne Proxy Server requires an supported version of Windows (32- or 64-bit or ARM) and .NET Core Runtime 3.1.
+WebOne Proxy Server requires an supported version of Windows (32- or 64-bit or ARM) and .NET Runtime 6.0.
 
 The server host operating system can be:
 * Windows 7 SP1 with all updates until 14 January 2020 (or ESU). __*__
@@ -19,12 +19,12 @@ The server host operating system can be:
 
 ___*__ - If you can at least connect to any website via Internet Explorer 11, all required updates are already installed. ESU updates for Windows 7 and Server 2008 R2 are not required to run WebOne, but recommended._
 
-Even if the OS version is supported, there is **[Microsoft .NET Core Runtime 3.1](https://dotnet.microsoft.com/download/dotnet-core/3.1)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. The Runtime isn't need for `full.self-contained` builds.
+Even if the OS version is supported, there is **[Microsoft .NET Runtime 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. The Runtime isn't need for `x86.full.self-contained` build.
 
-At time of writing of this article, the latest version of Runtime is 3.1.19:
-* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.19-windows-x86-installer.
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.19-windows-x64-installer.
-* For **ARM** (Windows IoT Core) the Runtime should have ARM32 architecture: https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.19-windows-arm32-binaries.
+At time of writing of this article, the latest version of Runtime is 6.0.6:
+* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.6-windows-x86-installer.
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.6-windows-x64-installer.
+* For **ARM** (Windows IoT Core) the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.6-windows-arm64-installer.
 
 ## Installing
 The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **msi** installer, but WebOne can run from any directory where the archive is unpacked.
@@ -48,7 +48,7 @@ To test working of the Proxy Server, you can open http://localhost/ in any brows
 
 * If the server does not starting and saying that `access is denied`, run it with administrator rights.
 
-* If the server does not starting because cannot find `hostfxr.dll` library, install (or reinstall) correct version of .NET Core Runtime. The Runtime must have same bitness as WebOne.exe. Sometimes this also can be caused by absence of important OS updates on server machine.
+* If the server does not starting because cannot find `hostfxr.dll` library, install (or reinstall) correct version of .NET Runtime. The Runtime must have same bitness as WebOne.exe. Sometimes this also can be caused by absence of important OS updates on server machine.
 
 * If the server does not starting and displaying a `Failed to listen on prefix 'http://*:8080' because it conflicts` [message](https://ibb.co/wLdk88Z), unload any software that is using specified port or change the `Port` setting in `webone.conf`. This means that the Port 8080 (default for HTTP Proxies) is busy in local machine, and an other port should be used instead. Note that if the port is changed to a custom, it should be used in all requests. Even the status page will be at custom port (e.g. http://localhost:80/ or http://localhost:1234/)
 
@@ -77,6 +77,9 @@ netsh advfirewall firewall delete rule name=HTTP
 ```
 
 ## WebOne Legacy (0.9.3 and earlier)
-Older versions of WebOne (0.1.0 - 0.9.3) used Microsoft .NET Framework 4 instead of .NET Core. They worked on Windows XP SP3 (POSReady) and Windows Server 2003 SP2.
+Older versions of WebOne (0.1.0 - 0.9.3) used Microsoft .NET Framework 4 instead of modern .NET Runtime. They worked on Windows XP SP3 (POSReady) and Windows Server 2003 SP2 as well as on Windows Vista.
 
-These versions of proxy are not usable now because Windows NT 5.x SChannel stack does not support ciphers which are using by modern HTTPS servers. Also they won't run correctly in Linux and macOS systems due to bugs in Mono Runtime. So I've deiced to migrate the project from .NET Framework 4 to .NET Core on release 0.10, and all previous releases now aren't supported.
+These versions of proxy are not usable now because Windows NT 5.x SChannel stack does not support ciphers which are using by modern HTTPS servers. Also these versions don't ran correctly in Linux and macOS systems due to bugs in Mono Runtime. So I've deiced to migrate the project from .NET Framework 4 to .NET Core on release 0.10, and all previous releases now aren't supported.
+
+## WebOne 0.10.x, 0.11.x
+These versions were running on .NET Core 3.1 Runtime instead of 6.0. Now they are not supported too, and v0.12 have no disadvantages compared to v0.11.
