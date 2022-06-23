@@ -4,9 +4,10 @@ See also: [[Linux installation]] | [[Windows installation]].
 
 ## Prerequisites
 
-1. A 64-bit macOS installation. [Supported versions](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md#macos).
-    - On macOS 11+ and Apple Silicon processor, WebOne should run through Rosetta too.
-1. [Download and install the **.NET Core 3.1 Runtime** from Microsoft](https://dotnet.microsoft.com/download/dotnet-core/3.1).
+1. A 64-bit macOS installation. [Supported versions](https://github.com/dotnet/core/blob/main/release-notes/6.0/supported-os.md#macos).
+    - On Apple Silicon-powered PCs, WebOne should run through Rosetta too.
+    - macOS 10.14 also work without problems.
+1. [Download and install the **.NET 6.0 Runtime** from Microsoft](https://dotnet.microsoft.com/download/dotnet/6.0).
     - Note: Using the Installer will simplify the macOS permissions. [Hint](https://ibb.co/XVBbYk0).
 1. [Download and unzip the **WebOne for Mac**](https://github.com/atauenis/webone/releases).
 
@@ -14,9 +15,9 @@ See also: [[Linux installation]] | [[Windows installation]].
 
 1. Open a new **Terminal**.
 1. Ensure the correct dotnet version is installed by typing `dotnet --version`.
-    - If it returns an error or a version other than `3.1.xxx`, see the prerequisite section.
+    - If it returns an error or a version other than `6.0.xxx`, see the prerequisite section.
 1. Change to the extracted directory.
-    - Example: `cd ~/Downloads/WebOne.0.11.2.osx-x64/`
+    - Example: `cd ~/Downloads/WebOne.0.12.0.osx-x64/`
 1. Create personal configuration file: `touch my.conf` (the name may be any).
 1. Open your configuration file in **TextEdit**.
    - Enter real IP address of your Mac in it:
@@ -27,7 +28,7 @@ See also: [[Linux installation]] | [[Windows installation]].
    - Later you can use this file to store your WebOne settings and rules.
 1. Execute: 
     - `./webone`
-    - The first time you execute WebOne you're likely to get a security prompt from macOS, saying "_WebOne cannot be opened because the developer cannot be verified._" Open your **Security & Privacy** settings in the **System Preferences** and click "**Allow Anyway**".
+    - The first time you execute WebOne from Finder window, you're likely to get a security prompt from macOS, saying "_WebOne cannot be opened because the developer cannot be verified._" Open your **Security & Privacy** settings in the **System Preferences** and click "**Allow Anyway**". Or use Terminal.
 1. Your WebOne environment is now running and ready for incoming connections.
 
     Additional notes:
