@@ -1,4 +1,4 @@
-WebOne can be started on GNU/Linux servers. It is supporting all distributions that can run [.NET Core 3.1](https://docs.microsoft.com/ru-ru/dotnet/core/install/dependencies?tabs=netcore31&pivots=os-linux) ([.NET 6.0](https://github.com/dotnet/core/blob/main/release-notes/6.0/supported-os.md#linux) for WebOne 0.12 Beta).
+WebOne can be started on GNU/Linux servers. It is supporting all distributions that can run [.NET 6.0](https://github.com/dotnet/core/blob/main/release-notes/6.0/supported-os.md#linux).
 
 The project is providing official packages for Debian/Ubuntu (**.deb**) and Fedora/CentOS (**.rpm**) for **amd64**, **armhf** and **arm64** architectures in [release archive](https://github.com/atauenis/webone/releases).
 
@@ -23,30 +23,27 @@ Also it can be started as an regular console application (if the daemon is disab
 By default WebOne is running on TCP Port **8080**. If you are using a firewall, you need to open this port in it. To use an other port, go to webone.conf and change `Port` number. Or run WebOne as `$ webone 1234` (for Port 1234). Note that to use ports less than 1024 a `root` privileges are required.
 
 ## List of required packages
-Basically, WebOne requiring only one package to be installed. It is `dotnet-runtime-3.1` from Microsoft repository. But file format converting feature is using external software:
+Basically, WebOne requiring only one package to be installed. It is `dotnet-runtime-6.0` from Microsoft repository. But file format converting feature is using external software:
 * image file converting: **ImageMagick** (`convert`)
 * audio and video converting: **FFmpeg** (`ffmpeg`) or **AVconv** (with a symlink from `/usr/bin/ffmpeg` to `avconv`)
+* YouTube video processing: **youtube-dl**
 
 The ImageMagick is in dependences of installation package, as many older browsers don't support modern PNG/WebP/SVG graphics. FFmpeg needs to be installed manually if you want to watch online videos via WebOne.
 
-To build WebOne from sources or debug, install `dotnet-sdk-3.1` package too.
-
-Note: for WebOne 0.12 Beta, use `dotnet-runtime-6.0` or `dotnet-sdk-6.0` packages.
+To build WebOne from sources or debug, install `dotnet-sdk-6.0` package too.
 
 ## Install on Ubuntu, Debian
-There are DEB packages for Ubuntu 16.04 LTS, 18.04 LTS, 20.04 LTS (Xenial/Bionic/Focal) and Debian 9/10/11 (stretch/buster/bullseye). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint or Kali).
+There are DEB packages for Ubuntu 16.04 LTS, 18.04 LTS, 20.04 LTS, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 9/10/11 (stretch/buster/bullseye). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint or Kali).
 
-**Ubuntu 22.04, 22.10 is compatible only with WebOne v0.12 Beta release.**
-
-1. Download and install .NET Core Runtime and WebOne:
+1. Download and install .NET Runtime and WebOne:
    ```
-   $ wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+   $ wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.11.3/webone.0.11.3.linux-amd64.deb
-   $ sudo apt install ./webone.0.11.3.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.12.0/webone.0.12.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.12.0.linux-amd64.deb
    ```
-   For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.11.3`**&**`amd64`**) also may be different.
+   For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.12.0`**&**`amd64`**) also may be different.
 2. Set configuration in `/etc/webone.conf.d/my.conf` file as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -96,14 +93,14 @@ If a removal will be need, uninstall the package and remove `/etc/webone.conf` a
 To disable systemd service, run `$ sudo systemctl disable webone`. To enable: `$ sudo systemctl enable webone; sudo systemctl start webone`.
 
 ## Install manually
-Some distributions (like Ubuntu 20.04 LTS in first few months after its release) have no official packages for Microsoft .NET Core Runtime. However, WebOne still can be run on them.
+Some distributions (like Ubuntu 20.04 LTS in first few months after its release) have no official packages for Microsoft .NET Runtime. However, WebOne still can be run on them.
 
-1. First go to [.NET Core Downloads](https://dotnet.microsoft.com/download/dotnet-core/3.1) and look for Linux binaries of the .NET Core Runtime. Then download the tar.gz archive with it.
+1. First go to [.NET Downloads](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) and look for Linux binaries of the .NET Runtime. Then download the tar.gz archive with it.
 2. Unpack binaries:
    ```
-   $ mkdir -p $HOME/dotnet && tar zxf dotnet-runtime-3.1.10-linux-x64.tar.gz -C $HOME/dotnet
+   $ mkdir -p $HOME/dotnet && tar zxf dotnet-runtime-6.0.6-linux-x64.tar.gz -C $HOME/dotnet
    ```
-   Note that the listed version `3.1.10` may be some different than your.
+   Note that the listed version `6.0.6` may be some different than your.
    Also the architecture may be other than `x64` if need.
 
 3. Add to `~/.bashrc` these lines:
@@ -114,7 +111,7 @@ Some distributions (like Ubuntu 20.04 LTS in first few months after its release)
 4. Download WebOne binary packages or archives for same-architecture Linux, macOS or Windows.
 5. Unpack them manually.
 
-   Hint: On Debian/Ubuntu machines you can unpack DEB package with this command: `dpkg -x webone.0.11.2.linux-armhf.deb ~/WebOneDeb`.
+   Hint: On Debian/Ubuntu machines you can unpack DEB package with this command: `dpkg -x webone.0.12.0.linux-armhf.deb ~/WebOneDeb`.
 6. Configure and run WebOne:
    ```
    $ nano webone.conf
@@ -124,7 +121,7 @@ Some distributions (like Ubuntu 20.04 LTS in first few months after its release)
    $ sudo dotnet webone.dll
    ```
 
-Steps 3-6 can be used if the .NET Core Runtime is built from sources even on an unsupported OS (like Linux i386, FreeBSD). The `webone.dll` file is cross-platform CoreCLR binary which using Microsoft IL pseudo-code.
+Steps 3-6 can be used if the .NET Runtime is built from sources even on an unsupported OS (like Linux i386, FreeBSD). The `webone.dll` file is cross-platform CoreCLR binary which using Microsoft IL pseudo-code.
 
 Included `webone.service` file can be used as template to start WebOne as systemd service. See systemd manuals about how to add a service.
 
@@ -143,7 +140,7 @@ WebOne [should](https://github.com/dotnet/core/blob/master/samples/RaspberryPiIn
 
 For Raspbian 10 try to use `webone.version.linux-armhf.deb` package, for latest Pidoras try `webone.version.linux-armhf.rpm`.
 
-On Armbian 22.02.01 it is need to install [libssl1.1 DEB package](https://packages.debian.org/bullseye/armhf/libssl1.1/download) from Debian 11/armhf by hand. Then official WebOne package for armhf architecture can be installed.
+On Armbian 22.02.01 it is need to install [libssl1.1 DEB package](https://packages.debian.org/bullseye/armhf/libssl1.1/download) from Debian 11/armhf by hand. Then official WebOne package for armhf architecture can be installed. **Note: obsolete information. Now it is need [libssl3](https://packages.debian.org/search?keywords=libssl3&searchon=names&suite=all&section=all), which wasn't tested on Armbian.**
 
 Theoretically, ARM-version of WebOne can be run on rooted Android devices (but this is not checked at all). Use [steps above](#install-manually) for ARM-32/64 architectures. Note that you need a terminal emulator and a text editor to use WebOne.
 
