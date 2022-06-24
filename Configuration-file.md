@@ -2,7 +2,7 @@ Settings of the program are stored in configuration file. By default it is the `
 
 Also WebOne can load configuration (`*.conf` files) from `/etc/webone.conf.d/` directory (on Linux) or program installation directory (on Windows/macOS). Those files will override all configuration in `webone.conf`, and are the better way to store user configuration, as these files will not be overwritten by software updates.
 
-_The article has been written for WebOne version 0.11.3._
+_The article has been written for WebOne version 0.12.0._
 
 ## Syntax
 The configuration file format is similar to well-known INI format, but also can contain raw lists of strings.
@@ -30,6 +30,7 @@ The section configures common proxy server settings.
 * **HideArchiveRedirect** - return archived pages just as they are still live. Default: **no**.
 * **ArchiveUrlSuffix** - may be `fw_` to hide archive.org toolbar, `id_` to keep original links or empty to return default archive.org pages. Default: **empty** (no suffix).
 * **ShortenArchiveErrors** - because very old browser can't correctly display Archive.org error pages, WebOne can show internal error pages that are friendly to retro browsers. They can be enabled by this parameter. Default: **no**.
+* **ArchiveDateLimit** - upper date limit for Archive.org page snapshots (YYYYMMDD). Default: **0** (no limit/current date).
 * **SecurityProtocols** - possible workaround for SSL/TLS errors. It enables or disables particular security protocols. This setting is based on [SecurityProtocolType Enum](https://docs.microsoft.com/en-us/dotnet/api/system.net.securityprotocoltype?view=netframework-4.8) and can be either a single type or an OR-ed combination of them. Default: unset or **4032** (`4032 = 192 | 768 | 3072`) depending on OS version and MS IE settings.
 * **ValidateCertificates** - enable or disable TLS certificate validation. May be useful if the server have incorrect date and time or if you need to browse websites with incorrect certificates. Default: **enable**.
 * **DefaultHostName** - proxy host's name. It may be either `%HostName%` placeholder (default server PC name), a MS LAN Manager computer name, a IP address or a DNS name. By default WebOne is using local computer/host name for calling itself in network things, but UNIX/Linux/BSD clients don't understand Microsoft LAN Manager (Windows 7) computer names. Also if the server is working on Linux, any Windows PCs will not resolve it by its UNIX hostname. To solve such problems, enter here a IP/DNS address that can be used by clients to connect to the proxy server. Default: **`%HostName%`**.
@@ -121,6 +122,20 @@ To solve problems with encodings, the configuration file should be saved in UTF-
 
 To enable transliteration, add an Edit set with `AddTranslit=yes` editing rule.
 
+## [HostNames] section
+List of alternate server host names. If WebOne is running on a VPS, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`.
+
+## [IpBanList] section
+To deny some clients access to the proxy server, enter their IPs in `[IpBanList]` section.
+
+## [UrlBlackList] section
+If you don't want to allow access to some web sites via proxy, enter parts of their URLs in this section.
+
+## [UrlWhiteList] section
+If you want to limit access through proxy only to particular web sites, enter parts of allowed URLs in this section. Note that all other addresses will be not available to clients through the proxy.
+
+## [IpWhiteList] section
+To limit access to the proxy only for clients with particular IP addresses, enter them here. All other clients will no able to use proxy. This feature is intended for private proxies running on public servers (with "white" IP).
 
 ## Removed sections
 All of them were used in early versions of WebOne. Since v0.10.0 they became obsolete (but support was kept for compatibility purposes), and in v0.11+ their support was removed. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
@@ -192,6 +207,7 @@ AddResponseHeader=Content-Type: image/gif
 See comments in default configuration file for notes about bugs in the current version and recent changes.
 
 Change log:
+[0.12.0](https://github.com/atauenis/webone/compare/v0.11.3...v0.12.0#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.11.3](https://github.com/atauenis/webone/compare/v0.11.2...v0.11.3#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.11.2](https://github.com/atauenis/webone/compare/v0.11.1...v0.11.2#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.11.1](https://github.com/atauenis/webone/compare/v0.11.0...v0.11.1#diff-743d996a5c18ed161e322a393c2b0cc6)
