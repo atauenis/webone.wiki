@@ -5,22 +5,20 @@ The project is providing official packages for Debian/Ubuntu (**.deb**) and Fedo
 See also: [[Windows installation]] | [[MacOS X installation]].
 
 ## Common things
-WebOne [[configuration file]] is placed at `/etc/webone.conf` or `./webone.conf`. By default, WebOne also loads all files from `/etc/webone.conf.d/*.conf` (they are overriding all options stored in main file). It is better to store user configuration in `/etc/webone.conf.d/` directory, as these files will not be overwritten by software updates.
+WebOne [[configuration file]] is placed at `/etc/webone.conf` or `./webone.conf`. By default, WebOne also loads all `*.conf` files from `/etc/webone.conf.d/` directory, overriding any options stored in main file. It is better to store user configuration in `/etc/webone.conf.d/`, as these files will not be overwritten by software updates.
 
-The HTTP Proxy protocol requires that the Proxy Server must be accessible by clients. By default, WebOne calls itself in network traffic as local server host name (that which probably you see in Bash prompt). In most cases it doesn't work, so need to enter a correct host name in `DefaultHostName` section in configuration file. It should be a local IP address, a public IP address or a DNS domain name of the Proxy. Example:
+The HTTP Proxy protocol requires that the Proxy Server must be accessible by clients. By default, WebOne calls itself in network traffic as local server host name (that which probably you see in Bash prompt). In most cases it doesn't work, so need to enter a correct host name in `DefaultHostName` option in configuration file. It should be a local IP address, a public IP address or a DNS domain name of the Proxy. Example:
 ```INI
 [Server]
 DefaultHostName=192.168.0.5
 ```
-This address will be used in Proxy Auto Configuration script and in all redirects to in-proxy services through HTTP.
-
-If the server have a dynamic IP address, the address must be updated every time, or you may set DNS name of the server if there is it.
+This address will be used in Proxy Auto Configuration script and in all redirects to in-proxy services through HTTP. If the server have a dynamic IP address, the address must be updated every time, or you may set DNS name of the server if there is it.
 
 WebOne is a console application, which starts inside terminal or as a service (daemon). By default, WebOne runs as systemd service. It can be enabled or disabled using standard systemd commands: `sudo systemctl enable webone`, `sudo systemctl disable webone`. Don't forget to restart the service after any configuration file(s) changes (`sudo service webone restart`), or them will be ignored by running instance.
 
 Also it can be started as an regular console application (if the daemon is disabled). To start WebOne simply open it in a Terminal, to stop press Ctrl+C or kill the `webone` process. Information about [[command line arguments]] is in separate article.
 
-By default WebOne is running on TCP Port **8080**. If you are using a firewall, you need to open this port in it. To use an other port, go to webone.conf and change `Port` number. Or run WebOne as `$ webone 1234` (for Port 1234). Note that to use ports less than 1024 a `root` privileges are required.
+By default WebOne is running on TCP Port **8080**. If you are using a firewall, you need to open this port in it. To use an other port, go to configuration file and change `Port` number in `[Server]` section. Or run WebOne as `$ webone 1234` (for Port 1234). Note that to use ports less than 1024 a `root` privileges are required.
 
 ## List of required packages
 Basically, WebOne requiring only one package to be installed. It is `dotnet-runtime-6.0` from Microsoft repository. But file format converting feature is using external software:
@@ -28,12 +26,12 @@ Basically, WebOne requiring only one package to be installed. It is `dotnet-runt
 * audio and video converting: **FFmpeg** (`ffmpeg`) or **AVconv** (with a symlink from `/usr/bin/ffmpeg` to `avconv`)
 * YouTube video processing: **youtube-dl**
 
-The ImageMagick is in dependences of installation package, as many older browsers don't support modern PNG/WebP/SVG graphics. FFmpeg needs to be installed manually if you want to watch online videos via WebOne.
+The ImageMagick is in dependences of installation package, as many older browsers don't support modern PNG/WebP/SVG graphics. FFmpeg and Youtube-DL needs to be installed manually if you want to watch online videos via WebOne.
 
-To build WebOne from sources or debug, install `dotnet-sdk-6.0` package too.
+To build WebOne from sources or debug, install `dotnet-sdk-6.0` package. Also you will need `dotnet-zip`, `dotnet-deb`, `dotnet-rpm` tools (installing via .NET SDK CLI).
 
 ## Install on Ubuntu, Debian
-There are DEB packages for Ubuntu 16.04 LTS, 18.04 LTS, 20.04 LTS, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 9/10/11 (stretch/buster/bullseye). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint or Kali).
+There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 9/10/11 (stretch/buster/bullseye). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint or Kali).
 
 1. Download and install .NET Runtime and WebOne:
    ```
@@ -43,13 +41,14 @@ There are DEB packages for Ubuntu 16.04 LTS, 18.04 LTS, 20.04 LTS, 22.04 (Xenial
    $ wget https://github.com/atauenis/webone/releases/download/v0.12.0/webone.0.12.0.linux-amd64.deb
    $ sudo apt install ./webone.0.12.0.linux-amd64.deb
    ```
-   For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.12.0`**&**`amd64`**) also may be different.
-2. Set configuration in `/etc/webone.conf.d/my.conf` file as you want.
+   For other versions of Ubuntu or Debian, change **`ubuntu/22.04`** to your distribution name and version. WebOne version and architecture (**`0.12.0`**&**`amd64`**) also may be different.
+   If installation seems to be very huge, install package with `--no-install-recommends` argument.
+2. Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
    $ sudo nano /etc/webone.conf.d/my.conf
    ```
-   The file name `my.conf` is given as example. It may have any name.
+   The file name `my.conf` is given as example. It may have any name. Don't forget to set `DefaultHostName` here in `[Server]` section (see [above](https://github.com/atauenis/webone/wiki/Linux-installation/#common-things)).
 3. Restart the proxy server
    ```
    $ sudo service webone restart
@@ -58,31 +57,26 @@ There are DEB packages for Ubuntu 16.04 LTS, 18.04 LTS, 20.04 LTS, 22.04 (Xenial
 To disable systemd service, run `$ sudo systemctl disable webone`. To enable: `$ sudo systemctl enable webone; sudo systemctl start webone`.
 
 ## Install on Fedora
-There are RPM packages for Fedora 29 and newer. They also should work with forks of these distributions (like CentOS 7+ and RHEL 7+).
+There are RPM packages for Fedora 33 and newer. They also should work with forks of these distributions (like CentOS 7+, CentOS Stream and RHEL 7+).
 
 1. Add Microsoft repository to your OS:
-   * Fedora 32+, CentOS 8:
-     Nothing need, it is included out-of-box.
-   * Fedora 29-31:
-   ```
-   $ sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
-   $ sudo wget -O /etc/yum.repos.d/microsoft-prod.repo https://packages.microsoft.com/config/fedora/31/prod.repo
-   ```
+   * CentOS 8, CentOS Stream 9, Fedora:
+      Nothing need, it is included out-of-box.
    * CentOS 7:
-   ```
-   $ sudo rpm -Uvh https://packages.microsoft.com/config/centos/7/packages-microsoft-prod.rpm
-   ```
+     ```
+     $ sudo rpm -Uvh https://packages.microsoft.com/config/centos/7/packages-microsoft-prod.rpm
+     ```
 2. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.11.2/webone.0.11.2.linux-amd64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.12.0/webone.0.12.0.linux-amd64.rpm
    ```
-   All depends will be installed automatically. Note that `0.11.2` version and `amd64` architecture are given as example.
-3. Set configuration in `/etc/webone.conf.d/my.conf` file as you want.
+   All depends will be installed automatically. Note that **`0.12.0`** version and **`amd64`** architecture are given as example.
+3. Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
    $ sudo nano /etc/webone.conf.d/my.conf
    ```
-   The file name `my.conf` is given as example. It may have any name.
+   The file name `my.conf` is given as example. It may have any name. Don't forget to set `DefaultHostName` here in `[Server]` section (see [above](https://github.com/atauenis/webone/wiki/Linux-installation/#common-things)).
 4. Restart the proxy server daemon.
    ```
    $ sudo systemctl restart webone
@@ -125,6 +119,8 @@ Steps 3-6 can be used if the .NET Runtime is built from sources even on an unsup
 
 Included `webone.service` file can be used as template to start WebOne as systemd service. See systemd manuals about how to add a service.
 
+If WebOne still doesn't run, install [.NET dependencies](https://github.com/dotnet/core/blob/main/release-notes/6.0/linux-packages.md#linux-package-dependencies).
+
 ## Install on other distributions
 Steps for installing on other distributions are similar to Ubuntu, but it is better to follow Microsoft recommendations: 
 * https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-ubuntu-1910
@@ -140,7 +136,7 @@ WebOne [should](https://github.com/dotnet/core/blob/master/samples/RaspberryPiIn
 
 For Raspbian 10 try to use `webone.version.linux-armhf.deb` package, for latest Pidoras try `webone.version.linux-armhf.rpm`.
 
-On Armbian 22.02.01 it is need to install [libssl1.1 DEB package](https://packages.debian.org/bullseye/armhf/libssl1.1/download) from Debian 11/armhf by hand. Then official WebOne package for armhf architecture can be installed. **Note: obsolete information. Now it is need [libssl3](https://packages.debian.org/search?keywords=libssl3&searchon=names&suite=all&section=all), which wasn't tested on Armbian.**
+On Armbian 22.02.01 it is need to install [libssl1.1 DEB package](https://packages.debian.org/bullseye/armhf/libssl1.1/download) from Debian 11/armhf by hand. Then official WebOne package for armhf architecture can be installed.
 
 Theoretically, ARM-version of WebOne can be run on rooted Android devices (but this is not checked at all). Use [steps above](#install-manually) for ARM-32/64 architectures. Note that you need a terminal emulator and a text editor to use WebOne.
 
