@@ -1,9 +1,9 @@
 List of host software, client browsers and sites that are tested with WebOne.
 
 # Server software
-WebOne is designed to work in Microsoft .NET Core Runtime v3.1. So it is compatible with [all systems](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md) which can run the Runtime. Note that it is using system network stack to connect to web sites, and rely on all updates for it.
+WebOne is designed to work in Microsoft .NET Runtime v6.0. So it is compatible with [all systems](https://github.com/dotnet/core/blob/main/release-notes/6.0/supported-os.md) which can run the Runtime. On *nix it is using OpenSSL stack to communicate with servers, on Windows it is using system network stack (SChannel/WinINet) to connect to web sites, and rely on all updates for them.
 
-The recommended platforms for WebOne are Windows 10 2004 and Ubuntu 20.04 LTS.
+The recommended platforms for WebOne are Windows 11 21H2 and Ubuntu 20.04 LTS.
 
 ## Known issues
 
@@ -21,10 +21,11 @@ The recommended platforms for WebOne are Windows 10 2004 and Ubuntu 20.04 LTS.
 
 * :heavy_check_mark: Windows 7 SP1 with updates, Windows 8.1 with updates, Windows Server 2012 R2 with updates.
 * :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, 21H1, Windows 11 10.0.22000.
-* :heavy_check_mark: Ubuntu 18.04, Ubuntu 20.04, Ubuntu 21.10, 22.04, Debian 10, Debian 11.
+* :heavy_check_mark: Ubuntu 18.04, 20.04, 21.10, 22.04, Debian 10, Debian 11.
 * :heavy_check_mark: macOS 10.14.6.
 
 * :green_circle: Raspbian 10 (community-reported).
+* :green_circle: Armbian 22.02.01 (community-reported).
 * :green_circle: macOS 10.15.7 (community-reported).
 
 * :white_check_mark: Windows 7 SP1 without updates (fresh install), Windows 8.1 without updates.
@@ -36,8 +37,8 @@ _Legend:_
 _**Green** - working. **White** - runs, but have some problems. **Red** - does not work at all._
 
 ### Notes:
-- TLS 1.3 connections does not work on Windows 7, 8.1 and 10 1507. Currently this is not a problem, as 99,9% of web sites are working with TLS 1.2.
-- On Windows 7/8.1, 2008R2/2012R2 it is required to have ~2014-2019 year updates installed. Otherwise WebOne can't decode TLS chiphers.
+- TLS 1.3 connections does not work on Windows 7, 8.1 and 10 1507-1809. Currently this is not a problem, as 99,9% of web sites are working with TLS 1.2.
+- On Windows 7/8.1, 2008R2/2012R2 it is required to have ~2014-2019 year updates installed. Otherwise WebOne can't decode TLS ciphers.
 
 # Client software
 
@@ -100,7 +101,7 @@ Notes about known issues on opening some websites via WebOne.
 Name|URL|Browser|WebOne version|Notes|
 |---|---|---|---|---|
 |Yandex Maps|http://maps.ya.ru|K-Meleon 75.1|0.10.2|Static page, gray canvas instead of map tiles. Anything doesn't work: `Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://yastatic.net/react/16.8.3/react-with-dom.min.js. This can be fixed by moving the resource to the same domain or enabling CORS.`. These errors are for all JSes of Yandex services.|
-|VKontakte|http://m.vk.com|Any|0.11.0|Cannot log in, server refuses valid username/passwords. `Login failed. Please make sure that you've entered your login and password correctly.`|
+|VKontakte|http://m.vk.com|Any|0.12.0|Cannot log in, server refuses valid username/passwords and sometimes sayning that there are too many attempts|
 |VKontakte|http://m.vk.com|FF 1.0-3.6|0.10.5|Endless reload if **JS is enabled**.|
 |Google Maps|http://maps.google.com:443|Any|Any|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|Any|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
@@ -112,3 +113,5 @@ Name|URL|Browser|WebOne version|Notes|
 |phpBB 3.3 forums|e.g. http://atari-forum.com/|Any|0.10.5|Can't log in in local mode|
 |IPv6 sites|e.g. http://6.ifconfig.pro/|Any|0.10.6|Operating correctly|
 |IPv6 sites by IP|e.g. http://[2604:180:f1::92]/|Any|0.10.6|Returning `Bad Request (Invalid url: http://[2604:8088/)`|
+|How's My SSL|https://www.howsmyssl.com/|Any|0.12.0|`UnknownError` and SSL bad news in suberror when running in Win11 21H2. In Win8.1 all great. Probably an Windows SChannel bug.|
+|CyberForum|http://www.cyberforum.ru/|Any|0.12.0|Can't go through anti-DDoS protection. Server thinks that client is a bot.|
