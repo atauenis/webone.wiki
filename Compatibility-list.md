@@ -14,7 +14,7 @@ The recommended platforms for WebOne are Windows 11 21H2 and Ubuntu 20.04 LTS.
 * Linux - don't like running as systemd dynamic user without setting $HOME variable. There is a workaround in WebOne deb/rpm packages.
 * HFS (HTTP File Server) - sometimes may conflict with WebOne due to unknown [bug](https://github.com/atauenis/webone/issues/32). Solution: upgrade to latest build of Windows 10.
 * Apache - May cause error `Cannot start server: The process cannot access the file because it is being used by another process!`.
-* Armbian 22.02.01 - `webone : Depends: libssl1.1 but it is not installable`. Solution: install [libssl1.1](http://ftp.debian.org/debian/pool/main/o/openssl/libssl1.1_1.1.1n-0+deb11u1_armhf.deb) from Debian.
+* Armbian 22.02.01 - `webone : Depends: libssl1.1 but it is not installable`. Solution: install [libssl1.1](http://ftp.debian.org/debian/pool/main/o/openssl/libssl1.1_1.1.1n-0+deb11u1_armhf.deb) from Debian. Or try libssl3 if doesn't work.
 * Windows Subsystem for Linux 1.0 - does not starts systemd service (due to castrated systemd on WSL's Debian).
 
 ## Tested server OSes
@@ -76,6 +76,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Firefox|3.6.28|Perfect|Can play videos via VLC + Viewtube-Webone userscript|
 |Firefox CE|3.6.28 20171107|Perfect||
 |K-Meleon|75.1|Perfect|Most of sites are opening & working|
+|SeaMonkey|2.53.12|Perfect|Almost no problems on sites.|
 |Galeon|1.2.0|Perfect||
 |Google Chrome|79|Tested|Can play videos via HTML5 + Viewtube-Webone userscript|
 |Android Browser|2.3.5|Good|Acid3 95/100 without proxy, 93/100 through proxy|
@@ -101,7 +102,11 @@ Notes about known issues on opening some websites via WebOne.
 Name|URL|Browser|WebOne version|Notes|
 |---|---|---|---|---|
 |Yandex Maps|http://maps.ya.ru|K-Meleon 75.1|0.10.2|Static page, gray canvas instead of map tiles. Anything doesn't work: `Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://yastatic.net/react/16.8.3/react-with-dom.min.js. This can be fixed by moving the resource to the same domain or enabling CORS.`. These errors are for all JSes of Yandex services.|
-|VKontakte|http://m.vk.com|Any|0.12.0|Cannot log in, server refuses valid username/passwords and sometimes sayning that there are too many attempts|
+|Yandex Maps|http://maps.ya.ru|SeaMonkey 2.53.12|0.12.1|Works almost everything except endless load from `http://core-renderer-tiles.maps.yandex.net/`, so no map tiles. Then error: `Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://core-renderer-tiles.maps.yandex.net/tiles?l=mapj&v=22.07.15-0-b220606200930&x=616&y=322&z=10&scale=1&lang=ru_RU. (Причина: отсутствует заголовок CORS «Access-Control-Allow-Origin»)` (sorry, SeaMonkey is localized).|
+|VKontakte|http://vk.com|SeaMonkey 2.53.12|0.12.2|Can view all VK profiles, photos, videos without log-in. :+1: |
+|VKontakte|http://vk.com/login?...|Any|0.12.0|Cannot log in, says about unknown error.|
+|VKontakte|http://m.vk.com/login?...|Any|0.12.1|Cannot log in, says about unknown error.|
+|VKontakte|http://id.vk.com/auth?...|FF 3.6|0.12.1|Empty page, as login page is generating via new JS.|
 |VKontakte|http://m.vk.com|FF 1.0-3.6|0.10.5|Endless reload if **JS is enabled**.|
 |Google Maps|http://maps.google.com:443|Any|Any|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|Any|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
@@ -115,3 +120,4 @@ Name|URL|Browser|WebOne version|Notes|
 |IPv6 sites by IP|e.g. http://[2604:180:f1::92]/|Any|0.10.6|Returning `Bad Request (Invalid url: http://[2604:8088/)`|
 |How's My SSL|https://www.howsmyssl.com/|Any|0.12.0|`UnknownError` and SSL bad news in suberror when running in Win11 21H2. In Win8.1 all great. Probably an Windows SChannel bug.|
 |CyberForum|http://www.cyberforum.ru/|Any|0.12.0|Can't go through anti-DDoS protection. Server thinks that client is a bot.|
+|Russian Post|http://www.pochta.ru/tracking|SM 2.53.12|0.12.1|All works except parcel tracking.|
