@@ -11,7 +11,8 @@ This list is for anyone who want to contribute some code or help in debugging. T
 ## TODO (v0.12):
 :heavy_check_mark: Released.
 
-## TODO (v0.12.1?):
+## TODO (v0.12.1):
+* :heavy_check_mark: Fix #65.
 * :warning: Add `OnHostOS` detection rule to enable/disable edit sets on Win/Linux/MacOS proxy server hosts.
 * :warning: Update youtube download edit set to use "&dl" argument: https://phantom.sannata.org/viewtopic.php?p=680528#p680528
   - Use `OnHostOS` to differ `yt.bat` and `yt.sh`.
