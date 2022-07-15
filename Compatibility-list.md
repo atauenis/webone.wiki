@@ -109,6 +109,7 @@ Name|URL|Browser|WebOne version|Notes|
 |VKontakte|http://id.vk.com/auth?...|FF 3.6|0.12.1|Empty page, as login page is generating via new JS.|
 |VKontakte|http://m.vk.com|FF 1.0-3.6|0.10.5|Endless reload if **JS is enabled**.|
 |Google Maps|http://maps.google.com:443|Any|Any|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
+|Google Maps|http://maps.google.com:443|SM 2.53.12|0.12.1|Works great. :+1:|
 |Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|Any|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Any|Any|Win7 server must have updates (at least KB2992611).|
 |The Drudge Report 2020| http://www.drudgereport.com|IE 3/Netscape 3|Any|Set `UserAgent=Mozilla/4.75 [en] (Windows NT 5.0; U)` to get away `error 1010` message.|
