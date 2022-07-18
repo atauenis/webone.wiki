@@ -2,6 +2,11 @@ The WWW has undergone many technological changes in recent years. Initially, bro
 
 WebOne can make all corrections to make particular websites (services) usable in particular old browsers (applications). It only needs specific instructions. These instructions are called **Sets of edits**, and commands from instructions are the **Edits**. They are stored in WebOne configuration file(s).
 
+## Edit Set Gallery
+You may see examples of Edit Sets in pre-installed configuration files (`webone.conf`, `codepage.conf`). Also there is a [gallery of custom Edit Sets](https://github.com/atauenis/webone/discussions/categories/website-patches), designed for patching particular websites. Feel free to post your custom Edit Sets in it.
+
+## Syntax
+
 The Set of edits can contain detection rules (determining when the Set should be used) and edition rules (what should be edited to make the web site usable in particular browser).
 
 Most of rules are using [Regular Expressions](https://en.wikipedia.org/wiki/Regular_expression) (RegExp/RegEx). See WWW, books and magazines for more details about RegEx match masks, capture groups and replacement masks.
@@ -71,6 +76,24 @@ OnHeader=User-Agent: Mozilla/3
 ; because it sends "User-Agent: Mozilla/3.04Gold (WinNT; U)" header to every request.
 ```
 _Added in v0.10.1._
+
+### OnHostOS
+This detection rule is useful if Set rely on a format converter, available only on particular operating systems. This rule disables the Set if the proxy server's OS is incorrect. Example:
+```INI
+; YouTube downloading on Win32 and GNU/Linux
+[Edit:^(http://www\.|http://)youtube.com/watch.*&dl]
+OnHostOS=Windows
+AddConvert=yt.bat
+AddResponseHeader=Content-Type: video/MP2T
+
+[Edit:^(http://www\.|http://)youtube.com/watch.*&dl]
+OnHostOS=Linux
+AddConvert=yt.sh
+AddResponseHeader=Content-Type: video/MP2T
+```
+Possible values: `Windows`, `Linux`, `macOS`.
+
+_Added in v0.12.1._
 
 ## Editing rules
 If the Set is applicable for current HTTP request/response, all of Set's editing rules will be applied to the operation.
