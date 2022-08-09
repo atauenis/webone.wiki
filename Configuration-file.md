@@ -1,8 +1,15 @@
-Settings of the program are stored in configuration file. By default it is the `webone.conf` file in current directory on Windows & macOS and `/etc/webone.conf` on Linux. However any other file may be used instead. To load an other configuration file launch the proxy server as `webone path\filename.ext`.
+Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-Also WebOne can load configuration (`*.conf` files) from `/etc/webone.conf.d/` directory (on Linux) or program installation directory (on Windows/macOS). Those files will override all configuration in `webone.conf`, and are the better way to store user configuration, as these files will not be overwritten by software updates.
+_The article contains information about WebOne version 0.12.1._
 
-_The article has been written for WebOne version 0.12.0._
+# Common
+## Location
+* Windows and macOS: by default it is `webone.conf` in program installation directory, and all `*.conf` files in it.
+* Linux: by default it is `/etc/webone.conf` and all `*.conf` files in `/etc/webone.conf.d` directory.
+
+:star: It is better to store your configuration in `/etc/webone.conf.d` directory on Linux or program installation directory on Windows & macOS. Your custom configuration files will override everything from `webone.conf`, while have small size and are easier to maintain. Also these files will not be overwritten by software updates.
+
+To load an other configuration file(s) instead of default, launch the proxy server as `webone path\filename.ext`.
 
 ## Syntax
 The configuration file format is similar to well-known INI format, but also can contain raw lists of strings.
@@ -18,6 +25,8 @@ The file is case sensitive, so be aware on all parameter names and values.
 If any parameter is not written in real configuration file or if the file cannot be loaded, default values are used. All lists are empty by default.
 
 Default pre-installed configuration file is containing optimal settings for most of users. Note that some options in it is not strictly default (that's if they would't typed in configuration file at all).
+
+# Proxy server configuration
 
 ## [Server] options
 The section configures common proxy server settings.
@@ -40,28 +49,12 @@ The section configures common proxy server settings.
 * **AppendLogFile** - similar to LogFile, but the log file will be appended rather than erased on start time. Default: **no log file**.
 * **DisplayStatusPage** - configures content of proxy server status page (http://localhost:port/). It can be a `short` status page, `full` (with some debug information), or the page should `no` have content (to disable the status page). Default: **full**.
 
-## [Authenticate] options
-To make the proxy be protected from unwanted users, you may use HTTP Proxy Authentication. It is a good thing if the Proxy Server is accessible from Internet (have a "white" IP or similar reason). Every unprotected proxy can be used by bad guys to do something bad.
+## [HostNames] section
+List of alternate server host names. If WebOne is running on a VPS, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`.
 
-In simple case, write HTTP Proxy authentication credentials in the `[Authenticate]` section. WebOne is using _basic_ authentication with `login:password` pair. Multiple user accounts are supported. For shortness, you may use `Authenticate=login:password` setting in `[Server]` section too. It will be equivalent.
+:star: If you're running WebOne on non-public server or have no compatibility/performance issues, you don't need to use this section.
 
-To configure username request window (shown by browser), the section also may contain options:
-* **AuthenticateMessage** - message, shown in error page if user don't want to enter credentials (e.g. clicked "Cancel" button). Default: **`Hello! This Web 2.0-to-1.0 proxy server is private. Please reload this page and enter your credentials in browser's pop-up window.`**.
- * **AuthenticateRealm** - authentication realm, which is used by Web browser to save credentials in password manager. Default: **`WebOne`**.
-
-Example:
-```INI
-[Authenticate]
-AuthenticateMessage=To get user name, ask administrator by sanya@example.com or call +7-977-123-45-67.
-AuthenticateRealm=PC Museum
-sanya:qwerty
-elonmusk:lada2101
-billgates:12345
-stevejobs:54321
-adabyron:mysuperstrongpassword
-```
-
-**Note:** some browsers don't well support password-protected proxies.
+# HTTP traffic processing configuration
 
 ## [ForceHttps] list
 WebOne can automatically convert HTTP traffic to HTTPS. But some sites have incorrect redirection from old HTTP to new and secure HTTPS. The example is phantom.sannata.org where (on January, 2021) still used a Meta-Refresh tag to redirect clients which is not a good practice. Those sites (domain names) should be added to the ForceHttps list. It's some looking like [[HSTS]] list in modern browsers so it also can be used for security purposes.
@@ -82,7 +75,7 @@ All changes to WWW traffic, doing by the proxy, are stored in [[Sets of edits]].
 
 The Set can contain detection rules (determining when the Set should be used) and edition rules (what should be edited to make the web site usable in particular browser).
 
-See full article about the [[Sets of edits]].
+:information_source: **See full article about the [[Sets of edits]].**
 
 ## [Edit] sections
 See above.
@@ -122,11 +115,35 @@ To solve problems with encodings, the configuration file should be saved in UTF-
 
 To enable transliteration, add an Edit set with `AddTranslit=yes` editing rule.
 
-## [HostNames] section
-List of alternate server host names. If WebOne is running on a VPS, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`.
+# User access management
+
+## [Authenticate] options
+To make the proxy be protected from unwanted users, you may use HTTP Proxy Authentication. It is a good thing if the Proxy Server is accessible from Internet (have a "white" IP or similar reason). Every unprotected proxy can be used by bad guys to do something bad.
+
+In simple case, write HTTP Proxy authentication credentials in the `[Authenticate]` section. WebOne is using _basic_ authentication with `login:password` pair. Multiple user accounts are supported. For shortness, you may use `Authenticate=login:password` setting in `[Server]` section too. It will be equivalent.
+
+To configure username request window (shown by browser), the section also may contain options:
+* **AuthenticateMessage** - message, shown in error page if user don't want to enter credentials (e.g. clicked "Cancel" button). Default: **`Hello! This Web 2.0-to-1.0 proxy server is private. Please reload this page and enter your credentials in browser's pop-up window.`**.
+ * **AuthenticateRealm** - authentication realm, which is used by Web browser to save credentials in password manager. Default: **`WebOne`**.
+
+Example:
+```INI
+[Authenticate]
+AuthenticateMessage=To get user name, ask administrator by sanya@example.com or call +7-977-123-45-67.
+AuthenticateRealm=PC Museum
+sanya:qwerty
+elonmusk:lada2101
+billgates:12345
+stevejobs:54321
+adabyron:mysuperstrongpassword
+```
+
+**Note:** some browsers don't well support password-protected proxies.
+
+:star: If your log file contains a large amount of unknown user connections, adding password protection will prevent banning of your IP on popular sites and unwanted talks with Internet Service Provider support.
 
 ## [IpBanList] section
-To deny some clients access to the proxy server, enter their IPs in `[IpBanList]` section.
+To deny some clients access to the proxy server, enter their IPs in `[IpBanList]` section. This might be useful against hacker attacks to your proxy.
 
 ## [UrlBlackList] section
 If you don't want to allow access to some web sites via proxy, enter parts of their URLs in this section.
@@ -137,11 +154,11 @@ If you want to limit access through proxy only to particular web sites, enter pa
 ## [IpWhiteList] section
 To limit access to the proxy only for clients with particular IP addresses, enter them here. All other clients will no able to use proxy. This feature is intended for private proxies running on public servers (with "white" IP).
 
-## Removed sections
+# Removed sections
 All of them were used in early versions of WebOne. Since v0.10.0 they became obsolete (but support was kept for compatibility purposes), and in v0.11+ their support was removed. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
 
 ### [FixableURL:] sections
-**Support removed.** To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections ~are~ was included in default webone.conf file.
+:x: **Support removed.** To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections ~are~ was included in default webone.conf file.
 
 The section header should contain regular expression mask for detection of "unwanted" URL. Be careful here and don't forget to add string begin and string end anchors.
 
@@ -158,7 +175,7 @@ AddInternalRedirect=ex Redirect (only when ex Internal=yes)
 ```
 
 ### [ContentPatch:] lists
-**Support removed.** Some text-based stuff in traffic can be edited like "Find and replace" feature of most popular text editors. This section is analog of that feature. It can edit (or "apply patches") anything in files of types listed in TextTypes list. This may be useful for patching modern JavaScript code for running in Netscape 3 or to fix Microsoft CDF files.
+:x: **Support removed.** Some text-based stuff in traffic can be edited like "Find and replace" feature of most popular text editors. This section is analog of that feature. It can edit (or "apply patches") anything in files of types listed in TextTypes list. This may be useful for patching modern JavaScript code for running in Netscape 3 or to fix Microsoft CDF files.
 
 The section name containing Regular Expression mask and capture groups used to find blocks that should be edited.
 
@@ -178,7 +195,7 @@ AddReplace=ex Replace
 ```
 
 ### [FixableType:] lists
-**Support removed.** List of online file format converters that can be used with WebOne. They may be used, for example, to convert WebP graphics to GIF. The proxy server will redirect client on any attempt to download a file with MIME type from name of the section.
+:x: **Support removed.** List of online file format converters that can be used with WebOne. They may be used, for example, to convert WebP graphics to GIF. The proxy server will redirect client on any attempt to download a file with MIME type from name of the section.
 
 * **IfUrl** - RegExp mask of URLs where the rule should be used.
 * **NotUrl** - RegExp mask of URLs wherу the rule should **not** be used.
@@ -202,16 +219,22 @@ AddResponseHeader=Content-Type: image/gif
 ;conversion options may differ depending on task
 ```
 
+
+# Cascaded file loading
+## [Include:] pseudo-section
+To include contents from another configuration file or a directory, add `[Include:somepath/*.conf]` or `[Include:mysuperconfig.txt]` directive to the configuration file. By default this is used by WebOne to load all *.conf files from special directories (listed above).
+
 ***
 
 See comments in default configuration file for notes about bugs in the current version and recent changes.
 
-Change log:
-[0.12.0](https://github.com/atauenis/webone/compare/v0.11.3...v0.12.0#diff-743d996a5c18ed161e322a393c2b0cc6)
+Change log: 
+[0.12.1](https://github.com/atauenis/webone/compare/v0.12.0...v0.12.1#diff-743d996a5c18ed161e322a393c2b0cc6)
+[0.12.0](https://github.com/atauenis/webone/compare/v0.11.3...v0.12.0#diff-743d996a5c18ed161e322a393c2b0cc6) 
 [0.11.3](https://github.com/atauenis/webone/compare/v0.11.2...v0.11.3#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.11.2](https://github.com/atauenis/webone/compare/v0.11.1...v0.11.2#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.11.1](https://github.com/atauenis/webone/compare/v0.11.0...v0.11.1#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.11.0](https://github.com/atauenis/webone/compare/v0.10.7...v0.11.0#diff-743d996a5c18ed161e322a393c2b0cc6)
+[0.11.0](https://github.com/atauenis/webone/compare/v0.10.7...v0.11.0#diff-743d996a5c18ed161e322a393c2b0cc6) 
 [0.10.7](https://github.com/atauenis/webone/compare/v0.10.6...v0.10.7#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.6](https://github.com/atauenis/webone/compare/v0.10.5...v0.10.6#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.10.5](https://github.com/atauenis/webone/compare/v0.10.4...v0.10.5#diff-743d996a5c18ed161e322a393c2b0cc6)
