@@ -5,36 +5,33 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 This list is for anyone who want to contribute some code or help in debugging. To ask questions about future features, use [Discussions](https://github.com/atauenis/webone/discussions). Talk is open. If you want to help development, it is great. :+1:
 
 
-## TODO (v0.11.3):
-:heavy_check_mark: Released.
-
-## TODO (v0.12):
-:heavy_check_mark: Released.
-
 ## TODO (v0.12.1):
 :heavy_check_mark: Released.
 
-* :heavy_check_mark: Fix #65.
-* :heavy_check_mark: Add `OnHostOS` detection rule to enable/disable edit sets on Win/Linux/MacOS proxy server hosts.
-* :heavy_check_mark: Update youtube download edit set to use "&dl" argument: https://phantom.sannata.org/viewtopic.php?p=680528#p680528
-  - Use `OnHostOS` to differ `yt.bat` and `yt.sh`.
-
-## TODO (v0.12.2?):
+## TODO (v0.12.2):
+* :warning: Rewrite HTTPC.cs from HttpWebRequest to static HttpClient class. This should improve performance, and implement stable HTTP `keep-alive` support.
+  - Initially, HttpWebRequest has been choosed because it is available in .NET 4.0 (used by WebOne 0.8.5 when the code was written). Now there is .NET 6, and we can use all its power.
+  - Do complete testing after rewrite! Get, Post, Webdav, cookies, edit set processing, MSN Gateway, etc...
 * :warning: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
+
+## TODO (v0.12.3?):
 * :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
 * :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
 
-Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is need.**
+Last 2 bugs listed are currently too difficult for me (@atauenis). **Need help!**
 
 ## TODO (v0.13?):
 * Web-FTP client (to read FTP directories and download files from FTP via browsers without FTP support, like MSIE 1.x and Firefox 88+).
 * Add HTML/CSS cleanup support for simplifying pages for very slow PCs (or with small RAM).
+* Custom error and status page support.
+* Cookie storage for browsers without cookie support. E.g. store cookies on proxy side for each client.
 * :grey_question: Add new easier syntax for setting headers:
   ```INI
-  [Edit]
+  [Edit:http://example.com]
   Request.upgrade-insecure-requests=1
   Response.Access-Control-Allow-Origin=http://%UrlDomain%
   ```
+
 
 ## TODO (v0.14?):
 * :grey_question: Add support for patching HTTP headers: `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
@@ -48,9 +45,7 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). **Help is nee
 * Allow some scripting in Edit Sets.
 * Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
   - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
-* Cookie storage simulation for browsers without cookie support. E.g. store cookies on proxy side for each client.
 * Some web-GUI for configuring? At least for Web Archive options (or not only).
-* Custom error and status page support.
 
 ## TODO (v??.??):
 * Keep-Alive connection support
