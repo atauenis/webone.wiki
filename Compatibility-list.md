@@ -73,12 +73,13 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Firefox|2.0.0.20|Perfect||
 |Firefox|3.0.18|Perfect|Use [these](http://ipic.su/img/img7/fs/FirefoxConfig.1565296996.png) settings|
 |Firefox|3.6.0-yandex|Perfect||
-|Firefox|3.6.28|Perfect|Can play videos via VLC + Viewtube-Webone userscript|
+|Firefox|3.6.28|Perfect|~Can play videos via VLC + Viewtube-Webone userscript~|
 |Firefox CE|3.6.28 20171107|Perfect||
-|K-Meleon|75.1|Perfect|Most of sites are opening & working|
-|SeaMonkey|2.53.12|Perfect|Almost no problems on sites.|
+|Classilla|9.3.4|Perfect|[Supports](https://old.reddit.com/r/VintageApple/comments/wzbz0j/the_power_of_webone_http_proxy_fills_you_with/im1y33l/?context=3) HTTPS links opening via proxy.|
+|K-Meleon|75.1|Perfect|Most of sites are opening & working, except some CORS banning.|
+|SeaMonkey|2.53.12|Perfect|Almost no problems on sites, except some CORS banning.|
 |Galeon|1.2.0|Perfect||
-|Google Chrome|79|Tested|Can play videos via HTML5 + Viewtube-Webone userscript|
+|Google Chrome|79|Tested|~Can play videos via HTML5 + Viewtube-Webone userscript~|
 |Android Browser|2.3.5|Good|Acid3 95/100 without proxy, 93/100 through proxy|
 |Android OS|2.3.5|Good|If proxy is password-protected, first enter login&password in Internet app, then all software will work over WebOne|
 |Telnet|Any|Good||
@@ -122,3 +123,4 @@ Name|URL|Browser|WebOne version|Notes|
 |How's My SSL|https://www.howsmyssl.com/|Any|0.12.0|`UnknownError` and SSL bad news in suberror when running in Win11 21H2. In Win8.1 all great. Probably an Windows SChannel bug.|
 |CyberForum|http://www.cyberforum.ru/|Any|0.12.0|Can't go through anti-DDoS protection. Server thinks that client is a bot.|
 |Russian Post|http://www.pochta.ru/tracking|SM 2.53.12|0.12.1|All works except parcel tracking.|
+|Reddit|http://reddit.com/|Any|Any|Hint: use http://old.reddit.com/ domain to simplify CSS/JS content for older browsers.|
