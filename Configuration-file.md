@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information about WebOne version 0.12.1._
+_The article contains information related to WebOne version 0.12.2._
 
 # Common
 ## Location
@@ -60,9 +60,6 @@ List of alternate server host names. If WebOne is running on a VPS, enter here a
 WebOne can automatically convert HTTP traffic to HTTPS. But some sites have incorrect redirection from old HTTP to new and secure HTTPS. The example is phantom.sannata.org where (on January, 2021) still used a Meta-Refresh tag to redirect clients which is not a good practice. Those sites (domain names) should be added to the ForceHttps list. It's some looking like [[HSTS]] list in modern browsers so it also can be used for security purposes.
 
 Note that all sites with automatic HTTP->HTTPS security upgrades are adding to memory-stored version of this list until close of WebOne. So you don't need to add here all sites that are want to browse, except for security paranoia purposes.
-
-## [InternalRedirectOn] list
-WebOne can use two ways of processing HTTP-302 redirections. By default since version 0.7.0 it returns the "error 302" with all need headers almost directly to the browser (with HTTPS-related stuff been cut), allowing it to process the redirect as it want. Older versions (0.6.x and earlier) on all 302 redirections processed them internally, and browser wasn't know that server returned the 302. As it turned out later, some sites are working better with the old algorithm of processing of 302s instead of the standard-compliant new. These sites can be added here for troubleshooting purposes. Please report to author of WebOne all sites that are need to be included in this list.
 
 ## [ForceUtf8] list
 If you're using code page conversion you might encounter lost of non-English characters on some sites or pages. This is caused by incorrect detection of source encoding, WebOne thinks that the page in encoded in Windows CP however it's really a UTF-8 page. Regular expression masks of URLs of such content can be added to this list to force downloading content as UTF-8 and solve conversion problems.
@@ -219,6 +216,9 @@ AddResponseHeader=Content-Type: image/gif
 ;conversion options may differ depending on task
 ```
 
+### [InternalRedirectOn] list
+:x: **Support removed.** WebOne before version 0.7.0 has differently processed HTTP 302 redirections. Instead of returning the code to client, v0.6.x and earlier versions of proxy interprets it inside and returns target page. In v0.7.0 this behavior was changed to correct, standard-compliant. But some sites worked better if the 302 redirection is interpreted inside proxy, not by client. This was caused by some bugs in v0.7.0, fixed few versions later. But for first time there was a feature to bring back old behavior for particular sites. Now this is not actual. Support for this lists was removed in WebOne v0.12.2.
+
 
 # Cascaded file loading
 ## [Include:] pseudo-section
@@ -229,6 +229,7 @@ To include contents from another configuration file or a directory, add `[Includ
 See comments in default configuration file for notes about bugs in the current version and recent changes.
 
 Change log: 
+[0.12.1](https://github.com/atauenis/webone/compare/v0.12.1...v0.12.2#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.12.1](https://github.com/atauenis/webone/compare/v0.12.0...v0.12.1#diff-743d996a5c18ed161e322a393c2b0cc6)
 [0.12.0](https://github.com/atauenis/webone/compare/v0.11.3...v0.12.0#diff-743d996a5c18ed161e322a393c2b0cc6) 
 [0.11.3](https://github.com/atauenis/webone/compare/v0.11.2...v0.11.3#diff-743d996a5c18ed161e322a393c2b0cc6)
