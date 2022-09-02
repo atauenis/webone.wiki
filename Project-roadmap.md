@@ -5,16 +5,14 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 This list is for anyone who want to contribute some code or help in debugging. To ask questions about future features, use [Discussions](https://github.com/atauenis/webone/discussions). Talk is open. If you want to help development, it is great. :+1:
 
 
-## TODO (v0.12.1):
-:heavy_check_mark: Released.
-
 ## TODO (v0.12.2):
-* :warning: Rewrite HTTPC.cs from HttpWebRequest to static HttpClient class. This should improve performance, and implement stable HTTP `keep-alive` support.
+:heavy_check_mark: **Released.**
+* :heavy_check_mark:  Rewrite HTTPC.cs from HttpWebRequest to static HttpClient class. This should improve performance, and implement stable HTTP `keep-alive` support.
   - Initially, HttpWebRequest has been choosed because it is available in .NET 4.0 (used by WebOne 0.8.5 when the code was written). Now there is .NET 6, and we can use all its power.
-  - Do complete testing after rewrite! Get, Post, Webdav, cookies, edit set processing, MSN Gateway, etc...
-* :warning: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
+  - :heavy_check_mark: Do complete testing after rewrite! Get, Post, Webdav, cookies, edit set processing, MSN Gateway, etc...
 
 ## TODO (v0.12.3?):
+* :warning: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
 * :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
 
