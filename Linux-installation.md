@@ -142,7 +142,11 @@ Theoretically, ARM-version of WebOne can be run on rooted Android devices (but t
 
 
 ## Run in Docker
-The project currently does not providing Docker packages, however community saying that WebOne can run inside Docker containers. See: https://github.com/atauenis/webone/issues/15#issuecomment-757252102
+The project currently does not providing Docker packages, however there are third-party Docker images with WebOne.
+
+* https://github.com/way5/docker-webone - Better
+* https://gist.github.com/hb9fxq/312001b0f220f6241a6e63361c3d7914 - Obsolete
+* Talk: https://github.com/atauenis/webone/issues/15
 
 
 ## Manual run
