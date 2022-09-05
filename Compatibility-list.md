@@ -91,7 +91,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Netfront|3.5|Perfect|(Palmovod @ phantom.sannata.org)|
 |WinMosaic|0.6|Bad|Don't support proxies|
 |Highwire|?|Some|Work only in local mode. (Robv @ atari-forum.com)|
-|MSN Messenger|Any|Bad|Don't work over HTTP gateway to Escargot, but can work with direct MSNP connection to it.|
+|Windows Messenger|4.0|Some|Sometimes work over HTTP gateway to Escargot.|
 
 The list does not include well-known limitations of browsers.
 
