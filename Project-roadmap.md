@@ -23,6 +23,9 @@ This list is for anyone who want to contribute some code or help in debugging. T
 Last 2 bugs listed are currently too difficult for me (@atauenis). **Need help!**
 
 ## TODO (v0.13):
+* Auto-detection of proxy server IP on Linux at `DefaultHostName=%HostName%`.
+  - May be some like `DefaultHostName=%ProxyIP%`.
+* Docker package? If I'll be success in testing it on Linux test machine.
 * Web-FTP client (to read FTP directories and download files from FTP via browsers without FTP support, like MSIE 1.x and Firefox 88+).
 * Add HTML/CSS cleanup support for simplifying pages for very slow PCs (or with small RAM).
 * Custom error and status page support.
