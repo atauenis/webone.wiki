@@ -16,6 +16,9 @@ This list is for anyone who want to contribute some code or help in debugging. T
 * :warning: Fix crash when opening `http://%appdata%/` via MSIE 3.0. It's a bug of IE, but crashes the proxy too.
 * :warning: Add WinXP Eng, WinXP Rus, WMP 10 URLs to default webone.conf.
   - Think about all WMP 6-11 URLs. And WinVista too. Web Archive have not all localized pages, so need to try both English and non-English systems.
+  - :heavy_check_mark: Added Windows XP, Vista and Windows Media Player 8, 10, 11 internal URLs redirection:
+    - "Use the Web service to find the appropriate program" for unknown extensions, "Add network place" cloud service list, Windows Marketplace, Windows Live Essentials (Vista).
+    - Windows Media Guide, Radio Tuner, Online Services.
 * :warning: :grey_question:  Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
 * :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
