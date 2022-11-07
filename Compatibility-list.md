@@ -96,9 +96,12 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Netfront|3.5|Perfect|(Palmovod @ phantom.sannata.org)|
 |WinMosaic|0.6|Bad|Don't support proxies|
 |Highwire|?|Some|Work only in local mode. (Robv @ atari-forum.com)|
-|Windows Messenger|4.0|Some|Sometimes work over HTTP gateway to Escargot.|
+|Windows Messenger|4.0|Some|Sometimes work over HTTP gateway to Escargot|
+|Windows Update Client|5.4.3790|Bad|Cannot work over proxies|
+|Windows Update Client|7.4.7600|Bad|Cannot work over proxies|
+|Windows Update Client|7.6.7600|Bad|Finds updates, but can't download (0x80200011, see note below)|
 
-The list does not include well-known limitations of browsers.
+The list does not include well-known limitations of browsers, related to their rendering engines.
 
 
 # Website compatibility
@@ -131,3 +134,4 @@ Name|URL|Browser|WebOne version|Notes|
 |Reddit|http://reddit.com/|Any|Any|Hint: use http://old.reddit.com/ domain to simplify CSS/JS content for older browsers.|
 |Legacy Update|http://legacyupdate.net/windowsupdate/v6/|IE6 SP2|0.12.2|Founds, but can't download updates. Error Code: 0x80200011 (-2145386479): The server did not return the file size. BITS only transfers static content and requires the HTTP server to return the Content-Length header. The transfer request fails if the URL points to dynamic content.|
 |Legacy Update|http://content.legacyupdate.net/legacyupdate/LegacyUpdate-1.1.exe|IE6 SP2|0.12.2|Can't download when Kaspersky AV is running on same machine as WebOne (error `499 499. Body 16K of text/html` in log). [More...](https://github.com/kirb/LegacyUpdate/issues/7)|
+|WSUS|https://wsus.g***e.m****y:8530/|XP SP2, WU 3.0|0.12.2|Windows Update / BITS agent have no proper support for HTTP Proxies at all. Doesn't tries to download anything via WebOne.|
