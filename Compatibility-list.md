@@ -7,13 +7,17 @@ The recommended platforms for WebOne are Windows 11 21H2 and Ubuntu 20.04 LTS.
 
 ## Known issues
 
-* Kaspersky Anti-Virus - sometimes can hardly slow down operation of Proxy due to traffic scan. If clients are losing images or some pages (due to time outs), disable HTTPS traffic scan.
+* Kaspersky Anti-Virus - sometimes can hardly slow down operation of Proxy due to traffic scan.
+  - If clients are losing images or some pages (due to time outs), disable HTTPS traffic scan.
+  - If you see an 499 error on some pages, this may mean URL banning by Kaspersky.
 * Windows Defender Firewall - need to open inbound port to allow access from other PCs. Not need to use with browsers on localhost.
+  - By default, WebOne tries to open port when running without administrator privileges (at same time on configuring netsh.exe).
 * Apache, IIS, Nginx (any version) - make sure that Web server and WebOne Proxy server are working on different ports.
-* MS Virtual PC, Oracle VirtualBox, PCem, SheepShaver, etc - read more here: [[Using with virtual machines]].
-* Linux - don't like running as systemd dynamic user without setting $HOME variable. There is a workaround in WebOne deb/rpm packages.
-* HFS (HTTP File Server) - sometimes may conflict with WebOne due to unknown [bug](https://github.com/atauenis/webone/issues/32). Solution: upgrade to latest build of Windows 10.
 * Apache - May cause error `Cannot start server: The process cannot access the file because it is being used by another process!`.
+* MS Virtual PC, Oracle VirtualBox, PCem, SheepShaver, etc - read more here: [[Using with virtual machines]].
+* Linux - don't like running as systemd dynamic user without setting $HOME variable.
+  - There is a workaround in WebOne deb/rpm packages.
+* HFS (HTTP File Server) - sometimes may conflict with WebOne due to unknown [bug](https://github.com/atauenis/webone/issues/32). Solution: upgrade to latest build of Windows 10.
 * Armbian 22.02.01 - `webone : Depends: libssl1.1 but it is not installable`. Solution: install [libssl1.1](http://ftp.debian.org/debian/pool/main/o/openssl/libssl1.1_1.1.1n-0+deb11u1_armhf.deb) from Debian. Or try libssl3 if doesn't work.
 * Windows Subsystem for Linux 1.0 - does not starts systemd service (due to castrated systemd on WSL's Debian).
 
@@ -21,7 +25,8 @@ The recommended platforms for WebOne are Windows 11 21H2 and Ubuntu 20.04 LTS.
 
 * :heavy_check_mark: Windows 7 SP1 with updates, Windows 8.1 with updates, Windows Server 2012 R2 with updates.
 * :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, 21H1, Windows 11 10.0.22000.
-* :heavy_check_mark: Ubuntu 18.04, 20.04, 21.10, 22.04, Debian 10, Debian 11.
+* :heavy_check_mark: Ubuntu  18.04, 20.04, 21.10, 22.04.
+* :heavy_check_mark: Debian  10, Debian 11.
 * :heavy_check_mark: macOS 10.14.6.
 
 * :green_circle: Raspbian 10 (community-reported).
@@ -124,3 +129,5 @@ Name|URL|Browser|WebOne version|Notes|
 |CyberForum|http://www.cyberforum.ru/|Any|0.12.0|Can't go through anti-DDoS protection. Server thinks that client is a bot.|
 |Russian Post|http://www.pochta.ru/tracking|SM 2.53.12|0.12.1|All works except parcel tracking.|
 |Reddit|http://reddit.com/|Any|Any|Hint: use http://old.reddit.com/ domain to simplify CSS/JS content for older browsers.|
+|Legacy Update|http://legacyupdate.net/windowsupdate/v6/|IE6 SP2|0.12.2|Founds, but can't download updates. Error Code: 0x80200011 (-2145386479): The server did not return the file size. BITS only transfers static content and requires the HTTP server to return the Content-Length header. The transfer request fails if the URL points to dynamic content.|
+|Legacy Update|http://content.legacyupdate.net/legacyupdate/LegacyUpdate-1.1.exe|IE6 SP2|0.12.2|Can't download when Kaspersky AV is running on same machine as WebOne (error `499 499. Body 16K of text/html` in log). [More...](https://github.com/kirb/LegacyUpdate/issues/7)|
