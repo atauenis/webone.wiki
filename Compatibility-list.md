@@ -35,7 +35,8 @@ The recommended platforms for WebOne are Windows 11 21H2 and Ubuntu 20.04 LTS.
 
 * :white_check_mark: Windows 7 SP1 without updates (fresh install), Windows 8.1 without updates.
 
-* :x: Windows XP SP3, Windows Vista SP2, Windows Server 2008 SP2 with all non-ESU updates (v6.0.6003 from January 2020).
+* :x: Windows Vista SP2, Windows Server 2008 SP2 with all non-ESU updates (v6.0.6003 from January 2020).
+* :x: Windows XP SP3, Windows Server 2003 SP2, Windows 7 RTM.
 * :x: MacOS X 10.7, 10.8.
 
 _Legend:_
@@ -81,9 +82,10 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Firefox|3.6.28|Perfect|~Can play videos via VLC + Viewtube-Webone userscript~|
 |Firefox CE|3.6.28 20171107|Perfect||
 |Classilla|9.3.4|Perfect|[Supports](https://old.reddit.com/r/VintageApple/comments/wzbz0j/the_power_of_webone_http_proxy_fills_you_with/im1y33l/?context=3) HTTPS links opening via proxy.|
-|K-Meleon|75.1|Perfect|Most of sites are opening & working, except some CORS banning.|
-|SeaMonkey|2.53.12|Perfect|Almost no problems on sites, except some CORS banning.|
+|K-Meleon|75.1|Perfect|Most of sites are opening & working, except some CORS banning|
+|SeaMonkey|2.53.12|Perfect|Almost no problems on sites, except some CORS banning|
 |Galeon|1.2.0|Perfect||
+|Splashtop Browser|0.2.360|Perfect|Firefox 3.0.4 stripped clone in ASUS Express Gate|
 |Google Chrome|79|Tested|~Can play videos via HTML5 + Viewtube-Webone userscript~|
 |Android Browser|2.3.5|Good|Acid3 95/100 without proxy, 93/100 through proxy|
 |Android OS|2.3.5|Good|If proxy is password-protected, first enter login&password in Internet app, then all software will work over WebOne|
