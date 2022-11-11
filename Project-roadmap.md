@@ -5,18 +5,10 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 This list is for anyone who want to contribute some code or help in debugging. To ask questions about future features, use [Discussions](https://github.com/atauenis/webone/discussions). Talk is open. If you want to help development, it is great. :+1:
 
 
-## TODO (v0.12.2):
-:heavy_check_mark: **Released.**
-* ~:heavy_check_mark:  Rewrite HTTPC.cs from HttpWebRequest to static HttpClient class. This should improve performance, and implement stable HTTP `keep-alive` support~
-  - ~Initially, HttpWebRequest has been choosed because it is available in .NET 4.0 (used by WebOne 0.8.5 when the code was written). Now there is .NET 6, and we can use all its power.~
-  - ~:heavy_check_mark: Do complete testing after rewrite! Get, Post, Webdav, cookies, edit set processing, MSN Gateway, etc...~
-
 ## TODO (v0.12.3):
+* :heavy_check_mark: Fixed crash with `Unhandled exception. System.ArgumentException` message on some bad formed requests (like when browsing local disks via buggy MSIE 3.0).
 * :warning: Fix traffic dump saving.
-* :warning: Fix crash when opening `http://%appdata%/` via MSIE 3.0. It's a bug of IE, but crashes the proxy too.
-* :warning: Add WinXP Eng, WinXP Rus, WMP 10 URLs to default webone.conf.
-  - Think about all WMP 6-11 URLs. And WinVista too. Web Archive have not all localized pages, so need to try both English and non-English systems.
-  - :heavy_check_mark: Added Windows XP, Vista and Windows Media Player 8, 10, 11 internal URLs redirection:
+* :heavy_check_mark: Added Windows XP, Vista and Windows Media Player 8, 10, 11 internal URLs redirection:
     - "Use the Web service to find the appropriate program" for unknown extensions, "Add network place" cloud service list, Windows Marketplace, Windows Live Essentials (Vista).
     - Windows Media Guide, Radio Tuner, Online Services.
 * :warning: :grey_question:  Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
@@ -28,10 +20,12 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). **Need help!*
 ## TODO (v0.13):
 * Auto-detection of proxy server IP on Linux at `DefaultHostName=%HostName%`.
   - May be some like `DefaultHostName=%ProxyIP%`.
+  - Hint: HTTPServer.cs, `req.LocalEndPoint`. HttpListenerRequest contains correct server's IP.
 * Docker package? If I'll be success in testing it on Linux test machine.
 * Web-FTP client (to read FTP directories and download files from FTP via browsers without FTP support, like MSIE 1.x and Firefox 88+).
 * Add HTML/CSS cleanup support for simplifying pages for very slow PCs (or with small RAM).
 * Custom error and status page support.
+* Custom PAC or ability to configure PAC with proxy bypassing on some sites.
 * :grey_question: Add new easier syntax for setting headers:
   ```INI
   [Edit:http://example.com]
