@@ -7,6 +7,7 @@ This list is for anyone who want to contribute some code or help in debugging. T
 
 ## TODO (v0.12.3):
 * :heavy_check_mark: Fixed crash with `Unhandled exception. System.ArgumentException` message on some bad formed requests (like when browsing local disks via buggy MSIE 3.0).
+* :heavy_check_mark: Fixed displaying of some archived pages, when they're retrieving via automatical redirect to Web Archive.
 * :warning: Fix traffic dump saving.
 * :heavy_check_mark: Added Windows XP, Vista and Windows Media Player 8, 10, 11 internal URLs redirection:
     - "Use the Web service to find the appropriate program" for unknown extensions, "Add network place" cloud service list, Windows Marketplace, Windows Live Essentials (Vista).
