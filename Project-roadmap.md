@@ -18,7 +18,7 @@ This list is for anyone who want to contribute some code or help in debugging. T
 
 Last 2 bugs listed are currently too difficult for me (@atauenis). **Need help!**
 
-## TODO (v0.13):
+## TODO (v0.13?):
 * Auto-detection of proxy server IP on Linux at `DefaultHostName=%HostName%`.
   - May be some like `DefaultHostName=%ProxyIP%`.
   - Hint: HTTPServer.cs, `req.LocalEndPoint`. HttpListenerRequest contains correct server's IP.
@@ -27,6 +27,8 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). **Need help!*
 * Add HTML/CSS cleanup support for simplifying pages for very slow PCs (or with small RAM).
 * Custom error and status page support.
 * Custom PAC or ability to configure PAC with proxy bypassing on some sites.
+* Add ability to set custom arguments for converters.
+  - May be run via urls like `http://proxyhost:8080/!ytdl?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsSylIVfeRA8&vcodec=mp2&acodec=mp3`?
 * :grey_question: Add new easier syntax for setting headers:
   ```INI
   [Edit:http://example.com]
