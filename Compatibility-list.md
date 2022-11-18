@@ -35,8 +35,8 @@ The recommended platforms for WebOne are Windows 11 21H2 and Ubuntu 20.04 LTS.
 
 * :white_check_mark: Windows 7 SP1 without updates (fresh install), Windows 8.1 without updates.
 
-* :x: Windows Vista SP2, Windows Server 2008 SP2 with all non-ESU updates (v6.0.6003 from January 2020).
-* :x: Windows XP SP3, Windows Server 2003 SP2, Windows 7 RTM.
+* :x: Windows Server 2008 SP2 with all non-ESU updates (v6.0.6003 from January 2020).
+* :x: Windows XP SP3, Windows Server 2003 SP2, Windows Vista SP2, Windows 7 RTM.
 * :x: MacOS X 10.7, 10.8.
 
 _Legend:_
@@ -57,6 +57,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |MS IE|3.0|Perfect||
 |MS IE|4.0|Good||
 |MS IE|4.0 SP2|Perfect||
+|MS IE|4.01 Mac|Perfect|(Ade Thompson @ oldbytes.space)|
 |MS IE|5.x|Perfect|Write in `%windir%/system32/drivers/etc/hosts` file `192.168.x.y wpad` line to enable automatic detection of proxy in IE 5+.|
 |MS IE|6.0|Perfect|--//--|
 |MS IE|6.0 SP1|Perfect|--//--|
@@ -77,7 +78,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Mozilla|1.7|Perfect||
 |Firefox|1.5|Perfect||
 |Firefox|2.0.0.20|Perfect||
-|Firefox|3.0.18|Perfect|Use [these](http://ipic.su/img/img7/fs/FirefoxConfig.1565296996.png) settings|
+|Firefox|3.0.18|Perfect||
 |Firefox|3.6.0-yandex|Perfect||
 |Firefox|3.6.28|Perfect|~Can play videos via VLC + Viewtube-Webone userscript~|
 |Firefox CE|3.6.28 20171107|Perfect||
