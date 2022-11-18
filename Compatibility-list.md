@@ -3,7 +3,7 @@ List of host software, client browsers and sites that are tested with WebOne.
 # Server software
 WebOne is designed to work in Microsoft .NET Runtime v6.0. So it is compatible with [all systems](https://github.com/dotnet/core/blob/main/release-notes/6.0/supported-os.md) which can run the Runtime. On *nix it is using OpenSSL stack to communicate with servers, on Windows it is using system network stack (SChannel/WinINet) to connect to web sites, and rely on all updates for them.
 
-The recommended platforms for WebOne are Windows 11 21H2 and Ubuntu 20.04 LTS.
+The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 22.04 LTS.
 
 ## Known issues
 
@@ -24,7 +24,7 @@ The recommended platforms for WebOne are Windows 11 21H2 and Ubuntu 20.04 LTS.
 ## Tested server OSes
 
 * :heavy_check_mark: Windows 7 SP1 with updates, Windows 8.1 with updates, Windows Server 2012 R2 with updates.
-* :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, 21H1, Windows 11 10.0.22000.
+* :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, 21H1. Windows 11: 21H2, 22H2.
 * :heavy_check_mark: Ubuntu  18.04, 20.04, 21.10, 22.04.
 * :heavy_check_mark: Debian  10, Debian 11.
 * :heavy_check_mark: macOS 10.14.6.
