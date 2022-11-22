@@ -181,19 +181,23 @@ Set output encoding (code page) for this request. See `OutputEncoding` in [[conf
 Enable (`AddTranslit=yes`) or force disable (`AddTranslit=no`) replacing of non-English letters in response body to their equivalents in Latin alphabet (text transliteration, e.g. Cyrillic "У" to Latin "U" or Greek "Σ" to Latin "S".). The configuration file(s) must have `[Translit]` section with transliteration table. _Added in v0.11.0._
 
 ### AddHeaderDumping
-While debugging web sites in modern browsers, web developers are using internal DevTools in browser. Older web browsers have no such functionality (the first was Firefox 1.x where Firebug was the first developer console), so there is no ways to see HTTP Headers.
-
-To enable HTTP request and response header saving (dumping) into particular file, use this edit rule:
-```INI
-AddHeaderDumping=dump-%Url%.log
-```
-`%Url%` will be replaced with address of the request's page. Do not use `%URL%` mask here as it will add characters disallowed in local paths.
-
-_Added in v0.10.2._
+See below.
 
 ### AddRequestDumping
-Similar to [[AddHeaderDumping|Sets of edits#addheaderdumping]] but also saves POST/PUT/etc requests body.
+See below.
 
-**Warning**: dumps may contain private data, and enabling of `AddHeaderDumping`/`AddRequestDumping` will significantly slow down performance. Use only for debugging or development purposes.
+### AddDumping
+This feature is intended only for debug or research purpose. When this rule is added in the Set, all HTTP traffic will be saved to specified file. The file name may contain `%Url%` mask. Example:
 
-_Added in v0.10.2._
+```INI
+[Edit]
+AddDumping=dump-%Url%.log
+```
+
+Saved dump of the HTTP traffic contains both request (including headers and, if any, POST method body) and response. Also WebOne puts into dump all applied Edit Sets and other information about request processing. If request or response body is not text-based or is larger than 1KB, it's omitted in the dump. This feature can be used to debug websites in browsers, which don't have any Developer Tools. Or even for some HTTP-based services.
+
+If the specified file is exists, it will be appended. Note that enabling the sniffing will slow down the proxy.
+
+Since WebOne v0.10.2 there was `AddHeaderDumping` and `AddRequestDumping` rules, which do almost same, but first was without body and last was without response. Now they have `AddDumping` behavior, and support has kept for backward compatibility only.
+
+_Added in v0.12.3._
