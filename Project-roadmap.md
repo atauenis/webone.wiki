@@ -6,17 +6,13 @@ This list is for anyone who want to contribute some code or help in debugging. T
 
 
 ## TODO (v0.12.3):
+**RELEASED.**
 * :heavy_check_mark: Fixed crash with `Unhandled exception. System.ArgumentException` message on some bad formed requests (like when browsing local disks via buggy MSIE 3.0).
 * :heavy_check_mark: Fixed displaying of some archived pages, when they're retrieving via automatical redirect to Web Archive.
-* :warning: Fix traffic dump saving.
+* :heavy_check_mark: Traffic dumps now can be used to debug edit sets (and they're stable creating when enabled).
 * :heavy_check_mark: Added Windows XP, Vista and Windows Media Player 8, 10, 11 internal URLs redirection:
     - "Use the Web service to find the appropriate program" for unknown extensions, "Add network place" cloud service list, Windows Marketplace, Windows Live Essentials (Vista).
     - Windows Media Guide, Radio Tuner, Online Services.
-* :warning: :grey_question:  Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
-* :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
-* :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
-
-Last 2 bugs listed are currently too difficult for me (@atauenis). **Need help!**
 
 ## TODO (v0.13?):
 * Auto-detection of proxy server IP on Linux at `DefaultHostName=%HostName%`.
@@ -35,6 +31,11 @@ Last 2 bugs listed are currently too difficult for me (@atauenis). **Need help!*
   Request.upgrade-insecure-requests=1
   Response.Access-Control-Allow-Origin=http://%UrlDomain%
   ```
+* :grey_question:  Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
+* :warning: fix VK.COM log-in. https://github.com/atauenis/webone/issues/35
+* :warning: fix log in onto Atari-Forum via local mode. https://github.com/atauenis/webone/issues/21
+
+Last 2 bugs listed are currently too difficult for me (@atauenis). **Need help!**
 
 
 ## TODO (v0.14?):
