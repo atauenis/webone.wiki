@@ -103,6 +103,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |WinMosaic|0.6|Bad|Don't support proxies|
 |Highwire|?|Some|Work only in local mode. [:link:](https://www.atari-forum.com/viewtopic.php?p=412752&hilit=WebOne#p412752) |
 |Windows Messenger|4.0|Some|Sometimes work over HTTP gateway to Escargot|
+|Pocket MSN|5.0|Bad|Have no support for HTTP gateways?|
 |Windows Update Client|5.4.3790|Bad|Cannot work over proxies|
 |Windows Update Client|7.4.7600|Bad|Cannot work over proxies|
 |Windows Update Client|7.6.7600|Bad|Finds updates, but can't download (0x80200011, see note below)|
