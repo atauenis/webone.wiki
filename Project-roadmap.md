@@ -16,8 +16,21 @@ This list is for anyone who want to contribute some code or help in debugging. T
   - :memo: Update wiki.
   - ~~Set .NET SocketsHttpHandler.Proxy options manually via webone.conf. They are override system MSIE options.~~
   - ~~MSDN: [1](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.socketshttphandler.proxy?view=net-6.0), [2](https://learn.microsoft.com/en-us/dotnet/api/system.net.webproxy?view=net-6.0).~~
+* :clock3: Add support for bypassing proxy if it set in Windows Internet Control Panel. So allow use WebOne for MSIE 8-11 on host OS.
 * :clock3: Custom PAC or ability to configure PAC with proxy bypassing on some sites.
 * :clock3: Ability to set HTTP requests version: auto/1.0/1.1/2.0. It's a time to fully implement HTTP/2. :)
+* :clock3: Catch exception on timeouts:
+```
+27.11.2022 21:36:10.618+500248243	 ============GURU MEDITATION:
+System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 100 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at ...
+   at System.Net.Http.HttpClient.Send(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at WebOne.HttpOperation.SendRequest()
+   at WebOne.Transit.SendRequest(HttpOperation HTTPO)
+   at WebOne.Transit..ctor(HttpListenerRequest ClientRequest, HttpListenerResponse ClientResponse, LogWriter Log)
+```
 * :grey_question:  Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
 
