@@ -40,10 +40,11 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 22.04 LTS.
 * :x: MacOS X 10.7, 10.8.
 
 _Legend:_
-_**Green** - working. **White** - runs, but have some problems. **Red** - does not work at all._
+_**:heavy_check_mark:** **:green_circle:** - working. **:white_check_mark:** - runs, but unusable. **:x:** - does not work at all._
 
 ### Notes:
-- TLS 1.3 connections does not work on Windows 7, 8.1 and 10 1507-1809. Currently this is not a problem, as 99,9% of web sites are working with TLS 1.2.
+- TLS 1.3 connections does not work on Windows 7, 8.1, 10 1507-1809. Currently this is not a problem, as 99,9% of web sites are working over TLS 1.2.
+- HTTP 2.0 (SPDY) connections does not work on Windows 7, 8.1. Currently this is not a problem, as 99,9% of web sites are working over HTTPS 1.1
 - On Windows 7/8.1, 2008R2/2012R2 it is required to have ~2014-2019 year updates installed. Otherwise WebOne can't decode TLS ciphers.
 
 # Client software
@@ -56,8 +57,10 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |MS IE|2.0|Good|No FTP, Gopher|
 |MS IE|3.0|Perfect||
 |MS IE|4.0|Good||
-|MS IE|4.0 SP2|Perfect||
-|MS IE|4.01 Mac|Perfect|(Ade Thompson @ oldbytes.space)|
+|MS IE|4.01 SP2|Perfect||
+|MS IE|4.01 Mac|Perfect|[:link:](https://oldbytes.space/@apt@mas.to/109335991682602290) |
+|MS IE|4.01 CE|Perfect|Windows Mobile 5.0 / CE 5.1|
+|MS IE|4.0x CE|Perfect|Windows CE 3.0 [:link:](https://phantom.sannata.org/viewtopic.php?f=27&t=43750) |
 |MS IE|5.x|Perfect|Write in `%windir%/system32/drivers/etc/hosts` file `192.168.x.y wpad` line to enable automatic detection of proxy in IE 5+.|
 |MS IE|6.0|Perfect|--//--|
 |MS IE|6.0 SP1|Perfect|--//--|
@@ -92,17 +95,19 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Android OS|2.3.5|Good|If proxy is password-protected, first enter login&password in Internet app, then all software will work over WebOne|
 |Telnet|Any|Good||
 |DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content. Use transliteration or a custom build of DOSLynx.|
-|Amiga IBrowse|2.4|Bad|Cannot work with image converting: [bug #13](https://github.com/atauenis/webone/issues/13) (marcoslm)|
-|palmOne Web Pro|3.5|Perfect|(Palmovod @ phantom.sannata.org)|
-|Blazer|4.3|Perfect|(Palmovod @ phantom.sannata.org)|
-|Netfront|3.0|Perfect|(Palmovod @ phantom.sannata.org)|
-|Netfront|3.5|Perfect|(Palmovod @ phantom.sannata.org)|
+|Amiga IBrowse|2.4|Bad|Cannot work with image converting: [bug #13 :link:](https://github.com/atauenis/webone/issues/13)|
+|palmOne Web Pro|3.5|Perfect| [:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77) |
+|Blazer|4.3|Perfect|[:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77)|
+|Netfront|3.0|Perfect|[:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77)|
+|Netfront|3.5|Perfect|[:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77)|
 |WinMosaic|0.6|Bad|Don't support proxies|
-|Highwire|?|Some|Work only in local mode. (Robv @ atari-forum.com)|
+|Highwire|?|Some|Work only in local mode. [:link:](https://www.atari-forum.com/viewtopic.php?p=412752&hilit=WebOne#p412752) |
 |Windows Messenger|4.0|Some|Sometimes work over HTTP gateway to Escargot|
 |Windows Update Client|5.4.3790|Bad|Cannot work over proxies|
 |Windows Update Client|7.4.7600|Bad|Cannot work over proxies|
 |Windows Update Client|7.6.7600|Bad|Finds updates, but can't download (0x80200011, see note below)|
+|Macstodon|0.2.1|Perfect| [:link:](https://mas.to/@smallsco@oldbytes.space/109333357417529891); See [Macstodon readme](https://github.com/smallsco/macstodon) for notes |
+|Mastodon 3.11 for Workgroups|?|Perfect| [:link:](https://github.com/meyskens/mastodon-for-workgroups); probably Macstodon notes also applicable here |
 
 The list does not include well-known limitations of browsers, related to their rendering engines.
 
