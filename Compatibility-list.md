@@ -61,6 +61,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |MS IE|4.01 Mac|Perfect|[:link:](https://oldbytes.space/@apt@mas.to/109335991682602290) |
 |MS IE|4.01 CE|Perfect|Windows Mobile 5.0 / CE 5.1|
 |MS IE|4.0x CE|Perfect|Windows CE 3.0 [:link:](https://phantom.sannata.org/viewtopic.php?f=27&t=43750) |
+|MS IE|4.0x CE|Bad|Some Windows Mobile version have bug in proxies support [:link:](https://phantom.sannata.org/viewtopic.php?p=703276#p703276) |
 |MS IE|5.x|Perfect|Write in `%windir%/system32/drivers/etc/hosts` file `192.168.x.y wpad` line to enable automatic detection of proxy in IE 5+.|
 |MS IE|6.0|Perfect|--//--|
 |MS IE|6.0 SP1|Perfect|--//--|
@@ -104,6 +105,8 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Highwire|?|Some|Work only in local mode. [:link:](https://www.atari-forum.com/viewtopic.php?p=412752&hilit=WebOne#p412752) |
 |Windows Messenger|4.0|Some|Sometimes work over HTTP gateway to Escargot|
 |Pocket MSN|5.0|Bad|Have no support for HTTP gateways?|
+|Windows Media Player|6-11|Good|Works over WebOne (even Media Guide & Radio Tuner), except WMP auto-update|
+|Pocket Windows Media Player|10|Perfect||
 |Windows Update Client|5.4.3790|Bad|Cannot work over proxies|
 |Windows Update Client|7.4.7600|Bad|Cannot work over proxies|
 |Windows Update Client|7.6.7600|Bad|Finds updates, but can't download (0x80200011, see note below)|
