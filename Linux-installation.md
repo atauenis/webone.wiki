@@ -1,33 +1,34 @@
 WebOne can be started on GNU/Linux servers. It is supporting all distributions that can run [.NET 6.0](https://github.com/dotnet/core/blob/main/release-notes/6.0/supported-os.md#linux).
 
-The project is providing official packages for Debian/Ubuntu (**.deb**) and Fedora/CentOS (**.rpm**) for **amd64**, **armhf** and **arm64** architectures in [release archive](https://github.com/atauenis/webone/releases).
+The project is providing official packages for Debian/Ubuntu (**.deb**) and Fedora/CentOS (**.rpm**) for **amd64**, **armhf**/ARMv7 and **arm64** architectures in [release archive](https://github.com/atauenis/webone/releases).
 
 See also: [[Windows installation]] | [[MacOS X installation]].
 
 ## Common things
 WebOne [[configuration file]] is placed at `/etc/webone.conf` or `./webone.conf`. By default, WebOne also loads all `*.conf` files from `/etc/webone.conf.d/` directory, overriding any options stored in main file. It is better to store user configuration in `/etc/webone.conf.d/`, as these files will not be overwritten by software updates.
 
-The HTTP Proxy protocol requires that the Proxy Server must be accessible by clients. By default, WebOne calls itself in network traffic as local server host name (that which probably you see in Bash prompt). In most cases it doesn't work, so need to enter a correct host name in `DefaultHostName` option in configuration file. It should be a local IP address, a public IP address or a DNS domain name of the Proxy. Example:
+Proxy Automatic Configuration script, which can be used to simplify configuring proxy on clients, contains value of `DefaultHostName` option in configuration file. On Linux it is by default set to proxy server's host name (which probably you see in Bash prompt), and don't work over network, unlike in Windows client-server pairs. So to allow work of PAC scripts, it is need to change WebOne's default host name. This can be do by creating a new configuration rule:
 ```INI
 [Server]
 DefaultHostName=192.168.0.5
+; or some like DefaultHostName=myproxy.mydomain.com
 ```
-This address will be used in Proxy Auto Configuration script and in all redirects to in-proxy services through HTTP. If the server have a dynamic IP address, the address must be updated every time, or you may set DNS name of the server if there is it.
+If you're installing the proxy on a public host with a white IP and domain name, there are [[notes|Configuration-file#hostnames-section]] for such rare case.
 
 By default, WebOne runs as systemd service. It can be enabled or disabled using standard systemd commands: `sudo systemctl enable webone`, `sudo systemctl disable webone`. Don't forget to restart the service after any configuration file(s) changes (`sudo service webone restart`), or them will be ignored by running instance.
 
 Also it can be started as regular console application (if the daemon is disabled). To start WebOne simply open it in a Terminal, to stop press Ctrl+C or kill the `webone` process. Information about [[command line arguments]] is in separate article.
 
-By default WebOne is running on TCP Port **8080**. If you are using a firewall, you need to open this port in it. To use an other port, go to configuration file and change `Port` number in `[Server]` section. Or run WebOne as `$ webone 1234` (for Port 1234). Note that to use ports less than 1024 a `root` privileges are required.
+By default WebOne is running on TCP Port **8080**. If your network is using a firewall, you need to open this port in it. To use an other port, go to configuration file and change `Port` number in `[Server]` section. Or run WebOne as `$ webone 1234` (for Port 1234). Note that to use ports less than 1024 a `root` privileges are required.
 
 ## List of required packages
-On amd64 architecture, WebOne requires only `dotnet-runtime-6.0` package (mostly available from Microsoft repository). On ARM servers, the Runtime is included (so this is why the packages are so fat). For file format converting WebOne is using external software:
+WebOne requires .NET Runtime by Microsoft. On amd64 architecture it is `dotnet-runtime-6.0` package, available from Ubuntu/Fedora/CentOS or Microsoft repositories. The Runtime is included in ARM packages of WebOne (so this is why the packages are so fat). For file format converting WebOne is using external software:
 * image file converting: **ImageMagick** (`convert`) _Dependency_
 * audio and video converting: **FFmpeg** (`ffmpeg`) or **AVconv** (with a symlink from `/usr/bin/ffmpeg` to `avconv`) _Optional_
 * YouTube video processing: **youtube-dl** _Optional_
 
 ## Install on Ubuntu, Debian
-There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 9/10/11 (stretch/buster/bullseye). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint or Kali).
+There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 9/10/11 (stretch/buster/bullseye). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint, Kali or Astra).
 
 ### Ubuntu 22.04, 22.10
 Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all required packaged in repositories.
@@ -35,8 +36,8 @@ Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all
 1. Download and install WebOne package.
    ```
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.12.2/webone.0.12.2.linux-amd64.deb
-   $ sudo apt install ./webone.0.12.2.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.12.3/webone.0.12.3.linux-amd64.deb
+   $ sudo apt install ./webone.0.12.3.linux-amd64.deb
    ```
    :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `youtube-dl` packages are need only for video transcoding and YouTube download support.
 2. Set configuration as you want.
@@ -57,10 +58,10 @@ Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all
    $ wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.12.2/webone.0.12.2.linux-amd64.deb
-   $ sudo apt install ./webone.0.12.2.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.12.3/webone.0.12.3.linux-amd64.deb
+   $ sudo apt install ./webone.0.12.3.linux-amd64.deb
    ```
-   For other versions of Ubuntu or Debian, change **`ubuntu/22.04`** to your distribution name and version. WebOne version and architecture (**`0.12.2`**&**`amd64`**) also may be different. If installation seems to be very huge, install package with `--no-install-recommends` argument.
+   For other versions of Ubuntu or Debian, change **`ubuntu/22.04`** to your distribution name and version. WebOne version and architecture (**`0.12.3`**&**`amd64`**) also may be different. If installation seems to be very huge, install package with `--no-install-recommends` argument.
 2. Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -86,9 +87,9 @@ There are RPM packages for Fedora 33 and newer. They also should work with forks
      ```
 2. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.12.2/webone.0.12.2.linux-amd64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.12.3/webone.0.12.3.linux-amd64.rpm
    ```
-   All depends will be installed automatically. Note that **`0.12.2`** version and **`amd64`** architecture are given as example.
+   All depends will be installed automatically. Note that **`0.12.3`** version and **`amd64`** architecture are given as example.
 3. Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -110,9 +111,9 @@ Some distributions (like Ubuntu 20.04 LTS in first few months after its release)
 1. First go to [.NET Downloads](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) and look for Linux binaries of the .NET Runtime. Then download the tar.gz archive with it.
 2. Unpack binaries:
    ```
-   $ mkdir -p $HOME/dotnet && tar zxf dotnet-runtime-6.0.6-linux-x64.tar.gz -C $HOME/dotnet
+   $ mkdir -p $HOME/dotnet && tar zxf dotnet-runtime-6.0.11-linux-x64.tar.gz -C $HOME/dotnet
    ```
-   Note that the listed version `6.0.6` may be some different than your.
+   Note that the listed version `6.0.11` may be some different than your.
    Also the architecture may be other than `x64` if need.
 
 3. Add to `~/.bashrc` these lines:
@@ -123,7 +124,7 @@ Some distributions (like Ubuntu 20.04 LTS in first few months after its release)
 4. Download WebOne binary packages or archives for same-architecture Linux, macOS or Windows.
 5. Unpack them manually.
 
-   Hint: On Debian/Ubuntu machines you can unpack DEB package with this command: `dpkg -x webone.0.12.0.linux-armhf.deb ~/WebOneDeb`.
+   Hint: On Debian/Ubuntu machines you can unpack DEB package with this command: `dpkg -x webone.0.12.3.linux-armhf.deb ~/WebOneDeb`.
 6. Configure and run WebOne:
    ```
    $ nano webone.conf
@@ -178,13 +179,8 @@ To build WebOne from sources or debug, install `dotnet-sdk-6.0` package. Also yo
 
 ## Older WebOne versions
 * WebOne 0.9.3 also can be launched on Linux through `mono-complete` (not `mono-runtime`) but Mono have some bugs on HTTPS/TLS processing, so it is not usable. This is a reason why I've moved the project from .NET Framework/Mono to .NET Core.
-
 * Linux packages for WebOne 0.10.0 were removed because WebOne used configuration file in installation directory, which is not a good practice in *nix. Version 0.10.1 has fixed this architecture mistake.
-
 * WebOne 0.10.x used `WebOne` package and executable file name case, and single `/etc/WebOne/webone.conf` configuration file.
-
-* WebOne 0.10.0 - 0.10.2 hadn't support for systemd service mode. It was introduced in version 0.10.3. Also WebOne <0.10.1 used STDOUT pipe instead of log file.
-
+* WebOne <0.10.1 used STDOUT pipe instead of log file. WebOne <0.10.3 hadn't support for systemd service mode.
 * Support for ARM64 was introduced in WebOne 0.11.2.
-
 * WebOne 0.10.x and 0.11.x used .NET Core 3.1 runtime instead of .NET 6.0, used since version 0.12.
