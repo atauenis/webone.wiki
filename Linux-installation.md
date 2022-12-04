@@ -30,6 +30,8 @@ WebOne requires .NET Runtime by Microsoft. On amd64 architecture it is `dotnet-r
 ## Install on Ubuntu, Debian
 There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 9/10/11 (stretch/buster/bullseye). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint, Kali or Astra).
 
+:warning: :hot_pepper: **Temporary note:** Currently there is a bug in .NET, which [prevents](https://github.com/atauenis/webone/issues/76) using of .NET **6.0.11** Runtime in Ubuntu 22.04 (at least). To install WebOne, it is need to hold .NET package versions to **6.0.8** (or older 6.0.x). [How-to instructions](https://github.com/atauenis/webone/issues/76#issuecomment-1336476584). Or use another Linux distribution (Debian seems to be stable?). And waiting for .NET 6.0.12 fixes, hopefully it will work.
+
 ### Ubuntu 22.04, 22.10
 Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all required packaged in repositories.
 
