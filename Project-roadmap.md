@@ -10,7 +10,7 @@ This list is for anyone who want to contribute some code or help in debugging. T
   - :warning: Test PAC, local mode! Probably, need to check over NAT too.
     - :heavy_check_mark: :lady_beetle: ~Firefox 3.6 connects over IPv6, but don't accepting IPv6 in PAC!~ :heavy_check_mark: Fixed - using old DefaultHostName when connect via IPv6.
   - :memo: Remove from wiki notification for Linux users. Now WebOne is working correctly even when `DefaultHostName` is not set. Except systems with public DNS name (they [have](https://github.com/atauenis/webone/wiki/Configuration-file#hostnames-section) solution).
-  - :memo: Update readme.md!
+  - :heavy_check_mark: Update readme.md!
 * :heavy_check_mark: Added support to using values of HTTP headers in [[edit sets|Sets of Edits]]. Use `%Request.User-Agent%`, `%Response.Location%`, `%Response.HttpStatusCode%` and similar in redirect rules or content find/replace rules. This probably can be useful for reanimating some dead HTTP-based protocols in future.
   - :memo: Update wiki.
 * :heavy_check_mark: Added support for cascaded proxies. Now WebOne also can work over other proxies.
@@ -23,10 +23,11 @@ This list is for anyone who want to contribute some code or help in debugging. T
      The requested server or page is not found and a Web Archive error occured.
      The proxy tunnel request to proxy 'http://localhost:8080/' failed with status code '400'."
      ```
-     = loop connection; `UpperProxy=no` in webone.conf is forget.
+     This appears when loop connection due to `UpperProxy=no` in webone.conf is forget.
 
 * :clock3: Custom PAC or ability to configure PAC with proxy bypassing on some sites.
-* :clock3: Catch exception on timeouts:
+  - :grey_question: Postpone to 0.14?
+* :heavy_check_mark: Fixed "guru meditation" on some connection timeouts. ~~Catch exception on timeouts:~~
 ```
 27.11.2022 21:36:10.618+500248243	 ============GURU MEDITATION:
 System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 100 seconds elapsing.
