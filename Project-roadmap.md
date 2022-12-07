@@ -10,15 +10,22 @@ This list is for anyone who want to contribute some code or help in debugging. T
   - :warning: Test PAC, local mode! Probably, need to check over NAT too.
     - :heavy_check_mark: :lady_beetle: ~Firefox 3.6 connects over IPv6, but don't accepting IPv6 in PAC!~ :heavy_check_mark: Fixed - using old DefaultHostName when connect via IPv6.
   - :memo: Remove from wiki notification for Linux users. Now WebOne is working correctly even when `DefaultHostName` is not set. Except systems with public DNS name (they [have](https://github.com/atauenis/webone/wiki/Configuration-file#hostnames-section) solution).
+  - :memo: Update readme.md!
 * :heavy_check_mark: Added support to using values of HTTP headers in [[edit sets|Sets of Edits]]. Use `%Request.User-Agent%`, `%Response.Location%`, `%Response.HttpStatusCode%` and similar in redirect rules or content find/replace rules. This probably can be useful for reanimating some dead HTTP-based protocols in future.
   - :memo: Update wiki.
 * :heavy_check_mark: Added support for cascaded proxies. Now WebOne also can work over other proxies.
   - :memo: Update wiki.
   - ~~Set .NET SocketsHttpHandler.Proxy options manually via webone.conf. They are override system MSIE options.~~
   - ~~MSDN: [1](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.socketshttphandler.proxy?view=net-6.0), [2](https://learn.microsoft.com/en-us/dotnet/api/system.net.webproxy?view=net-6.0).~~
-* :clock3: Add support for bypassing proxy if it set in Windows Internet Control Panel. So allow use WebOne for MSIE 8-11 on host OS.
+* :heavy_check_mark: Added support for forwarding traffic from MSIE 8/9/11 and early MS Edge on the local machine too. Set `UpperProxy=no` in WebOne configuration, and then connection through `localhost:8080` proxy in Windows Internet Control Panel (IE Settings).
+   - :memo: Must be in FAQ:
+     ```
+     The requested server or page is not found and a Web Archive error occured.
+     The proxy tunnel request to proxy 'http://localhost:8080/' failed with status code '400'."
+     ```
+     = loop connection; `UpperProxy=no` in webone.conf is forget.
+
 * :clock3: Custom PAC or ability to configure PAC with proxy bypassing on some sites.
-* :clock3: Ability to set HTTP requests version: auto/1.0/1.1/2.0. It's a time to fully implement HTTP/2. :)
 * :clock3: Catch exception on timeouts:
 ```
 27.11.2022 21:36:10.618+500248243	 ============GURU MEDITATION:
@@ -35,6 +42,7 @@ System.Threading.Tasks.TaskCanceledException: The request was canceled due to th
 * :clock3: Probably fix some bugs from Issues tracker. :)
 
 ## TODO (v0.14?):
+* :clock3: Ability to set HTTP requests version: auto/1.0/1.1/2.0. It's a time to fully implement HTTP/2. :)
 * :clock3: Add ability to set custom arguments for converters.
   - May be run via urls like `http://proxyhost:8080/!ytdl?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsSylIVfeRA8&vcodec=mp2&acodec=mp3`?
 * :clock3: Web-FTP client (to read FTP directories and download files from FTP via browsers without FTP support, like MSIE 1.x and Firefox 88+).
