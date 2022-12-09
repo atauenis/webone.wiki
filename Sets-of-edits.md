@@ -1,6 +1,6 @@
-The WWW has undergone many technological changes in recent years. Initially, browsers older than 5 years stopped opening web sites due to changes in image formats, HTML tags, JavaScript and CSS changes. Then traffic encryption (HTTPS) became a new trouble to old browsers. Also some interactive services in software, that using HTTP for network tasks, are stopped working after disable or change of servers.
+The WWW has undergone many technological changes in recent years. Initially, browsers older than 5 years stopped opening web sites due to changes in image formats, HTML tags, JavaScript and CSS changes. Then traffic encryption (HTTPS) became a new trouble to old browsers. Also some interactive services in software, which using HTTP for network tasks, are stopped working after their servers shutdown or protocol changes.
 
-WebOne can make all corrections to make particular websites (services) usable in particular old browsers (applications). It only needs specific instructions. These instructions are called **Sets of edits**, and commands from instructions are the **Edits**. They are stored in WebOne configuration file(s).
+WebOne can make all corrections to make particular websites (services) usable in particular old browsers (applications). It only needs specific instructions. These instructions are called **Sets of edits**, and commands from instructions are the **Edits**. They are stored in WebOne configuration files (`*.conf`). Anyone can write them, and there also is some common set, included in default installation.
 
 ## Edit Set Gallery
 You may see examples of Edit Sets in pre-installed configuration files (`webone.conf`, `codepage.conf`). Also there is a [gallery of custom Edit Sets](https://github.com/atauenis/webone/discussions/categories/website-patches), designed for patching particular websites. Feel free to post your custom Edit Sets in it.
@@ -11,7 +11,7 @@ The Set of edits can contain detection rules (determining when the Set should be
 
 Most of rules are using [Regular Expressions](https://en.wikipedia.org/wiki/Regular_expression) (RegExp/RegEx). See WWW, books and magazines for more details about RegEx match masks, capture groups and replacement masks.
 
-Some rules are using 1/0, y/n, yes/no, on/off, enable/disable or true/false as value.
+Some rules are using 1/0, y/n, yes/no, on/off, enable/disable or true/false as value. Similar to [[Configuration file]] options, the Edit Set syntax is case sensitive.
 
 ## Detection rules
 The section title contains first (or single) URL regular expression mask determining on which URLs the Set should be used.
@@ -112,6 +112,10 @@ Every editing rule can contain masks (e.g. `%UrlNoQuery%`), which will be replac
 * **%ProxyHost%** - proxy host name. May be useful for using of in-proxy converters. _Added in v0.9.0._
 * **%ProxyPort%** - proxy working port. _Added in v0.9.0._
 * **%Proxy%** - shortcode for **%ProxyHost%:%ProxyPort%** which also may be equal to DefaultHostName setting. _Added in v0.9.2._
+* **%Request._header-name_%** - content of client request header. _Added in v0.13.0._
+* **%Response._header-name_%** - content of server response header. _Added in v0.13.0._
+* **%Response.HttpStatusCode%** - server response status code. _Added in v0.13.0._
+
 
 ### AddRedirect
 Return a HTTP-302 redirect to a particular URL.
@@ -180,12 +184,6 @@ Set output encoding (code page) for this request. See `OutputEncoding` in [[conf
 ### AddTranslit
 Enable (`AddTranslit=yes`) or force disable (`AddTranslit=no`) replacing of non-English letters in response body to their equivalents in Latin alphabet (text transliteration, e.g. Cyrillic "У" to Latin "U" or Greek "Σ" to Latin "S".). The configuration file(s) must have `[Translit]` section with transliteration table. _Added in v0.11.0._
 
-### AddHeaderDumping
-See below.
-
-### AddRequestDumping
-See below.
-
 ### AddDumping
 This feature is intended only for debug or research purpose. When this rule is added in the Set, all HTTP traffic will be saved to specified file. The file name may contain `%Url%` mask. Example:
 
@@ -194,10 +192,14 @@ This feature is intended only for debug or research purpose. When this rule is a
 AddDumping=dump-%Url%.log
 ```
 
-Saved dump of the HTTP traffic contains both request (including headers and, if any, POST method body) and response. Also WebOne puts into dump all applied Edit Sets and other information about request processing. If request or response body is not text-based or is larger than 1KB, it's omitted in the dump. This feature can be used to debug websites in browsers, which don't have any Developer Tools. Or even for some HTTP-based services.
+Saved dump of the HTTP traffic contains both request (including headers and, if any, POST method body) and response. Also WebOne puts into dump all applied Edit Sets and other information about request processing. If request or response body is not text-based or is larger than 1KB, it's omitted in the dump.
 
-If the specified file is exists, it will be appended. Note that enabling the sniffing will slow down the proxy.
+This feature can be used to debug websites in retro browsers without any Developer Tools available. Or even for some HTTP-based services.
 
-Since WebOne v0.10.2 there was `AddHeaderDumping` and `AddRequestDumping` rules, which do almost same, but first was without body and last was without response. Now they have `AddDumping` behavior, and support has kept for backward compatibility only.
+If the specified file is exists, it will be appended. Note that enabling the sniffing will slow down the proxy, and can fill entire disk space. _Added in v0.12.3._
 
-_Added in v0.12.3._
+### AddHeaderDumping
+Since WebOne v0.10.2 there was `AddHeaderDumping` and `AddRequestDumping` rules, which do almost same as the current `AddDumping`. But the first was without body and the second was without response. Now they have `AddDumping` behavior, and support has kept for backward compatibility only. _Added in v0.10.2, removed in 0.12.3._
+
+### AddRequestDumping
+See above.  _Added in v0.10.2, removed in 0.12.3._
