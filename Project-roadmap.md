@@ -12,7 +12,7 @@ This list is for anyone who want to contribute some code or help in debugging. T
   - :memo: Remove from wiki notification for Linux users. Now WebOne is working correctly even when `DefaultHostName` is not set. Except systems with public DNS name (they [have](https://github.com/atauenis/webone/wiki/Configuration-file#hostnames-section) solution).
   - :heavy_check_mark: Update readme.md!
 * :heavy_check_mark: Added support to using values of HTTP headers in [[edit sets|Sets of Edits]]. Use `%Request.User-Agent%`, `%Response.Location%`, `%Response.HttpStatusCode%` and similar in redirect rules or content find/replace rules. This probably can be useful for reanimating some dead HTTP-based protocols in future.
-  - :memo: Update wiki.
+  - :heavy_check_mark: Update wiki.
 * :heavy_check_mark: Added support for cascaded proxies. Now WebOne also can work over other proxies.
   - :memo: Update wiki.
   - ~~Set .NET SocketsHttpHandler.Proxy options manually via webone.conf. They are override system MSIE options.~~
