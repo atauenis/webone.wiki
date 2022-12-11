@@ -20,13 +20,15 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 22.04 LTS.
 * HFS (HTTP File Server) - sometimes may conflict with WebOne due to unknown [bug](https://github.com/atauenis/webone/issues/32). Solution: upgrade to latest build of Windows 10.
 * Armbian 22.02.01 - `webone : Depends: libssl1.1 but it is not installable`. Solution: install [libssl1.1](http://ftp.debian.org/debian/pool/main/o/openssl/libssl1.1_1.1.1n-0+deb11u1_armhf.deb) from Debian. Or try libssl3 if doesn't work.
 * Windows Subsystem for Linux 1.0 - does not starts systemd service (due to castrated systemd on WSL's Debian).
+* Ubuntu 22.04.1 - https://github.com/atauenis/webone/issues/76 (I'm hope this temporary).
 
 ## Tested server OSes
 
 * :heavy_check_mark: Windows 7 SP1 with updates, Windows 8.1 with updates, Windows Server 2012 R2 with updates.
-* :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, 21H1. Windows 11: 21H2, 22H2.
+* :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, :star: 21H1, :star: 21H2.
+* :heavy_check_mark: Windows 11: :star: 21H2, :star: 22H2.
 * :heavy_check_mark: Ubuntu  18.04, 20.04, 21.10, 22.04.
-* :heavy_check_mark: Debian  10, Debian 11.
+* :heavy_check_mark: Debian  :star: 10, Debian :star: 11.
 * :heavy_check_mark: macOS 10.14.6.
 
 * :green_circle: Raspbian 10 (community-reported).
@@ -40,7 +42,7 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 22.04 LTS.
 * :x: MacOS X 10.7, 10.8.
 
 _Legend:_
-_**:heavy_check_mark:** **:green_circle:** - working. **:white_check_mark:** - runs, but unusable. **:x:** - does not work at all._
+_**:heavy_check_mark:** **:green_circle:** - working. **:star:** - working great. **:white_check_mark:** - runs, but unusable. **:x:** - does not work at all._
 
 ### Notes:
 - TLS 1.3 connections does not work on Windows 7, 8.1, 10 1507-1809. Currently this is not a problem, as 99,9% of web sites are working over TLS 1.2.
@@ -66,15 +68,17 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |MS IE|6.0|Perfect|--//--|
 |MS IE|6.0 SP1|Perfect|--//--|
 |MS IE|6.0 SV1|Perfect|--//--|
+|MS IE|7.0|Perfect|--//--|
 |MS IE|8.0|Perfect|--//--|
 |Win98 WebFolders|IE 5.00|Perfect|Office 2000's "Web Folders" have no problems|
 |Win2k WebFolders|IE 5.01 SP4|Perfect||
 |WinXP WebFolders|IE 6.0 RTM|Perfect||
 |Opera|3.51|Good|Requires transliteration on Russian pages & WinNT 3.51|
+|Opera|7.0|Perfect||
+|Opera|9.64|Perfect||
 |Opera|11.64|Perfect|
 |Opera|12.02|Perfect|
 |Opera|12.18|Usable|User must turn off HSTS after installing Opera because it's not fully disableable|
-|Opera|9.64|Good|FTP, Gopher servers are not accessible|
 |Netscape|3.04 Gold|Perfect|Working without problems|
 |Netscape|4.75|Good|Sometimes loses connection (may be a VM or firewall bug)|
 |Mozilla|0.9.9|Perfect||
@@ -110,6 +114,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Windows Update Client|5.4.3790|Bad|Cannot work over proxies|
 |Windows Update Client|7.4.7600|Bad|Cannot work over proxies|
 |Windows Update Client|7.6.7600|Bad|Finds updates, but can't download (0x80200011, see note below)|
+|MS IE Setup|6.0 SP1|Some|`ie6setup.exe` can download and install IE6 on some language versions (ok: RUS, ENG; broken: POL)|
 |Macstodon|0.2.1|Perfect| [:link:](https://mas.to/@smallsco@oldbytes.space/109333357417529891); See [Macstodon readme](https://github.com/smallsco/macstodon) for notes |
 |Mastodon 3.11 for Workgroups|?|Perfect| [:link:](https://github.com/meyskens/mastodon-for-workgroups); probably Macstodon notes also applicable here |
 
