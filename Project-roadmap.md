@@ -6,6 +6,7 @@ This list is for anyone who want to contribute some code or help in debugging. T
 
 
 ## TODO (v0.13):
+:heavy_check_mark: **RELEASED.**
 * :heavy_check_mark: Added auto-detection of proxy server IP even if it is not set in `DefaultHostName`.
   - :warning: Test PAC, local mode! Probably, need to check over NAT too.
     - :heavy_check_mark: :lady_beetle: ~Firefox 3.6 connects over IPv6, but don't accepting IPv6 in PAC!~ :heavy_check_mark: Fixed - using old DefaultHostName when connect via IPv6.
@@ -25,8 +26,7 @@ This list is for anyone who want to contribute some code or help in debugging. T
      ```
      This appears when loop connection due to `UpperProxy=no` in webone.conf is forget.
 
-* :clock3: Custom PAC or ability to configure PAC with proxy bypassing on some sites.
-  - :grey_question: Postpone to 0.14?
+* :heavy_check_mark: : Custom PAC or ability to configure PAC with proxy bypassing on some sites.
 * :heavy_check_mark: Fixed "guru meditation" on some connection timeouts. ~~Catch exception on timeouts:~~
 ```
 27.11.2022 21:36:10.618+500248243	 ============GURU MEDITATION:
@@ -39,8 +39,8 @@ System.Threading.Tasks.TaskCanceledException: The request was canceled due to th
    at WebOne.Transit.SendRequest(HttpOperation HTTPO)
    at WebOne.Transit..ctor(HttpListenerRequest ClientRequest, HttpListenerResponse ClientResponse, LogWriter Log)
 ```
-* :grey_question:  Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
-* :clock3: Probably fix some bugs from Issues tracker. :)
+* ~~:grey_question:  Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).~~
+* ~~:clock3: Probably fix some bugs from Issues tracker. :)~~
 
 ## TODO (v0.14?):
 * :clock3: Ability to set HTTP requests version: auto/1.0/1.1/2.0. It's a time to fully implement HTTP/2. :)
