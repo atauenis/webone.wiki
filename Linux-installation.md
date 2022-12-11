@@ -7,14 +7,6 @@ See also: [[Windows installation]] | [[MacOS X installation]].
 ## Common things
 WebOne [[configuration file]] is placed at `/etc/webone.conf` or `./webone.conf`. By default, WebOne also loads all `*.conf` files from `/etc/webone.conf.d/` directory, overriding any options stored in main file. It is better to store user configuration in `/etc/webone.conf.d/`, as these files will not be overwritten by software updates.
 
-Proxy Automatic Configuration script, which can be used to simplify configuring proxy on clients, contains value of `DefaultHostName` option in configuration file. On Linux it is by default set to proxy server's host name (which probably you see in Bash prompt), and don't work over network, unlike in Windows client-server pairs. So to allow work of PAC scripts, it is need to change WebOne's default host name. This can be do by creating a new configuration rule:
-```INI
-[Server]
-DefaultHostName=192.168.0.5
-; or some like DefaultHostName=myproxy.mydomain.com
-```
-If you're installing the proxy on a public host with a white IP and domain name, there are [[notes|Configuration-file#hostnames-section]] for such rare case.
-
 By default, WebOne runs as systemd service. It can be enabled or disabled using standard systemd commands: `sudo systemctl enable webone`, `sudo systemctl disable webone`. Don't forget to restart the service after any configuration file(s) changes (`sudo service webone restart`), or them will be ignored by running instance.
 
 Also it can be started as regular console application (if the daemon is disabled). To start WebOne simply open it in a Terminal, to stop press Ctrl+C or kill the `webone` process. Information about [[command line arguments]] is in separate article.
@@ -22,7 +14,7 @@ Also it can be started as regular console application (if the daemon is disabled
 By default WebOne is running on TCP Port **8080**. If your network is using a firewall, you need to open this port in it. To use an other port, go to configuration file and change `Port` number in `[Server]` section. Or run WebOne as `$ webone 1234` (for Port 1234). Note that to use ports less than 1024 a `root` privileges are required.
 
 ## List of required packages
-WebOne requires .NET Runtime by Microsoft. On amd64 architecture it is `dotnet-runtime-6.0` package, available from Ubuntu/Fedora/CentOS or Microsoft repositories. The Runtime is included in ARM packages of WebOne (so this is why the packages are so fat). For file format converting WebOne is using external software:
+WebOne runs with Microsoft .NET Runtime 6.0. On amd64 architecture it is `dotnet-runtime-6.0` package, available from Ubuntu/Fedora/CentOS or Microsoft repositories. The Runtime is included in ARM packages of WebOne (so this is why the packages are so fat). For file format converting WebOne is using external software:
 * image file converting: **ImageMagick** (`convert`) _Dependency_
 * audio and video converting: **FFmpeg** (`ffmpeg`) or **AVconv** (with a symlink from `/usr/bin/ffmpeg` to `avconv`) _Optional_
 * YouTube video processing: **youtube-dl** _Optional_
@@ -38,16 +30,16 @@ Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all
 1. Download and install WebOne package.
    ```
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.12.3/webone.0.12.3.linux-amd64.deb
-   $ sudo apt install ./webone.0.12.3.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.13.0/webone.0.13.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.13.0.linux-amd64.deb
    ```
    :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `youtube-dl` packages are need only for video transcoding and YouTube download support.
-2. Set configuration as you want.
+2. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
    $ sudo nano /etc/webone.conf.d/my.conf
    ```
-   The file name `my.conf` is given as example. It may have any name. Don't forget to set `DefaultHostName` here in `[Server]` section (see [above](https://github.com/atauenis/webone/wiki/Linux-installation/#common-things)).
+   The file name `my.conf` is given as example. It may have any name.
 3. Restart the proxy server
    ```
    $ sudo service webone restart
@@ -60,16 +52,16 @@ Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all
    $ wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.12.3/webone.0.12.3.linux-amd64.deb
-   $ sudo apt install ./webone.0.12.3.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.13.0/webone.0.13.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.13.0.linux-amd64.deb
    ```
-   For other versions of Ubuntu or Debian, change **`ubuntu/22.04`** to your distribution name and version. WebOne version and architecture (**`0.12.3`**&**`amd64`**) also may be different. If installation seems to be very huge, install package with `--no-install-recommends` argument.
-2. Set configuration as you want.
+   For other versions of Ubuntu or Debian, change **`ubuntu/22.04`** to your distribution name and version. WebOne version and architecture (**`0.13.0`**&**`amd64`**) also may be different. If installation seems to be very huge, install package with `--no-install-recommends` argument.
+2. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
    $ sudo nano /etc/webone.conf.d/my.conf
    ```
-   The file name `my.conf` is given as example. It may have any name. Don't forget to set `DefaultHostName` here in `[Server]` section (see [above](https://github.com/atauenis/webone/wiki/Linux-installation/#common-things)).
+   The file name `my.conf` is given as example. It may have any name.
 3. Restart the proxy server
    ```
    $ sudo service webone restart
@@ -89,15 +81,15 @@ There are RPM packages for Fedora 33 and newer. They also should work with forks
      ```
 2. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.12.3/webone.0.12.3.linux-amd64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.13.0/webone.0.13.0.linux-amd64.rpm
    ```
-   All depends will be installed automatically. Note that **`0.12.3`** version and **`amd64`** architecture are given as example.
-3. Set configuration as you want.
+   All depends will be installed automatically. Note that **`0.13.0`** version and **`amd64`** architecture are given as example.
+3. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
    $ sudo nano /etc/webone.conf.d/my.conf
    ```
-   The file name `my.conf` is given as example. It may have any name. Don't forget to set `DefaultHostName` here in `[Server]` section (see [above](https://github.com/atauenis/webone/wiki/Linux-installation/#common-things)).
+   The file name `my.conf` is given as example. It may have any name.
 4. Restart the proxy server daemon.
    ```
    $ sudo systemctl restart webone
@@ -144,16 +136,16 @@ If WebOne still doesn't run, install [.NET dependencies](https://github.com/dotn
 
 ## Install on other distributions
 Steps for installing on other distributions are similar to Ubuntu, but it is better to follow Microsoft recommendations: 
-* https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-ubuntu-1910
-* https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-debian10
-* https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-fedora31
-* https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-centos7
-* https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-rhel8
-* https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-opensuse15
-* https://docs.microsoft.com/en-gb/dotnet/core/install/linux-package-manager-sles15
+
+* https://learn.microsoft.com/en-gb/dotnet/core/install/linux-alpine
+* https://learn.microsoft.com/en-gb/dotnet/core/install/linux-rhel
+* https://learn.microsoft.com/en-gb/dotnet/core/install/linux-opensuse
+* https://learn.microsoft.com/en-gb/dotnet/core/install/linux-sles
+* https://learn.microsoft.com/en-gb/dotnet/core/install/linux-snap
+* https://learn.microsoft.com/en-gb/dotnet/core/install/linux-scripted-manual
 
 ## Install on ARM devices
-WebOne [should](https://github.com/dotnet/core/blob/master/samples/RaspberryPiInstructions.md) also run on all Linux ARM devices like Raspberry Pi. However this is not fully tested as the author have no such board, and can only rely on feedback on forums.
+WebOne [should](https://github.com/dotnet/core/blob/master/samples/RaspberryPiInstructions.md) also run on all Linux ARMv7 devices like Raspberry Pi. However this is not fully tested as the author have no such board, and can only rely on feedback on forums.
 
 For Raspbian 10 try to use `webone.version.linux-armhf.deb` package, for latest Pidoras try `webone.version.linux-armhf.rpm`.
 
@@ -177,7 +169,7 @@ $ dotnet webone.dll
 ```
 
 ## Compiling from sources or debug
-To build WebOne from sources or debug, install `dotnet-sdk-6.0` package. Also you will need `dotnet-zip`, `dotnet-deb`, `dotnet-rpm` tools (installing via .NET SDK CLI).
+To build WebOne from sources or debug, install `dotnet-sdk-6.0` package. Also you will need `dotnet-zip`, `dotnet-deb`, `dotnet-rpm` tools (installing via .NET SDK CLI or NuGet).
 
 ## Older WebOne versions
 * WebOne 0.9.3 also can be launched on Linux through `mono-complete` (not `mono-runtime`) but Mono have some bugs on HTTPS/TLS processing, so it is not usable. This is a reason why I've moved the project from .NET Framework/Mono to .NET Core.
