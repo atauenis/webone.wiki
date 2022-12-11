@@ -17,14 +17,8 @@ See also: [[Linux installation]] | [[Windows installation]].
 1. Ensure the correct dotnet version is installed by typing `dotnet --version`.
     - If it returns an error or a version other than `6.0.xxx`, see the prerequisite section.
 1. Change to the extracted directory.
-    - Example: `cd ~/Downloads/WebOne.0.12.0.osx-x64/`
-1. Create personal configuration file: `touch my.conf` (the name may be any).
-1. Open your configuration file in **TextEdit**.
-   - Enter real IP address of your Mac in it:
-   ```INI
-   [Server]
-   DefaultHostName=192.168.0.5
-   ```
+    - Example: `cd ~/Downloads/WebOne.0.13.0.osx-x64/`
+1. (_Optional_) Create personal configuration file: `touch my.conf` (the name may be any).
    - Later you can use this file to store your WebOne settings and rules.
 1. Execute: 
     - `./webone`
@@ -62,7 +56,8 @@ There is a known way to start WebOne on system launch time:
         <key>ProgramArguments</key>
         <array>
                 <string>/usr/local/share/dotnet/dotnet</string>
-                <string>webone.dll</string>
+                <string>/home/USER/Downloads/WebOne.0.13.0.osx-x64/webone.dll</string>
+                <string>/home/USER/Downloads/WebOne.0.13.0.osx-x64/webone.conf</string>
                 <string>--daemon</string>
         </array>
         <key>RunAtLoad</key>
@@ -72,14 +67,14 @@ There is a known way to start WebOne on system launch time:
         <key>StandardOutPath</key>
         <string>/tmp/dotnet-api-stdout.log</string>
         <key>UserName</key>
-        <string>USER NAME</string> <!--Enter here your Mac user name-->
+        <string>_www</string>
         <key>WorkingDirectory</key>
-        <string>/home/USER/Downloads/WebOne.0.11.0.osx-x64/</string> <!--Make sure is it a real directory!-->
+        <string>/home/USER/Downloads/WebOne.0.13.0.osx-x64/</string>
 </dict>
 </plist>
 ```
-2. Then run `sudo launchctl -w local.dotnet.webone.api` from the `LaunchDaemons` directory (`unload` stops it).
+2. Then run `sudo launchctl -w load local.dotnet.webone.api` from the `LaunchDaemons` directory (`unload` stops it).
 
-To view the server log, you may look in **Applications/Utilities** for the **Console** application, then select `~/Librady/Logs` folder and `webone.log` file. The display is live, so it is not need to reload log to view new messages.
+To view the server log, you may look in **Applications/Utilities** for the **Console** application, then select `~/Library/Logs` folder and `webone.log` file. The display is live, so it is not need to reload log to view new messages.
 
-:heavy_check_mark: Thanks to tweedy7736 @ MacRumors for initial version of the script.
+:heavy_check_mark: Thanks to tweedy7736 @ MacRumors for initial version of the script. [:link:](https://forums.macrumors.com/threads/webone-proxy-for-old-browsers-to-make-them-web-2-0-capable.2195386/post-28572487)
