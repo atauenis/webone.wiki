@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.12.2._
+_The article contains information related to WebOne version 0.13.0._
 
 # Common
 ## Location
@@ -12,13 +12,13 @@ _The article contains information related to WebOne version 0.12.2._
 To load an other configuration file(s) instead of default, launch the proxy server as `webone path\filename.ext`.
 
 ## Syntax
-The configuration file format is similar to well-known INI format, but also can contain raw lists of strings.
+The configuration file format is similar to well-known INI format. It is splitted to many sections, which can contain options or lists of values.
 
-Section names may contain masks. Such sections are used to apply some rules to some URLs or to some content and their section headers are looking like this: `[SectionType:Section mask]` (e.g. `[Edit:jquery.min.js]`). Regular section names are looking simpler: `[Server]`.
+Sections are starting with their names (titles), enclosed in square brackets. E.g. `[Server]` or `[Edit:jquery.min.js]`. The configuration may have multiple sections with same name. Last written section have higher priority.
 
 Parameters are looking as `parameter=value`. The values of parameters (or options) can be a text, numbers or Boolean values. Boolean (binary) parameters can be set to 1/0, y/n, yes/no, on/off, enable/disable or true/false.
 
-Comments must begin with "`;`". 
+Lines starting with semicolon (`;`) are ignored, so may be used to store comments.
 
 The file is case sensitive, so be aware on all parameter names and values.
 
@@ -42,17 +42,23 @@ The section configures common proxy server settings.
 * **ArchiveDateLimit** - upper date limit for Archive.org page snapshots (YYYYMMDD). Default: **0** (no limit/current date).
 * **SecurityProtocols** - possible workaround for SSL/TLS errors. It enables or disables particular security protocols. This setting is based on [SecurityProtocolType Enum](https://docs.microsoft.com/en-us/dotnet/api/system.net.securityprotocoltype?view=netframework-4.8) and can be either a single type or an OR-ed combination of them. Default: unset or **4032** (`4032 = 192 | 768 | 3072`) depending on OS version and MS IE settings.
 * **ValidateCertificates** - enable or disable TLS certificate validation. May be useful if the server have incorrect date and time or if you need to browse websites with incorrect certificates. Default: **enable**.
-* **DefaultHostName** - proxy host's name. It may be either `%HostName%` placeholder (default server PC name), a MS LAN Manager computer name, a IP address or a DNS name. By default WebOne is using local computer/host name for calling itself in network things, but UNIX/Linux/BSD clients don't understand Microsoft LAN Manager (Windows 7) computer names. Also if the server is working on Linux, any Windows PCs will not resolve it by its UNIX hostname. To solve such problems, enter here a IP/DNS address that can be used by clients to connect to the proxy server. Default: **`%HostName%`**.
+* **DefaultHostName** - proxy host's name. It may be either `%HostName%` placeholder (will be set to system host name), a DNS name of the server, a real server IP, or a Microsoft Network computer name. This is used in client autoconfig scripts (PAC/WPAD) and for local mode. If the option is not set over default value, WebOne will use server's IP for autoconfig script and system host name for other things. Default: **`%HostName%`**.
 * **UserAgent** - user-agent string which servers will see on attempts to get something via this proxy. Default: **`%Original% WebOne/%WOVer%`**.
 * **TemporaryDirectory** - folder where WebOne should store temporary files (e.g. used by format converters, etc). It may be set to default system temporary directory by using `%TEMP%` or `$TEMP` mask. Default: **current directory**.
 * **LogFile** - path to file which should contain log of operations through the proxy. Default: **no log file**. LogFile can be overriden by starting server as `webone --log LOGFILENAME` or `webone --log no`.
 * **AppendLogFile** - similar to LogFile, but the log file will be appended rather than erased on start time. Default: **no log file**.
 * **DisplayStatusPage** - configures content of proxy server status page (http://localhost:port/). It can be a `short` status page, `full` (with some debug information), or the page should `no` have content (to disable the status page). Default: **full**.
+* **UpperProxy** - another upper proxy server (if any) or `no` to don't use any upper proxies. If value is not set, system-wide proxy settings will be used. Default: **use system proxy settings**.
 
-## [HostNames] section
-List of alternate server host names. If WebOne is running on a VPS, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`.
+## [HostNames] list
+List of alternate server host names. If WebOne is running on a public VPS, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`. By default, this list contains only `DefaultHostName`, all local IPs, `127.0.0.1`, `[::1]` and `localhost`.
 
 :star: If you're running WebOne on non-public server or have no compatibility/performance issues, you don't need to use this section.
+
+## [PAC] section
+The [[Proxy Automatic Configuration]] script, used by clients to set proxy configuration. This is the file, which can be requested by http://proxyhost:port/auto.pac URL.
+
+:information_source: **See full article about the [[PAC/WPAD|Proxy Automatic Configuration]] scripts.**
 
 # HTTP traffic processing configuration
 
@@ -68,7 +74,7 @@ If you're using code page conversion you might encounter lost of non-English cha
 WebOne applies edits only to text-based content, binary files are transferring as is. This section contains list of MIME types (or parts of types) that are corresponding to content which should be edited. By default it's **"text/", "javascript"** (means text/* and *javascript).
 
 ## [Edit:] sections
-All changes to WWW traffic, doing by the proxy, are stored in [[Sets of edits]]. They describe edits applied to HTTP headers, requests, responses, page bodies and file contents. Edit Sets replaced old FixableURL, FixableType and ContentPatch sections known from WebOne 0.3.x-0.9.x. 
+All changes to WWW traffic, doing by the proxy, are stored in [[Sets of edits]]. They describe edits applied to HTTP headers, requests, responses, page bodies and file contents. Edit Sets replaced old [FixableURL], [FixableType] and [ContentPatch] sections known from WebOne 0.3.x-0.9.x. 
 
 The Set can contain detection rules (determining when the Set should be used) and edition rules (what should be edited to make the web site usable in particular browser).
 
@@ -226,21 +232,26 @@ To include contents from another configuration file or a directory, add `[Includ
 
 ***
 
-See comments in default configuration file for notes about bugs in the current version and recent changes.
+:bulb: See comments in default configuration file for notes about bugs in the current version and recent changes.
 
-Change log: 
-[0.12.1](https://github.com/atauenis/webone/compare/v0.12.1...v0.12.2#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.12.1](https://github.com/atauenis/webone/compare/v0.12.0...v0.12.1#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.12.0](https://github.com/atauenis/webone/compare/v0.11.3...v0.12.0#diff-743d996a5c18ed161e322a393c2b0cc6) 
-[0.11.3](https://github.com/atauenis/webone/compare/v0.11.2...v0.11.3#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.11.2](https://github.com/atauenis/webone/compare/v0.11.1...v0.11.2#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.11.1](https://github.com/atauenis/webone/compare/v0.11.0...v0.11.1#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.11.0](https://github.com/atauenis/webone/compare/v0.10.7...v0.11.0#diff-743d996a5c18ed161e322a393c2b0cc6) 
-[0.10.7](https://github.com/atauenis/webone/compare/v0.10.6...v0.10.7#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.10.6](https://github.com/atauenis/webone/compare/v0.10.5...v0.10.6#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.10.5](https://github.com/atauenis/webone/compare/v0.10.4...v0.10.5#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.10.4](https://github.com/atauenis/webone/compare/v0.10.3...v0.10.4#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.10.3](https://github.com/atauenis/webone/compare/v0.10.2...v0.10.3#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.10.2](https://github.com/atauenis/webone/compare/v0.10.1...v0.10.2#diff-743d996a5c18ed161e322a393c2b0cc6)
-[0.10.1](https://github.com/atauenis/webone/compare/v0.10.0...v0.10.1#diff-743d996a5c18ed161e322a393c2b0cc6)
+***
+
+# Change log:
+
+* [0.13.0](https://github.com/atauenis/webone/compare/v0.12.3...v0.13.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.12.3](https://github.com/atauenis/webone/compare/v0.12.2...v0.12.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.12.2](https://github.com/atauenis/webone/compare/v0.12.1...v0.12.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.12.1](https://github.com/atauenis/webone/compare/v0.12.0...v0.12.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.12.0](https://github.com/atauenis/webone/compare/v0.11.3...v0.12.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) 
+* [0.11.3](https://github.com/atauenis/webone/compare/v0.11.2...v0.11.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.11.2](https://github.com/atauenis/webone/compare/v0.11.1...v0.11.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.11.1](https://github.com/atauenis/webone/compare/v0.11.0...v0.11.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.11.0](https://github.com/atauenis/webone/compare/v0.10.7...v0.11.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) 
+* [0.10.7](https://github.com/atauenis/webone/compare/v0.10.6...v0.10.7#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.10.6](https://github.com/atauenis/webone/compare/v0.10.5...v0.10.6#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.10.5](https://github.com/atauenis/webone/compare/v0.10.4...v0.10.5#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.10.4](https://github.com/atauenis/webone/compare/v0.10.3...v0.10.4#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.10.3](https://github.com/atauenis/webone/compare/v0.10.2...v0.10.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.10.2](https://github.com/atauenis/webone/compare/v0.10.1...v0.10.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.10.1](https://github.com/atauenis/webone/compare/v0.10.0...v0.10.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 [0.10.0](https://github.com/atauenis/webone/compare/v0.9.3...v0.10.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) .
