@@ -7,12 +7,18 @@ This list is for anyone who want to contribute some code or help in debugging. T
 
 
 ## TODO (v0.14):
-* :heavy_check_mark: Added Web-FTP client. Now it's possible to view directories and download files from FTP servers through web browser. Also this enables FTP support in browsers without it, like MSIE 1.0/1.5 and Firefox 88+, Chrome 81+. Use `http://localhost:8080/!ftp`.
+* :heavy_check_mark: Added Web-FTP client. Now it's possible to view directories and download files from FTP servers through web browser. Also this enables FTP support in browsers without it, like MSIE 1.0/1.5 and Firefox 88+, Chrome 81+. Use http://localhost:8080/!ftp/.
   - :memo: Update wiki.
+  - :clock3: Add cleanup of unused Web-FTP client backends by time or connection close.
 * :heavy_check_mark: Added some "http://ftp://example.com/file.txt" URL-scheme support. Full support for "all-protocol" proxy mode is postponed to later releases.
-* :clock3: Add ability to set custom arguments for converters.
+* :clock3: Fix `'utf8' is not a supported encoding name. For information on defining a custom encoding, see the documentation for the
+Encoding.RegisterProvider method. (Parameter 'name')` guru meditation @ Transit.cs:1503 (FindContentCharset, step 2). [Suggestion](https://stackoverflow.com/questions/39065988/utf8-is-not-a-supported-encoding-name#comment65547931_39065988).
+* :clock3: Add ability to set multiple custom arguments for converters.
   - May be run via urls like `http://proxyhost:8080/!ytdl?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsSylIVfeRA8&vcodec=mp2&acodec=mp3`?
+  - May be new webone.conf sections for such converter definitions.
 * :clock3: Then add Web-GUI for YouTube downloading with convert.
+  - Hmm, if NetShow ActiveX control can work with ffmpeg output like HTML5 <video>, it will be nice. :)
+* :clock3: :grey_question: Replace youtube-dl with yt-dlp? Or not, as youtube-dl still working...
 * :clock3: Ability to set HTTP requests version: auto/1.0/1.1/2.0. It's a time to fully implement HTTP/2. :)
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
