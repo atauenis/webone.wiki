@@ -3,7 +3,7 @@ List of host software, client browsers and sites that are tested with WebOne.
 # Server software
 WebOne is designed to work in Microsoft .NET Runtime v6.0. So it is compatible with [all systems](https://github.com/dotnet/core/blob/main/release-notes/6.0/supported-os.md) which can run the Runtime. On *nix it is using OpenSSL stack to communicate with servers, on Windows it is using system network stack (SChannel/WinINet) to connect to web sites, and rely on all updates for them.
 
-The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 22.04 LTS.
+The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 20.04 LTS.
 
 ## Known issues
 
@@ -25,12 +25,13 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 22.04 LTS.
 ## Tested server OSes
 
 * :heavy_check_mark: Windows 7 SP1 with updates, Windows 8.1 with updates, Windows Server 2012 R2 with updates.
-* :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, :star: 21H1, :star: 21H2.
-* :heavy_check_mark: Windows 11: :star: 21H2, :star: 22H2.
+* :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, 21H1, 21H2.
+* :heavy_check_mark: Windows 11: 21H2, 22H2.
 * :heavy_check_mark: Ubuntu  18.04, 20.04, 21.10, 22.04.
-* :heavy_check_mark: Debian  :star: 10, Debian :star: 11.
+* :heavy_check_mark: Debian 10, Debian 11.
 * :heavy_check_mark: macOS 10.14.6.
 
+* :green_circle: Red Hat Enterprise Linux 9 (community-reported).
 * :green_circle: Raspbian 10 (community-reported).
 * :green_circle: Armbian 22.02.01 (community-reported).
 * :green_circle: macOS 10.15.7 (community-reported).
@@ -42,7 +43,7 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 22.04 LTS.
 * :x: MacOS X 10.7, 10.8.
 
 _Legend:_
-_**:heavy_check_mark:** **:green_circle:** - working. **:star:** - working great. **:white_check_mark:** - runs, but unusable. **:x:** - does not work at all._
+_**:heavy_check_mark:** **:green_circle:** - working. **:white_check_mark:** - runs, but unusable. **:x:** - does not work at all._
 
 ### Notes:
 - TLS 1.3 connections does not work on Windows 7, 8.1, 10 1507-1809. Currently this is not a problem, as 99,9% of web sites are working over TLS 1.2.
@@ -130,8 +131,8 @@ Name|URL|Browser|WebOne version|Notes|
 |Yandex Maps|http://maps.ya.ru|K-Meleon 75.1|0.10.2|Static page, gray canvas instead of map tiles. Anything doesn't work: `Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://yastatic.net/react/16.8.3/react-with-dom.min.js. This can be fixed by moving the resource to the same domain or enabling CORS.`. These errors are for all JSes of Yandex services.|
 |Yandex Maps|http://maps.ya.ru|SeaMonkey 2.53.12|0.12.1|Works almost everything except endless load from `http://core-renderer-tiles.maps.yandex.net/`, so no map tiles. Then error: `Предупреждение: Запрос из постороннего источника заблокирован: Политика одного источника запрещает чтение удаленного ресурса на http://core-renderer-tiles.maps.yandex.net/tiles?l=mapj&v=22.07.15-0-b220606200930&x=616&y=322&z=10&scale=1&lang=ru_RU. (Причина: отсутствует заголовок CORS «Access-Control-Allow-Origin»)` (sorry, SeaMonkey is localized).|
 |VKontakte|http://vk.com|SeaMonkey 2.53.12|0.12.2|Can view all VK profiles, photos, videos without log-in. :+1: |
-|VKontakte|http://vk.com/login?...|Any|0.12.0|Cannot log in, says about unknown error.|
-|VKontakte|http://m.vk.com/login?...|Any|0.12.1|Cannot log in, says about unknown error.|
+|VKontakte|http://vk.com/login?...|Any|0.12.0|~~Cannot log in, says about unknown error.~~ Not appear now.|
+|VKontakte|http://m.vk.com/login?...|Any|0.12.1|~~Cannot log in, says about unknown error.~~ Not appear now.|
 |VKontakte|http://id.vk.com/auth?...|FF 3.6|0.12.1|Empty page, as login page is generating via new JS.|
 |VKontakte|http://m.vk.com|FF 1.0-3.6|0.10.5|Endless reload if **JS is enabled**.|
 |Google Maps|http://maps.google.com:443|Any|Any|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
