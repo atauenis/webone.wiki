@@ -22,11 +22,25 @@ WebOne runs with Microsoft .NET Runtime 6.0. On amd64 architecture it is `dotnet
 ## Install on Ubuntu, Debian
 There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 9/10/11 (stretch/buster/bullseye). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint, Kali or Astra).
 
-:warning: :hot_pepper: **Temporary note:** Currently there is a bug in .NET, which [prevents](https://github.com/atauenis/webone/issues/76) using of .NET **6.0.11** Runtime in Ubuntu 22.04 (at least). To install WebOne, it is need to hold .NET package versions to **6.0.8** (or older 6.0.x). [How-to instructions](https://github.com/atauenis/webone/issues/76#issuecomment-1336476584). Or use another Linux distribution (Debian seems to be stable?). And waiting for .NET 6.0.12 fixes, hopefully it will work.
-
 ### Ubuntu 22.04, 22.10
-Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all required packaged in repositories.
+~~Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all required packaged in repositories.~~
 
+:warning: :hot_pepper: **Temporary note (19 December 2022):** However Canonical has added custom .NET 6.0 Runtime packages to Ubuntu repositories, the **`6.0.111`** version, available in Ubuntu 22.xx default repositories, currently have a [bug](https://github.com/atauenis/webone/issues/76), which breaks all dotnet software, including WebOne. So it is need to use official Microsoft packages on Ubuntu 22.xx too. The correct Microsoft packages have `6.0.xx-y` version format, don't confuse with Canonical ones (`6.0.1xx`). Ubuntu 16.04/18.04/20.04/21.10 are not affected by this bug.
+
+1. Install working version of .NET Runtime:
+   ```
+   sudo apt purge dotnet-*-6.0 dotnet-host packages-microsoft-prod
+   sudo apt unhold dotnet*
+   wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+   sudo dpkg -i packages-microsoft-prod.deb
+   rm packages-microsoft-prod.deb
+   sudo apt update
+   sudo apt install dotnet-runtime-deps-6.0=6.0.12-1 dotnet-host=6.0.12-1 dotnet-hostfxr-6.0=6.0.12-1 dotnet-runtime-6.0=6.0.12-1
+   sudo apt-mark hold dotnet-runtime-deps-6.0=6.0.12-1 dotnet-host=6.0.12-1 dotnet-hostfxr-6.0=6.0.12-1 dotnet-runtime-6.0=6.0.12-1
+   ```
+   - When a corrected `6.0.1xx` update from Canonical will be available, it will be possible to unhold dotnet packages versions.
+   - The `packages-microsoft-prod` package installs `/etc/apt/sources.list.d/microsoft-prod.list` file, which configures APT to download .NET packages from Microsoft repository. It will be not need when use Canonical repository (when they fix the broken packages).
+   - Compatibility with .NET 7.0 apps is not guaranteed (use Ubuntu 20.04 or Debian for them).
 1. Download and install WebOne package.
    ```
    $ sudo apt update
@@ -49,13 +63,13 @@ Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all
 
 1. Download and install .NET Runtime and WebOne:
    ```
-   $ wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+   $ wget https://packages.microsoft.com/config/ubuntu/18.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
    $ wget https://github.com/atauenis/webone/releases/download/v0.13.0/webone.0.13.0.linux-amd64.deb
    $ sudo apt install ./webone.0.13.0.linux-amd64.deb
    ```
-   For other versions of Ubuntu or Debian, change **`ubuntu/22.04`** to your distribution name and version. WebOne version and architecture (**`0.13.0`**&**`amd64`**) also may be different. If installation seems to be very huge, install package with `--no-install-recommends` argument.
+   For other versions of Ubuntu or Debian, change **`ubuntu/18.04`** to your distribution name and version. WebOne version and architecture (**`0.13.0`**&**`amd64`**) also may be different. If installation seems to be very huge, install package with `--no-install-recommends` argument.
 2. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
