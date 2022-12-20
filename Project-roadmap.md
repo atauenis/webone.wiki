@@ -11,11 +11,10 @@ This list is for anyone who want to contribute some code or help in debugging. T
   - :memo: Update wiki.
   - :clock3: Add cleanup of unused Web-FTP client backends by time or connection close.
 * :heavy_check_mark: Added some "http://ftp://example.com/file.txt" URL-scheme support. Full support for "all-protocol" proxy mode is postponed to later releases.
+* :heavy_check_mark: Added support for setting custom colors on internal pages. Or, simpler, apply skins to error pages.
 * :heavy_check_mark: Fixed `On-fly converter error: An error occurred trying to start process '/usr/share/webone/yt.sh' with working directory '/'. Exec format error` on Linux (bug [#78](https://github.com/atauenis/webone/issues/78)).
 * :heavy_check_mark: Fixed `'utf8' is not a supported encoding name. For information on defining a custom encoding, see the documentation for the
 Encoding.RegisterProvider method. (Parameter 'name')` guru meditation on some pages.
-* :clock3: Internal page theming (skinning).
-  - Internally need to at least rewrite all internal pages to SendInfoPage function.
 * :grey_question: :clock3: Add ability to set multiple custom arguments for converters.
   - May be run via urls like `http://proxyhost:8080/!ytdl?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsSylIVfeRA8&vcodec=mp2&acodec=mp3`?
   - May be new webone.conf sections for such converter definitions.
