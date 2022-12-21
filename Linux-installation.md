@@ -25,7 +25,7 @@ There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Foca
 ### Ubuntu 22.04, 22.10
 ~~Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all required packaged in repositories.~~
 
-:warning: :hot_pepper: **Temporary note (19 December 2022):** However Canonical has added custom .NET 6.0 Runtime packages to Ubuntu repositories, the **`6.0.111`** version, available in Ubuntu 22.xx default repositories, currently have a [bug](https://github.com/atauenis/webone/issues/76), which breaks all dotnet software, including WebOne. So it is need to use official Microsoft packages on Ubuntu 22.xx too. The correct Microsoft packages have `6.0.xx-y` version format, don't confuse with Canonical ones (`6.0.1xx`). Ubuntu 16.04/18.04/20.04/21.10 are not affected by this bug.
+:warning: :hot_pepper: **Temporary note (21 December 2022):** However Canonical has added custom .NET 6.0 Runtime packages to Ubuntu repositories, the **`6.0.111`** version, available in Ubuntu 22.xx default repositories, currently have a [bug](https://github.com/atauenis/webone/issues/76), which breaks all dotnet software, including WebOne. So it is need to use official Microsoft packages on Ubuntu 22.xx too. The correct Microsoft packages have `6.0.xx-y` version format, don't confuse with Canonical ones (`6.0.1xx`). Ubuntu 16.04/18.04/20.04/21.10 are not affected by this bug.
 
 1. Install working version of .NET Runtime:
    ```
@@ -41,11 +41,12 @@ There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Foca
    - When a corrected `6.0.1xx` update from Canonical will be available, it will be possible to unhold dotnet packages versions.
    - The `packages-microsoft-prod` package installs `/etc/apt/sources.list.d/microsoft-prod.list` file, which configures APT to download .NET packages from Microsoft repository. It will be not need when use Canonical repository (when they fix the broken packages).
    - Compatibility with .NET 7.0 apps is not guaranteed (use Ubuntu 20.04 or Debian for them).
+   - Ubuntu Lunar with `6.0.112` package was not tested by developer. Maybe the bug is fixed in it? But somewhy Jammy/Kinetic contains old `6.0.111`.
 1. Download and install WebOne package.
    ```
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.13.0/webone.0.13.0.linux-amd64.deb
-   $ sudo apt install ./webone.0.13.0.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.14.0/webone.0.14.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.14.0.linux-amd64.deb
    ```
    :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `youtube-dl` packages are need only for video transcoding and YouTube download support.
 2. (Optional) Set configuration as you want.
@@ -66,10 +67,10 @@ There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Foca
    $ wget https://packages.microsoft.com/config/ubuntu/18.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.13.0/webone.0.13.0.linux-amd64.deb
-   $ sudo apt install ./webone.0.13.0.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.14.0/webone.0.14.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.14.0.linux-amd64.deb
    ```
-   For other versions of Ubuntu or Debian, change **`ubuntu/18.04`** to your distribution name and version. WebOne version and architecture (**`0.13.0`**&**`amd64`**) also may be different. If installation seems to be very huge, install package with `--no-install-recommends` argument.
+   For other versions of Ubuntu or Debian, change **`ubuntu/18.04`** to your distribution name and version. WebOne version and architecture (**`0.14.0`**&**`amd64`**) also may be different. If installation seems to be very huge, install package with `--no-install-recommends` argument.
 2. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -95,9 +96,9 @@ There are RPM packages for Fedora 33 and newer. They also should work with forks
      ```
 2. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.13.0/webone.0.13.0.linux-amd64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.14.0/webone.0.14.0.linux-amd64.rpm
    ```
-   All depends will be installed automatically. Note that **`0.13.0`** version and **`amd64`** architecture are given as example.
+   All depends will be installed automatically. Note that **`0.14.0`** version and **`amd64`** architecture are given as example.
 3. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
