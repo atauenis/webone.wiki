@@ -7,27 +7,31 @@ This list is for anyone who want to contribute some code or help in debugging. T
 
 
 ## TODO (v0.14):
+**RELEASED.**
+
+- :memo: Update wiki!
+
+
 * :heavy_check_mark: Added Web-FTP client. Now it's possible to view directories and download files from FTP servers through web browser. Also this enables FTP support in browsers without it, like MSIE 1.0/1.5 and Firefox 88+, Chrome 81+. Use http://localhost:8080/!ftp/.
   - :memo: Update wiki.
-  - :clock3: Add cleanup of unused Web-FTP client backends by time or connection close.
+  - :heavy_check_mark: Add cleanup of unused Web-FTP client backends by time or connection close.
 * :heavy_check_mark: Added some "http://ftp://example.com/file.txt" URL-scheme support. Full support for "all-protocol" proxy mode is postponed to later releases.
 * :heavy_check_mark: Added support for setting custom colors on internal pages. Or, simpler, apply skins to error pages.
 * :heavy_check_mark: Fixed `On-fly converter error: An error occurred trying to start process '/usr/share/webone/yt.sh' with working directory '/'. Exec format error` on Linux (bug [#78](https://github.com/atauenis/webone/issues/78)).
 * :heavy_check_mark: Fixed `'utf8' is not a supported encoding name. For information on defining a custom encoding, see the documentation for the
 Encoding.RegisterProvider method. (Parameter 'name')` guru meditation on some pages.
-* :grey_question: :clock3: Add ability to set multiple custom arguments for converters.
+
+## TODO (v0.15):
+* :clock3: Add ability to set multiple custom arguments for converters.
   - May be run via urls like `http://proxyhost:8080/!ytdl?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsSylIVfeRA8&vcodec=mp2&acodec=mp3`?
   - May be new webone.conf sections for such converter definitions.
-  - If will be long work, postpone to v0.15.
-* :grey_question: :clock3: Then add Web-GUI for YouTube downloading with convert.
+* :clock3: Then add Web-GUI for YouTube downloading with convert.
   - Hmm, if NetShow ActiveX control can work with ffmpeg output like HTML5 <video>, it will be nice. :)
-  - If will be long work, postpone to v0.15.
 * :clock3: Ability to set HTTP requests version: auto/1.0/1.1/2.0. It's a time to fully implement HTTP/2. :)
-  - If will be long work, postpone to v0.15.
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
 
-## TODO (v0.15? / v0.16?):
+## TODO (v0.16? / v0.17?):
 Very long list, will be split because implementation will take a lot of time.
 * Windows Update support (may be a `Range` header support need?). Investigate need.
 * Half HTTP/1.1 return mode support.
