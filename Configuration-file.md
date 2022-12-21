@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.13.0._
+_The article contains information related to WebOne version 0.14.0._
 
 # Common
 ## Location
@@ -49,6 +49,7 @@ The section configures common proxy server settings.
 * **AppendLogFile** - similar to LogFile, but the log file will be appended rather than erased on start time. Default: **no log file**.
 * **DisplayStatusPage** - configures content of proxy server status page (http://localhost:port/). It can be a `short` status page, `full` (with some debug information), or the page should `no` have content (to disable the status page). Default: **full**.
 * **UpperProxy** - another upper proxy server (if any) or `no` to don't use any upper proxies. If value is not set, system-wide proxy settings will be used. Default: **use system proxy settings**.
+* **PageStyleHtml** - style of internal pages (HTML 3.2, not CSS). This allows set custom colors for internal pages (text/bgcolor/link/vlink/alink="#RRGGBB") even in browsers without CSS support. Default: **empty**.
 
 ## [HostNames] list
 List of alternate server host names. If WebOne is running on a public VPS, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`. By default, this list contains only `DefaultHostName`, all local IPs, `127.0.0.1`, `[::1]` and `localhost`.
@@ -59,6 +60,9 @@ List of alternate server host names. If WebOne is running on a public VPS, enter
 The [[Proxy Automatic Configuration]] script, used by clients to set proxy configuration. This is the file, which can be requested by http://proxyhost:port/auto.pac URL.
 
 :information_source: **See full article about the [[PAC/WPAD|Proxy Automatic Configuration]] scripts.**
+
+## [PageStyleCss] section
+This section defines style sheet for all internal pages. This is similar to `PageStyleHtml` option, but intended for browsers with CSS support. These styles are not applied to Internet pages, and only used on WebOne internal error, status and information pages. By default it is empty (no CSS styles at all), but webone.conf contains some light style.
 
 # HTTP traffic processing configuration
 
@@ -237,7 +241,7 @@ To include contents from another configuration file or a directory, add `[Includ
 ***
 
 # Change log:
-
+* [0.14.0](https://github.com/atauenis/webone/compare/v0.13.0...v0.14.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.13.0](https://github.com/atauenis/webone/compare/v0.12.3...v0.13.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.12.3](https://github.com/atauenis/webone/compare/v0.12.2...v0.12.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 [0.12.2](https://github.com/atauenis/webone/compare/v0.12.1...v0.12.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
