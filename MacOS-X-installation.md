@@ -14,7 +14,7 @@ See also: [[Linux installation]] | [[Windows installation]].
 ## Running
 
 1. Open a new **Terminal**.
-1. Ensure the correct dotnet version is installed by typing `dotnet --version`.
+1. Ensure the correct dotnet version is installed by typing `dotnet --info`.
     - If it returns an error or a version other than `6.0.xxx`, see the prerequisite section.
 1. Change to the extracted directory.
     - Example: `cd ~/Downloads/WebOne.0.13.0.osx-x64/`
