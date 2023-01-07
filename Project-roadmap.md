@@ -9,11 +9,11 @@ This list is for anyone who want to contribute some code or help in debugging. T
 ## TODO (v0.14):
 **RELEASED.**
 
-- :memo: Update wiki!
+- :heavy_check_mark: :memo: Update wiki!
 
 
 * :heavy_check_mark: Added Web-FTP client. Now it's possible to view directories and download files from FTP servers through web browser. Also this enables FTP support in browsers without it, like MSIE 1.0/1.5 and Firefox 88+, Chrome 81+. Use http://localhost:8080/!ftp/.
-  - :memo: Update wiki.
+  - :heavy_check_mark: Update wiki.
   - :heavy_check_mark: Add cleanup of unused Web-FTP client backends by time or connection close.
 * :heavy_check_mark: Added some "http://ftp://example.com/file.txt" URL-scheme support. Full support for "all-protocol" proxy mode is postponed to later releases.
 * :heavy_check_mark: Added support for setting custom colors on internal pages. Or, simpler, apply skins to error pages.
@@ -28,13 +28,22 @@ Encoding.RegisterProvider method. (Parameter 'name')` guru meditation on some pa
 * :clock3: Then add Web-GUI for YouTube downloading with convert.
   - Hmm, if NetShow ActiveX control can work with ffmpeg output like HTML5 <video>, it will be nice. :)
 * :clock3: Ability to set HTTP requests version: auto/1.0/1.1/2.0. It's a time to fully implement HTTP/2. :)
+  - https://www.siakabaro.com/use-http-2-with-httpclient-in-net-6-0/.
+  - https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Upgrade - don't know how the header processed in .NET, but may be useful.
+  - Requires Windows 10/Srv2019 v1903 at least. Wait for Win7 EOS?
+* :clock3: Support for FTP symbolic links.
+  - https://github.com/atauenis/webone/wiki/Using-with-FTP-servers#notes
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
 
-## TODO (v0.16? / v0.17?):
-Very long list, will be split because implementation will take a lot of time.
+## TODO (v0.16? / v0.17? / 0.18?):
+Very long list, will be split because implementation will take **a lot** of time.
 * Windows Update support (may be a `Range` header support need?). Investigate need.
 * Half HTTP/1.1 return mode support.
+* FTP: add clickable address-bar (so track directory hierarchy).
+* FTP: add bookmark support.
+* FTP: add quick preview support for some file types, not only for TXT.
+* FTP: think something about multiline server responses (or reset network buffer on every command somehow).
 * Custom error and status page support.
 * :grey_question: Add support for patching HTTP headers: `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
 * :grey_question: Add support for creating variables. So this will be useful to save videos from yt.bat with right `Content-Disposition` header:
@@ -48,8 +57,8 @@ Very long list, will be split because implementation will take a lot of time.
 * Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
   - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
 * Some web-GUI for configuring? At least for Web Archive options (or not only).
-* :grey_question: Cookie storage for browsers without cookie support. E.g. store cookies on proxy side for each client.
 * Docker package? If I'll be success in testing it on Linux test machine.
+  - 01 Jan 23 - not successful. But way5 made great package, may need to refer it in README.
 * Add HTML/CSS cleanup support for simplifying pages for very slow PCs (or with small RAM).
 * :grey_question: Add new easier syntax for setting headers:
   ```INI
