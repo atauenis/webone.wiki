@@ -22,19 +22,23 @@ This list is for anyone who want to contribute some code or help in debugging. T
 Encoding.RegisterProvider method. (Parameter 'name')` guru meditation on some pages.
 
 ## TODO (v0.15):
+* :heavy_check_mark: Added support for HTTP/2.0 connections to servers.
+  - Requires Windows 10/Srv2019 v1903 at least. On older - falls back to HTTP/1.1.
+* :heavy_check_mark: Added support for multiple HTTP/2 connections. This may bump performance, but violates protocol. Configurable via `MultipleHttp2Connections` option.
+* :heavy_check_mark: :clock3: Support for FTP symbolic links.
+  - okay, 10.01.23 -> set italic font for them, but how next? there is no way to differ links to dirs and to files (not counting an `ls` command over link target).
+  - https://github.com/atauenis/webone/wiki/Using-with-FTP-servers#notes
+* :clock3: Replace yt.bat/yt.sh with in-proxy code. So remove Bash/Batch script and made piping `youtube-dl` -> `ffmpeg` inside WebOne.
 * :clock3: Add ability to set multiple custom arguments for converters.
   - May be run via urls like `http://proxyhost:8080/!ytdl?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsSylIVfeRA8&vcodec=mp2&acodec=mp3`?
   - May be new webone.conf sections for such converter definitions.
 * :clock3: Then add Web-GUI for YouTube downloading with convert.
   - Hmm, if NetShow ActiveX control can work with ffmpeg output like HTML5 <video>, it will be nice. :)
-* :clock3: Ability to set HTTP requests version: auto/1.0/1.1/2.0. It's a time to fully implement HTTP/2. :)
-  - https://www.siakabaro.com/use-http-2-with-httpclient-in-net-6-0/.
-  - https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Upgrade - don't know how the header processed in .NET, but may be useful.
-  - Requires Windows 10/Srv2019 v1903 at least. Wait for Win7 EOS?
-* :clock3: Support for FTP symbolic links.
-  - https://github.com/atauenis/webone/wiki/Using-with-FTP-servers#notes
+  - Support for HTML5 <video> has been tested previously in 2019 via "ViewTube with WebOne support".
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
+
+:information_source: Support for Windows 7/8.1 and 2008 R2/2012 R2 hosts is kept. It will be dropped after .NET discontinue building binaries for Win7. I don't know if it will be a .NET 6 update or in .NET 8.0 only.
 
 ## TODO (v0.16? / v0.17? / 0.18?):
 Very long list, will be split because implementation will take **a lot** of time.
