@@ -9,22 +9,20 @@ See also: [[Linux installation]] | [[MacOS X installation]].
 WebOne Proxy Server requires an supported version of Windows (32- or 64-bit or ARM) and .NET Runtime 6.0.
 
 The server host operating system can be:
-* Windows 7 SP1 with all updates until 14 January 2020 (or ESU). __*__
-* Windows Server 2008 R2 SP1 with all updates until 14 January 2020 (or ESU). __*__
-* Windows 8.1 with latest updates. __*__
-* Windows Server 2012 R2 with latest updates. __*__
-* Windows 10 or Windows Server 2019+ (_recommended version_).
-* Windows 11.
+* Windows 11, Windows 10 1903, Server 2019 or newer. (_recommended_)
+* Windows 10 1507, Server 2016 or newer.
+* Windows 8.1 or Server 2012 R2 with all updates until 10 January 2023. (_see note bellow_)
+* Windows 7 SP1 or Server 2008 R2 with all updates until 14 January 2020 or ESU. (_see note bellow_)
 * Or [[Linux|Linux installation]] /  [[macOS|MacOS X installation]]. See corresponding Wiki pages about them.
 
-___*__ - If you can at least connect to any website via Internet Explorer 11, all required updates are already installed. ESU updates for Windows 7 and Server 2008 R2 are not required to run WebOne, but recommended._
+_Note: SP1 for Windows 7 is a minimum to start WebOne. But to made it correctly working, many standard support period updates are required on Windows 7 and 8.1. Extended Support Updates are recommended for safety purposes, but are not required._
 
 Even if the OS version is supported, there is **[Microsoft .NET Runtime 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. The Runtime isn't need for `x86.full.self-contained` build.
 
-At time of writing of this article, the latest version of Runtime is 6.0.6:
-* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.6-windows-x86-installer.
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.6-windows-x64-installer.
-* For **ARM** (Windows IoT Core) the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.6-windows-arm64-installer.
+At time of writing of this article, the latest version of Runtime is 6.0.13:
+* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.13-windows-x86-installer.
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.13-windows-x64-installer.
+* For **ARM** (Windows IoT Core) the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.13-windows-arm64-installer.
 
 ## Installing
 The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **msi** installer, but WebOne can run from any directory where the archive is unpacked.
@@ -82,4 +80,4 @@ Older versions of WebOne (0.1.0 - 0.9.3) used Microsoft .NET Framework 4 instead
 These versions of proxy are not usable now because Windows NT 5.x SChannel stack does not support ciphers which are using by modern HTTPS servers. Also these versions don't ran correctly in Linux and macOS systems due to bugs in Mono Runtime. So I've deiced to migrate the project from .NET Framework 4 to .NET Core on release 0.10, and all previous releases now aren't supported.
 
 ## WebOne 0.10.x, 0.11.x
-These versions were running on .NET Core 3.1 Runtime instead of 6.0. Now they are not supported too, and v0.12 have no disadvantages compared to v0.11.
+These versions were running on .NET Core 3.1 Runtime instead of 6.0. Now they are not supported too, and v0.12+ have no disadvantages compared to v0.11.
