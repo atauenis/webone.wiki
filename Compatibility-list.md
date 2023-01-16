@@ -20,7 +20,7 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 20.04 LTS.
 * HFS (HTTP File Server) - sometimes may conflict with WebOne due to unknown [bug](https://github.com/atauenis/webone/issues/32). Solution: upgrade to latest build of Windows 10.
 * Armbian 22.02.01 - `webone : Depends: libssl1.1 but it is not installable`. Solution: install [libssl1.1](http://ftp.debian.org/debian/pool/main/o/openssl/libssl1.1_1.1.1n-0+deb11u1_armhf.deb) from Debian. Or try libssl3 if doesn't work.
 * Windows Subsystem for Linux 1.0 - does not starts systemd service (due to castrated systemd on WSL's Debian).
-* Ubuntu 22.04.1 - https://github.com/atauenis/webone/issues/76 (I'm hope this temporary).
+* ~~Ubuntu 22.04.1 - https://github.com/atauenis/webone/issues/76 (I'm hope this temporary).~~
 
 ## Tested server OSes
 
@@ -31,6 +31,7 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 20.04 LTS.
 * :heavy_check_mark: Debian 10, Debian 11.
 * :heavy_check_mark: macOS 10.14.6.
 
+* :green_circle: Android 12 (community-reported).
 * :green_circle: Red Hat Enterprise Linux 9 (community-reported).
 * :green_circle: Raspbian 10 (community-reported).
 * :green_circle: Armbian 22.02.01 (community-reported).
@@ -38,8 +39,8 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 20.04 LTS.
 
 * :white_check_mark: Windows 7 SP1 without updates (fresh install), Windows 8.1 without updates.
 
-* :x: Windows Server 2008 SP2 with all non-ESU updates (v6.0.6003 from January 2020).
-* :x: Windows XP SP3, Windows Server 2003 SP2, Windows Vista SP2, Windows 7 RTM.
+* :x: Windows Server 2008 SP2 with all non-ESU updates (v6.0.6003 from January 2020).*
+* :x: Windows XP SP3, Windows Server 2003 SP2, Windows Vista SP2, Windows 7 RTM.*
 * :x: MacOS X 10.7, 10.8.
 
 _Legend:_
@@ -47,8 +48,9 @@ _**:heavy_check_mark:** **:green_circle:** - working. **:white_check_mark:** - r
 
 ### Notes:
 - TLS 1.3 connections does not work on Windows 7, 8.1, 10 1507-1809. Currently this is not a problem, as 99,9% of web sites are working over TLS 1.2.
-- HTTP 2.0 (SPDY) connections does not work on Windows 7, 8.1. Currently this is not a problem, as 99,9% of web sites are working over HTTPS 1.1
+- HTTP 2.0 (SPDY) connections may not work on Windows 7, 8.1. Currently this is not a problem, as 99,9% of web sites are working over HTTPS 1.1.
 - On Windows 7/8.1, 2008R2/2012R2 it is required to have ~2014-2019 year updates installed. Otherwise WebOne can't decode TLS ciphers.
+- \* - There's a workaround for Windows XP and Vista server hosts: [virtual machine with light Linux](https://github.com/atauenis/webone/wiki/Linux-installation#tinycore-linux-build).
 
 # Client software
 
