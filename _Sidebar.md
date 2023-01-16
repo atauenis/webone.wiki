@@ -4,6 +4,7 @@
 * [[Windows installation]]
 * [[Linux installation]]
 * [[macOS installation|MacOS X installation]]
+* [[Android installation|Linux-installation#install-on-android]]
 * [[Configuration file]]
 * [[Command line arguments]]
 * [[YouTube playback]]
@@ -14,9 +15,11 @@
 Web standards timeline:
 * [[Graphics support|Picture formats]]
 * [[CSS support|Changes-in-CSS]]
+* [[HSTS]]
 
 Developer corner:
-* [Web Archive API](https://github.com/atauenis/webone/wiki/Wayback-Machine)
 * [[Compatibility list]]
 * [[Project roadmap]]
 * [[Internal URLs]]
+* [Web Archive API](https://github.com/atauenis/webone/wiki/Wayback-Machine)
+* [[Proxy Automatic Configuration]]
