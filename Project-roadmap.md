@@ -28,7 +28,10 @@ Encoding.RegisterProvider method. (Parameter 'name')` guru meditation on some pa
 * :heavy_check_mark: :clock3: Support for FTP symbolic links.
   - okay, 10.01.23 -> set italic font for them, but how next? there is no way to differ links to dirs and to files (not counting an `ls` command over link target).
   - https://github.com/atauenis/webone/wiki/Using-with-FTP-servers#notes
-* :clock3: Replace yt.bat/yt.sh with in-proxy code. So remove Bash/Batch script and made piping `youtube-dl` -> `ffmpeg` inside WebOne.
+* :heavy_check_mark: Added automatic converting of WebP pictures for Mozilla Gecko 1.x and Firefox 1.0-64.0.
+* :clock3: Replace yt.bat/yt.sh with in-proxy C# code. So remove Bash/Batch script and made piping `youtube-dl` -> `ffmpeg` inside WebOne.
+  - Need to made configurable.
+  - May needs a new `[Converters]` section syntax & parser.
 * :clock3: Add ability to set multiple custom arguments for converters.
   - May be run via urls like `http://proxyhost:8080/!ytdl?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsSylIVfeRA8&vcodec=mp2&acodec=mp3`?
   - May be new webone.conf sections for such converter definitions.
