@@ -4,24 +4,8 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 
 This list is for anyone who want to contribute some code or help in debugging. To ask questions about future features, use [Discussions](https://github.com/atauenis/webone/discussions). Talk is open. If you want to help development, it is great. :+1:
 
-
-
-## TODO (v0.14):
-**RELEASED.**
-
-- :heavy_check_mark: :memo: Update wiki!
-
-
-* :heavy_check_mark: Added Web-FTP client. Now it's possible to view directories and download files from FTP servers through web browser. Also this enables FTP support in browsers without it, like MSIE 1.0/1.5 and Firefox 88+, Chrome 81+. Use http://localhost:8080/!ftp/.
-  - :heavy_check_mark: Update wiki.
-  - :heavy_check_mark: Add cleanup of unused Web-FTP client backends by time or connection close.
-* :heavy_check_mark: Added some "http://ftp://example.com/file.txt" URL-scheme support. Full support for "all-protocol" proxy mode is postponed to later releases.
-* :heavy_check_mark: Added support for setting custom colors on internal pages. Or, simpler, apply skins to error pages.
-* :heavy_check_mark: Fixed `On-fly converter error: An error occurred trying to start process '/usr/share/webone/yt.sh' with working directory '/'. Exec format error` on Linux (bug [#78](https://github.com/atauenis/webone/issues/78)).
-* :heavy_check_mark: Fixed `'utf8' is not a supported encoding name. For information on defining a custom encoding, see the documentation for the
-Encoding.RegisterProvider method. (Parameter 'name')` guru meditation on some pages.
-
 ## TODO (v0.15):
+May be split to v0.14.1 & 0.15.0.
 * :heavy_check_mark: Added support for HTTP/2.0 connections to servers.
   - Requires Windows 10/Srv2019 v1903 at least. On older - falls back to HTTP/1.1.
 * :heavy_check_mark: Added support for multiple HTTP/2 connections. This may bump performance, but violates protocol. Configurable via `MultipleHttp2Connections` option.
@@ -29,9 +13,11 @@ Encoding.RegisterProvider method. (Parameter 'name')` guru meditation on some pa
   - okay, 10.01.23 -> set italic font for them, but how next? there is no way to differ links to dirs and to files (not counting an `ls` command over link target).
   - https://github.com/atauenis/webone/wiki/Using-with-FTP-servers#notes
 * :heavy_check_mark: Added automatic converting of WebP pictures for Mozilla Gecko 1.x and Firefox 1.0-64.0.
+* :heavy_check_mark: Added stable support for installing Microsoft Internet Explorer 5.0, 5.01 (RTM/SP1/SP2), 5.5 (RTM/SP1/SP2) and 6.0 SP1 using online installers for all (I hope) languages.
 * :clock3: Replace yt.bat/yt.sh with in-proxy C# code. So remove Bash/Batch script and made piping `youtube-dl` -> `ffmpeg` inside WebOne.
   - Need to made configurable.
   - May needs a new `[Converters]` section syntax & parser.
+  - Will add support for shell-less lightweight environments (like Docker).
 * :clock3: Add ability to set multiple custom arguments for converters.
   - May be run via urls like `http://proxyhost:8080/!ytdl?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsSylIVfeRA8&vcodec=mp2&acodec=mp3`?
   - May be new webone.conf sections for such converter definitions.
