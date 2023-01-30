@@ -111,21 +111,23 @@ Because Android OS is based on Linux, it's [possible](https://phantom.sannata.or
 1. Install [Termux](https://f-droid.org/packages/com.termux/).
 1. Install `proot` environment:
    ```
-   $ pkg update && pkg upgrade
-   $ pkg install proot-distro
-   $ proot-distro install ubuntu
-   $ ./startubuntu.sh
-   # apt update && sudo apt upgrade
-   # apt install wget nano mc imagemagick
-   # wget https://github.com/atauenis/webone/releases/download/v0.14.0/webone.0.14.0.linux-arm64.deb
-   # apt install ./webone.0.14.0.linux-arm64.deb
-   # apt install ./webone.0.14.0.linux-arm64.deb
+   pkg update && pkg upgrade
+   pkg install proot-distro
+   proot-distro install ubuntu
+   proot-distro login ubuntu
    ```
-1. Due to `proot` limitations, you may need to run commands twice or manually install apt-based versions of dependencies like `imagemagick`.
-1. Start WebOne:
+1. Install WebOne:
    ```
-   # webone
+   apt update && sudo apt upgrade
+   apt install wget nano mc imagemagick
+   wget https://github.com/atauenis/webone/releases/download/v0.14.0/webone.0.14.0.linux-arm64.deb
+   apt install ./webone.0.14.0.linux-arm64.deb
    ```
+1. Start the proxy server:
+   ```
+   webone
+   ```
+   - To edit configuration, stop the process by Ctrl+C, then run `nano /etc/webone.conf.d/myfile.conf` (the *.conf file name may be any), and restart WebOne.
 
 ## Install on other distributions
 Steps for installing on other distributions are similar to Ubuntu, but it is better to follow Microsoft recommendations: 
