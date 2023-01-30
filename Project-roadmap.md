@@ -6,14 +6,15 @@ This list is for anyone who want to contribute some code or help in debugging. T
 
 ## TODO (v0.15):
 May be split to v0.14.1 & 0.15.0.
-* :heavy_check_mark: Added support for HTTP/2.0 connections to servers.
-  - Requires Windows 10/Srv2019 v1903 at least. On older - falls back to HTTP/1.1.
+* :heavy_check_mark: Added support for HTTP/2 connection to servers (Linux, macOS, Windows 10+ only).
+* :heavy_check_mark: Added support for HTTP/3 connections to servers (disabled by default).
 * :heavy_check_mark: Added support for multiple HTTP/2 connections. This may bump performance, but violates protocol. Configurable via `MultipleHttp2Connections` option.
+* :heavy_check_mark: Added `RemoteHttpVersion` option, which allows select HTTP version (up to HTTP/3) and version policy (exact `=`, at least `>`, not greater than `<`).
+* :heavy_check_mark: Added automatic converting of WebP pictures for Mozilla Gecko 1.x and Firefox 1.0-64.0.
+* :heavy_check_mark: Added stable support for installing Microsoft Internet Explorer 5.0, 5.01 (RTM/SP1/SP2), 5.5 (RTM/SP1/SP2) and 6.0 SP1 using online installers for all (I hope) languages.
 * :heavy_check_mark: :clock3: Support for FTP symbolic links.
   - okay, 10.01.23 -> set italic font for them, but how next? there is no way to differ links to dirs and to files (not counting an `ls` command over link target).
   - https://github.com/atauenis/webone/wiki/Using-with-FTP-servers#notes
-* :heavy_check_mark: Added automatic converting of WebP pictures for Mozilla Gecko 1.x and Firefox 1.0-64.0.
-* :heavy_check_mark: Added stable support for installing Microsoft Internet Explorer 5.0, 5.01 (RTM/SP1/SP2), 5.5 (RTM/SP1/SP2) and 6.0 SP1 using online installers for all (I hope) languages.
 * :clock3: Replace yt.bat/yt.sh with in-proxy C# code. So remove Bash/Batch script and made piping `youtube-dl` -> `ffmpeg` inside WebOne.
   - Need to made configurable.
   - May needs a new `[Converters]` section syntax & parser.
