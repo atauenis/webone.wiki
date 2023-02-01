@@ -6,25 +6,21 @@ This list is for anyone who want to contribute some code or help in debugging. T
 
 ## TODO (v0.15):
 May be split to v0.14.1 & 0.15.0.
-* :heavy_check_mark: Added support for HTTP/2 connection to servers (Linux, macOS, Windows 10+ only).
-* :heavy_check_mark: Added support for HTTP/3 connections to servers (disabled by default).
+* :heavy_check_mark: Added support for HTTP/2 remote connections (Linux, macOS, Windows 10+ only).
+* :heavy_check_mark: Added support for HTTP/3 remote connections (disabled by default).
 * :heavy_check_mark: Added support for multiple HTTP/2 connections. This may bump performance, but violates protocol. Configurable via `MultipleHttp2Connections` option.
 * :heavy_check_mark: Added `RemoteHttpVersion` option, which allows select HTTP version (up to HTTP/3) and version policy (exact `=`, at least `>`, not greater than `<`).
 * :heavy_check_mark: Added automatic converting of WebP pictures for Mozilla Gecko 1.x and Firefox 1.0-64.0.
 * :heavy_check_mark: Added stable support for installing Microsoft Internet Explorer 5.0, 5.01 (RTM/SP1/SP2), 5.5 (RTM/SP1/SP2) and 6.0 SP1 using online installers for all (I hope) languages.
-* :heavy_check_mark: :clock3: Support for FTP symbolic links.
-  - okay, 10.01.23 -> set italic font for them, but how next? there is no way to differ links to dirs and to files (not counting an `ls` command over link target).
-  - https://github.com/atauenis/webone/wiki/Using-with-FTP-servers#notes
-* :clock3: Replace yt.bat/yt.sh with in-proxy C# code. So remove Bash/Batch script and made piping `youtube-dl` -> `ffmpeg` inside WebOne.
-  - Need to made configurable.
-  - May needs a new `[Converters]` section syntax & parser.
-  - Will add support for shell-less lightweight environments (like Docker).
-* :clock3: Add ability to set multiple custom arguments for converters.
-  - May be run via urls like `http://proxyhost:8080/!ytdl?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsSylIVfeRA8&vcodec=mp2&acodec=mp3`?
-  - May be new webone.conf sections for such converter definitions.
+* :heavy_check_mark: Added new online video download support. Use http://localhost:8080/!webvideo/ page to get YouTube videos in preferred codecs.
+  - It is possible to use most of `youtube-dl` and `ffmpeg` options in URL of this page.
+  - Default `youtube-dl` and `ffmpeg` options are stored in `WebVideoOptions` section of configuration file.
+  - This adds support for lightweight environments without script interpreter (like Docker).
+  - 🕒 Set for resolution coming soon.
 * :clock3: Then add Web-GUI for YouTube downloading with convert.
   - Hmm, if NetShow ActiveX control can work with ffmpeg output like HTML5 <video>, it will be nice. :)
   - Support for HTML5 <video> has been tested previously in 2019 via "ViewTube with WebOne support".
+* :heavy_check_mark: Fixed display of FTP symbolic links.
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
 
@@ -38,6 +34,8 @@ Very long list, will be split because implementation will take **a lot** of time
 * FTP: add bookmark support.
 * FTP: add quick preview support for some file types, not only for TXT.
 * FTP: think something about multiline server responses (or reset network buffer on every command somehow).
+* FTP: full support for symbolic links.
+  - probably need to `ls` over link target.
 * Custom error and status page support.
 * :grey_question: Add support for patching HTTP headers: `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
 * :grey_question: Add support for creating variables. So this will be useful to save videos from yt.bat with right `Content-Disposition` header:
