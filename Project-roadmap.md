@@ -16,10 +16,19 @@ May be split to v0.14.1 & 0.15.0.
   - It is possible to use most of `youtube-dl` and `ffmpeg` options in URL of this page.
   - Default `youtube-dl` and `ffmpeg` options are stored in `WebVideoOptions` section of configuration file.
   - This adds support for lightweight environments without script interpreter (like Docker).
-  - 🕒 Set for resolution coming soon.
-* :clock3: Then add Web-GUI for YouTube downloading with convert.
-  - Hmm, if NetShow ActiveX control can work with ffmpeg output like HTML5 <video>, it will be nice. :)
-  - Support for HTML5 <video> has been tested previously in 2019 via "ViewTube with WebOne support".
+* :heavy_check_mark: Added support for viewing YouTube videos via web browser. Currently the support is limited to MSIE 2.0-11.0, but probably other browsers will work via plug-ins. Use http://localhost:8080/!player/ page.
+  - :memo: Update wiki!
+    - Add about codecs, avi/asf/mts recommendation, ogg/webm/swf issues, about required plugins for each tab
+    - Embed=??? plugins, Mplayer2=WMP 6.4+, WinMedia=WMP 8+ (AX), NetShow=WMP 2+ (AX), DynImg=IE 2-6
+    - Raw Windows NT4-XP supports only h263 and MS Video1.
+    - NetShow 2.0 (nscore.exe) + IE3.0 + NT = OK, but codec problems.
+    - NetShow 6.0 (IE5.01) + IE 5.01 + NT = OK, even WMV7 works.
+    - NetShow 12 (Win8.1) + IE 11 + W8.1 = OK, even MPEGTS+H264+MP3 works.
+    - Shockwave Flash 3.0 + Netscape 4.08 / IE 5.01 = OK
+    - DynImg requires format & codec, understandable by MCI/VfW (old Win3.1 media player), not DirectShow/WMP/NS.
+    - AVI playback on Netscape - too.
+    - Read C# code comments for links & useful details.
+  - 🕒Test with WMP NPAPI plugin & Firefox.
 * :heavy_check_mark: Fixed display of FTP symbolic links.
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
