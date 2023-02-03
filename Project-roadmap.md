@@ -29,8 +29,11 @@ May be split to v0.14.1 & 0.15.0.
     - DynImg requires format & codec, understandable by MCI/VfW (old Win3.1 media player), not DirectShow/WMP/NS.
     - AVI playback on Netscape - too.
     - Read C# code comments for links & useful details.
+    - Win32  notes:
+      - Full = master + [ffmpeg win32](https://github.com/sudo-nautilus/FFmpeg-Builds-Win32/releases/tag/latest) + [youtube-dl](https://github.com/ytdl-org/youtube-dl/releases/latest)
   - 🕒Test with WMP NPAPI plugin & Firefox, Opera.
   - 🕒Test with VLC NPAPI plugin.
+* :heavy_check_mark: Updated bundled versions of FFmpeg and Youtube-Dl in Windows builds.
 * :heavy_check_mark: Fixed display of FTP symbolic links.
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
