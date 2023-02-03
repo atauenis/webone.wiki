@@ -17,6 +17,7 @@ May be split to v0.14.1 & 0.15.0.
   - Default `youtube-dl` and `ffmpeg` options are stored in `WebVideoOptions` section of configuration file.
   - This adds support for lightweight environments without script interpreter (like Docker).
 * :heavy_check_mark: Added support for viewing YouTube videos via web browser. Currently the support is limited to MSIE 2.0-11.0, but probably other browsers will work via plug-ins. Use http://localhost:8080/!player/ page.
+  - Or `http://youtube.com/watch?v=ABCDE12345&play=link` with default settings
   - :memo: Update wiki!
     - Add about codecs, avi/asf/mts recommendation, ogg/webm/swf issues, about required plugins for each tab
     - Embed=??? plugins, Mplayer2=WMP 6.4+, WinMedia=WMP 8+ (AX), NetShow=WMP 2+ (AX), DynImg=IE 2-6
@@ -28,7 +29,8 @@ May be split to v0.14.1 & 0.15.0.
     - DynImg requires format & codec, understandable by MCI/VfW (old Win3.1 media player), not DirectShow/WMP/NS.
     - AVI playback on Netscape - too.
     - Read C# code comments for links & useful details.
-  - 🕒Test with WMP NPAPI plugin & Firefox.
+  - 🕒Test with WMP NPAPI plugin & Firefox, Opera.
+  - 🕒Test with VLC NPAPI plugin.
 * :heavy_check_mark: Fixed display of FTP symbolic links.
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
