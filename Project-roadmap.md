@@ -2,12 +2,13 @@ Ideas and plans for future versions.
 
 Implementation status shown here may be outdated. See Git [commit log](https://github.com/atauenis/webone/commits/master) in **master** branch since last tag (stable release) for actual information.
 
-This list is for anyone who want to contribute some code or help in debugging. To ask questions about future features, use [Discussions](https://github.com/atauenis/webone/discussions). Talk is open. If you want to help development, it is great. :+1:
+The list is initially made by main project contributor (@atauenis) as a "To Do" list and note storage. However the project accepts interesting ideas through [GitHub Discussions](https://github.com/atauenis/webone/discussions), and even any code support (via pull requests or [patch discussions](https://github.com/atauenis/webone/discussions/categories/website-patches)). If you want to help development, it is great. :+1:
 
 ## TODO (v0.15):
-:heavy_check_mark:Released. :memo:Update wiki!
+:heavy_check_mark:Released. ~~:memo:Update wiki!~~
 
-⚠️ 06.02.2023 14:10 MSK - cannot upload all binaries, GitHub is under ddos? So will be published some later.
+~~⚠️ 06.02.2023 14:10 MSK - cannot upload all binaries, GitHub is under ddos? So will be published some later.~~
+✔️ 06.02.2023 16:00 MSK - complete.
 
 * :heavy_check_mark: Added support for HTTP/2 remote connections (Linux, macOS, Windows 10+ only).
 * :heavy_check_mark: Added support for HTTP/3 remote connections (disabled by default).
@@ -28,19 +29,34 @@ This list is for anyone who want to contribute some code or help in debugging. T
 
 :information_source: Support for Windows 7/8.1 and 2008 R2/2012 R2 hosts is kept. Probably it will be continued until move to .NET 8.0 LTS in far future.
 
-## TODO (v0.16? / v0.17? / 0.18?):
-Very long list, will be split because implementation will take **a lot** of time.
-* :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
-* :clock3: Probably fix some bugs from Issues tracker. :)
+## TODO (v0.15.1):
+* 🕒 Try yt-dlp instead of youtube-dl.
+* 🕒 Remove yt.bat, yt.sh ("/!webvideo/" page is quite nice now).
+* 🕒 Add youtube-dl/yt-dlp JSON output support.
+  - +Convert "\uXXXX" to code page letters?
+* 🕒 Parse ETA messages from youtube-dl (configure idle hunter for them).
+* ❓ Think about some HTTP/1.1 returning?
+
+## TODO (v0.15.2):
+* ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
+
+## TODO (v0.16):
+* Full or almost full HTTP/1.1 support for clients.
+  - Okay, may be ignoring Proxy-Keep-Alive if there will be troubles. Microsoft-HTTPAPI is not optimized for proxies. :)
 * Windows Update support (may be a `Range` header support need?). Investigate need.
-* Half HTTP/1.1 return mode support.
+* Find why MSN Messenger is not stable over Proxy.
 * FTP: add clickable address-bar (so track directory hierarchy).
 * FTP: add bookmark support.
 * FTP: add quick preview support for some file types, not only for TXT.
 * FTP: think something about multiline server responses (or reset network buffer on every command somehow).
 * FTP: full support for symbolic links.
   - probably need to `ls` over link target.
-* Custom error and status page support.
+* Load most of in-proxy HTML contents from files, not from hardcoded strings.
+
+## TODO (v0.17? / 0.18?):
+Very long list, will be split because implementation will take **a lot** of time.
+* :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
+* :clock3: Probably fix some bugs from Issues tracker. :)
 * :grey_question: Add support for patching HTTP headers: `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
 * :grey_question: Add support for creating variables. So this will be useful to save videos from yt.bat with right `Content-Disposition` header:
   ```INI
