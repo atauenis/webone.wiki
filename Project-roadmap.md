@@ -31,6 +31,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 
 ## TODO (v0.15.1):
 * 🕒 Try yt-dlp instead of youtube-dl.
+  - Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all).
 * 🕒 Remove yt.bat, yt.sh ("/!webvideo/" page is quite nice now).
 * 🕒 Add youtube-dl/yt-dlp JSON output support.
   - +Convert "\uXXXX" to code page letters?
@@ -55,6 +56,8 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 
 ## TODO (v0.17? / 0.18?):
 Very long list, will be split because implementation will take **a lot** of time.
+* Replace HttpListener with TcpListener and own HTTP decodigng code.
+  - Solves [#82](https://github.com/atauenis/webone/issues/82) and opens space for CERN proxy, FTP proxy, etc ([#30](https://github.com/atauenis/webone/issues/30)).
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
 * :grey_question: Add support for patching HTTP headers: `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
