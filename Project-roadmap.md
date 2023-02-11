@@ -30,19 +30,19 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 :information_source: Support for Windows 7/8.1 and 2008 R2/2012 R2 hosts is kept. Probably it will be continued until move to .NET 8.0 LTS in far future.
 
 ## TODO (v0.15.1):
-* 🕒 Try yt-dlp instead of youtube-dl.
-  - Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all).
-* 🕒 Remove yt.bat, yt.sh ("/!webvideo/" page is quite nice now).
-* 🕒 Add youtube-dl/yt-dlp JSON output support.
-  - +Convert "\uXXXX" to code page letters?
-* 🕒 Parse ETA messages from youtube-dl (configure idle hunter for them).
+* ✔️ Fixed `idle process youtube-dl killed` error on long videos.
+* ✔️ Added support to get only video metadata via WebOne+Youtube-DL. Use `dump-json=yes` parameter for download.
+* ✔️ Removed old `yt.bat` and `yt.sh` scripts (`/!webvideo/` and `/!player/` pages are quite nice now).
+* 🕒 Add support for disable FTP client is need.
 * ❓ Think about some HTTP/1.1 returning?
 
 ## TODO (v0.15.2):
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
+* ❓ Use yt-dlp instead of youtube-dl.
+  - 🕒 Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all).
 
 ## TODO (v0.16):
-* Full or almost full HTTP/1.1 support for clients.
+* More HTTP/1.1 support for clients.
   - Okay, may be ignoring Proxy-Keep-Alive if there will be troubles. Microsoft-HTTPAPI is not optimized for proxies. :)
 * Windows Update support (may be a `Range` header support need?). Investigate need.
 * Find why MSN Messenger is not stable over Proxy.
