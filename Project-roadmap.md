@@ -33,8 +33,8 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Fixed `idle process youtube-dl killed` error on long videos.
 * ✔️ Added support to get only video metadata via WebOne+Youtube-DL. Use `dump-json=yes` parameter for download.
 * ✔️ Removed old `yt.bat` and `yt.sh` scripts (`/!webvideo/` and `/!player/` pages are quite nice now).
+* Think about header loss when connecting to WSUS HTTP servers.
 * 🕒 Add support for disable FTP client is need.
-* ❓ Think about some HTTP/1.1 returning?
 
 ## TODO (v0.15.2):
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
@@ -42,9 +42,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - 🕒 Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all).
 
 ## TODO (v0.16):
-* More HTTP/1.1 support for clients.
-  - Okay, may be ignoring Proxy-Keep-Alive if there will be troubles. Microsoft-HTTPAPI is not optimized for proxies. :)
-* Windows Update support (may be a `Range` header support need?). Investigate need.
+* May be 0.15.3?
 * Find why MSN Messenger is not stable over Proxy.
 * FTP: add clickable address-bar (so track directory hierarchy).
 * FTP: add bookmark support.
@@ -54,10 +52,12 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - probably need to `ls` over link target.
 * Load most of in-proxy HTML contents from files, not from hardcoded strings.
 
-## TODO (v0.17? / 0.18?):
+## TODO (v0.xx):
 Very long list, will be split because implementation will take **a lot** of time.
 * Replace HttpListener with TcpListener and own HTTP decodigng code.
   - Solves [#82](https://github.com/atauenis/webone/issues/82) and opens space for CERN proxy, FTP proxy, etc ([#30](https://github.com/atauenis/webone/issues/30)).
+* Add manual decoding of HTTP compression algorithms.
+  - Some servers are returning HTTP content, compressed with non-standard algorithms (gzip, deflate, br). The example is WSUS servers which using xpress (LZ77/LZ77+Huffman) algorithm, not supported by .NET 6/7. May be .NET 8 will support it?
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
 * :grey_question: Add support for patching HTTP headers: `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
