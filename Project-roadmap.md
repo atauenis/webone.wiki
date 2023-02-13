@@ -30,18 +30,18 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 :information_source: Support for Windows 7/8.1 and 2008 R2/2012 R2 hosts is kept. Probably it will be continued until move to .NET 8.0 LTS in far future.
 
 ## TODO (v0.15.1):
+* ✔️ Fixed 80200011, 80244008, 80072f76 errors when using with LegacyUpdate.net or Windows Server Update Services.
+  - By default, the fix of `80244008: Unknown error` is disabled. To allow work of Legacy Update, set `AllowHttpCompression=no` in `[Server]` section of WebOne configuration. The fix may some slow down the proxy, so this is why it's disabled by default.
 * ✔️ Fixed `idle process youtube-dl killed` error on long videos.
-* ✔️ Added support to get only video metadata via WebOne+Youtube-DL. Use `dump-json=yes` parameter for download.
+* ✔️ Added support to get only video metadata via WebOne+Youtube-DL. Use `dump-json=yes` parameter of `/!webvideo/` for download.
 * ✔️ Removed old `yt.bat` and `yt.sh` scripts (`/!webvideo/` and `/!player/` pages are quite nice now).
-* Think about header loss when connecting to WSUS HTTP servers.
-* 🕒 Add support for disable FTP client is need.
 
-## TODO (v0.15.2):
+## TODO (v0.15.2?):
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
 * ❓ Use yt-dlp instead of youtube-dl.
   - 🕒 Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all).
 
-## TODO (v0.16):
+## TODO (v0.16?):
 * May be 0.15.3?
 * Find why MSN Messenger is not stable over Proxy.
 * FTP: add clickable address-bar (so track directory hierarchy).
@@ -51,6 +51,11 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * FTP: full support for symbolic links.
   - probably need to `ls` over link target.
 * Load most of in-proxy HTML contents from files, not from hardcoded strings.
+* Add support to disable FTP.
+
+## TODO (v0.17?):
+* Replace HttpListener with TcpListener and own HTTP decodigng code.
+  - Solves [#82](https://github.com/atauenis/webone/issues/82) and opens space for CERN proxy, FTP proxy, etc ([#30](https://github.com/atauenis/webone/issues/30)).
 
 ## TODO (v0.xx):
 Very long list, will be split because implementation will take **a lot** of time.
