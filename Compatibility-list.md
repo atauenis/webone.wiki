@@ -49,6 +49,7 @@ _**:heavy_check_mark:** **:green_circle:** - working. **:white_check_mark:** - r
 ### Notes:
 - TLS 1.3 connections does not work on Windows 7, 8.1, 10 1507-1809. Currently this is not a problem, as 99,9% of web sites are working over TLS 1.2.
 - HTTP 2.0 (SPDY) connections may not work on Windows 7, 8.1. Currently this is not a problem, as 99,9% of web sites are working over HTTPS 1.1.
+- HTTP 3.0 (QUIC) connections does not work on Windows 7, 8.x, 10.
 - On Windows 7/8.1, 2008R2/2012R2 it is required to have ~2014-2019 year updates installed. Otherwise WebOne can't decode TLS ciphers.
 - \* - There's a workaround for Windows XP and Vista server hosts: [virtual machine with light Linux](https://github.com/atauenis/webone/wiki/Linux-installation#tinycore-linux-build).
 
@@ -136,8 +137,7 @@ Name|URL|Browser|WebOne version|Notes|
 |VKontakte|http://vk.com/login?...|Any|0.12.0|~~Cannot log in, says about unknown error.~~ Not appear now.|
 |VKontakte|http://m.vk.com/login?...|Any|0.12.1|~~Cannot log in, says about unknown error.~~ Not appear now.|
 |VKontakte|http://id.vk.com/auth?...|FF 3.6|0.12.1|Empty page, as login page is generating via new JS.|
-|VKontakte|http://m.vk.com|FF 1.0-3.6|0.10.5|Endless reload if **JS is enabled**.|
-|Google Maps|http://maps.google.com:443|Any|Any|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
+|Google Maps|http://maps.google.com:443|Any|0.9.3|Need this rule to open: `[FixableURL::443] Redirect=%UrlNoPort% Internal=yes`. Otherwise WebOne will try to connect to Google's only available 443rd port w/o SSL.|
 |Google Maps|http://maps.google.com:443|SM 2.53.12|0.12.1|Works great. :+1:|
 |Polygon of ghosts|http://www.phantom.sannata.org|Netscape 4.75|Any|Domain must be listed in [ForceHttps] section or `<META HTTP-EQUIV=REFRESH CONTENT="0; URL=https://www.phantom.sannata.org/">` will cause endless reloading from cache and freeze.|
 |Polygon of ghosts|http://www.phantom.sannata.org|Any|Any|Win7 server must have updates (at least KB2992611).|
@@ -152,6 +152,7 @@ Name|URL|Browser|WebOne version|Notes|
 |CyberForum|http://www.cyberforum.ru/|Any|0.12.0|Can't go through anti-DDoS protection. Server thinks that client is a bot.|
 |Russian Post|http://www.pochta.ru/tracking|SM 2.53.12|0.12.1|All works except parcel tracking.|
 |Reddit|http://reddit.com/|Any|Any|Hint: use http://old.reddit.com/ domain to simplify CSS/JS content for older browsers.|
-|Legacy Update|http://legacyupdate.net/windowsupdate/v6/|IE6 SP2|0.12.2|Founds, but can't download updates. Error Code: 0x80200011 (-2145386479): The server did not return the file size. BITS only transfers static content and requires the HTTP server to return the Content-Length header. The transfer request fails if the URL points to dynamic content.|
+|Legacy Update|http://legacyupdate.net/windowsupdate/v6/|IE6/7/8|0.12.3-0.15.0|Can't find updates. There's `80244008: Unknown error` in LU web page and a `System.IO.InvalidDataException: The archive entry was compressed using an unsupported compression method` "guru meditation" in proxy log. **Solved in v0.15.1**|
+|Legacy Update|http://legacyupdate.net/windowsupdate/v6/|IE6/7/8|0.15.1|Can't find updates. There's `80244008: Unknown error` in LU web page and a `13.02.2023 20:50:52.816+3480039 <Return information page: WebOne: Decompression failed.` in proxy log. **Set `AllowHttpCompression=false` in `[Server]` options in configuration file.**|
+|Legacy Update|http://legacyupdate.net/windowsupdate/v6/|IE6/7/8|0.15.1|Founds, but can't download updates. Error Code: 0x80200011 (-2145386479): The server did not return the file size. BITS only transfers static content and requires the HTTP server to return the Content-Length header. The transfer request fails if the URL points to dynamic content.|
 |Legacy Update|http://content.legacyupdate.net/legacyupdate/LegacyUpdate-1.1.exe|IE6 SP2|0.12.2|Can't download when Kaspersky AV is running on same machine as WebOne (error `499 499. Body 16K of text/html` in log). [More...](https://github.com/kirb/LegacyUpdate/issues/7)|
-|WSUS|https://wsus.g***e.m****y:8530/|XP SP2, WU 3.0|0.12.2|Windows Update / BITS agent have no proper support for HTTP Proxies at all. Doesn't tries to download anything via WebOne.|
