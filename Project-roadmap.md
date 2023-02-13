@@ -32,6 +32,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 ## TODO (v0.15.1):
 * ✔️ Fixed 80200011, 80244008, 80072f76 errors when using with LegacyUpdate.net or Windows Server Update Services.
   - By default, the fix of `80244008: Unknown error` is disabled. To allow work of Legacy Update, set `AllowHttpCompression=no` in `[Server]` section of WebOne configuration. The fix may some slow down the proxy, so this is why it's disabled by default.
+* ✔️ Fixed `text-transform` CSS declarations in Firefox <15.0.
 * ✔️ Fixed `idle process youtube-dl killed` error on long videos.
 * ✔️ Added support to get only video metadata via WebOne+Youtube-DL. Use `dump-json=yes` parameter of `/!webvideo/` for download.
 * ✔️ Removed old `yt.bat` and `yt.sh` scripts (`/!webvideo/` and `/!player/` pages are quite nice now).
