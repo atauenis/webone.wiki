@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.15.0._
+_The article contains information related to WebOne version 0.15.1._
 
 # Common
 ## Location
@@ -44,6 +44,7 @@ The section configures common proxy server settings.
 * **ValidateCertificates** - enable or disable TLS certificate validation. May be useful if the server have incorrect date and time or if you need to browse websites with incorrect certificates. Default: **enable**.
 * **RemoteHttpVersion** - set version of HTTP(S) protocol, used to communicate with web servers. Format of the option is `xY.Z` where `Y.Z` is HTTP version, and `x` is version policy. The policy can be `=` (use only the specified version), `<` (use the version or earlier) or `>` (use the version or newer). Also `auto` value can be used, which meaning use of HTTP/1.x and prefer HTTP/2 on systems with HTTP/2 support (so no Win7/8 support here). Set to `<3.0` or `=3.0` to enable experimental HTTP/3 QUIC support. Default: **auto**.
 * **MultipleHttp2Connections** - make HTTP/2 communication faster by enabling multiple TCP/IP connections to HTTP servers. This violates the protocol, can overload some networks, but speeds up the communication. Default: **disable**.
+* **AllowHttpCompression** - allow or disallow compression of HTTP(S) traffic with remote servers. This is a regular part of HTTP protocol in modern days, but sometimes may cause errors. For troubleshooting, you may disallow the HTTP compression. Default: **yes**.
 * **DefaultHostName** - proxy host's name. It may be either `%HostName%` placeholder (will be set to system host name), a DNS name of the server, a real server IP, or a Microsoft Network computer name. This is used in client autoconfig scripts (PAC/WPAD) and for local mode. If the option is not set over default value, WebOne will use server's IP for autoconfig script and system host name for other things. Default: **`%HostName%`**.
 * **UserAgent** - user-agent string which servers will see on attempts to get something via this proxy. Default: **`%Original% WebOne/%WOVer%`**.
 * **TemporaryDirectory** - folder where WebOne should store temporary files (e.g. used by format converters, etc). It may be set to default system temporary directory by using `%TEMP%` or `$TEMP` mask. Default: **current directory**.
@@ -174,6 +175,8 @@ Set `Enable=yes` to enable video player, downloader and converter. Or set to `En
 ### YouTubeDlApp, FFmpegApp
 Paths to the specified programs. You may use `yt-dlp` instead of `youtube-dl`, and `avconv` instead of `ffmpeg`.
 
+:star: Consider set `yt-dlp` instead of `youtube-dl`. It have no download speed limit and receives frequent updates. But the `yt-dlp` program is not available on some systems like Ubuntu 18.04, Debian 10, 32-bit Windows. For Ubuntu 20.04 it's located in `focal-backports`, and for Debian 11 it's in `bullseye-backports` official repositories.
+
 ### format
 _Youtube-DL parameter._ Resolution of video, which will be obtained by the downloader program. By default it's `best` but can be reduced if your network is slow.
 
@@ -187,7 +190,17 @@ _FFmpeg parameter._ Container for audio&video content, which will be used to ser
 _FFmpeg parameters._ Codecs, used for video (`vcodec`) and audio (`acodec`) in the container file. You may choose any codecs, supported by FFmpeg, or keep default value (`copy` - use YouTube's default codecs).
 
 ### Other Youtube-DL and FFmpeg parameters
-You may specify many other options for these programs, according to their documentation. Also all parameters (except `Enable`, `YouTubeDlApp`, `FFmpegApp`) can be overridden by client when he/she set them in [Retro Online Video Player](https://github.com/atauenis/webone/wiki/YouTube-playback) GUI. Note that errors will be displayed only if the WebOne is started in a Terminal window, and only in it. Some Youtube-DL errors are redirected to HTTP program as HTML (and gets saved to WebOne log), but not all. And any FFmpeg error will produce a 0 byte long file.
+You may specify many other options for these programs, according to their documentation. Also all parameters (except `Enable`, `YouTubeDlApp`, `FFmpegApp`) can be overridden by client when he/she set them in [Retro Online Video Player](https://github.com/atauenis/webone/wiki/YouTube-playback) GUI.
+
+Note that errors will be displayed only if the WebOne is started in a Terminal window, and only in it. Some Youtube-DL errors are redirected to HTTP program as HTML (and gets saved to WebOne log), but not all. And any FFmpeg error will produce a 0 byte long file.
+
+Any warnings and info messages produced by Youtube-DL or FFmpeg are displaying only in Terminal window, and not saving or redirecting anywhere.
+
+**ℹ️ Some help is preserved in WebOne code:**
+* [youtube-dl.txt](https://github.com/atauenis/webone/blob/master/Win32-full/youtube-dl.txt) - Youtube-DL parameters
+* [fformats.txt](https://github.com/atauenis/webone/blob/master/Win32-full/fformats.txt) - containers.
+* [ffencoders.txt](https://github.com/atauenis/webone/blob/master/Win32-full/ffencoders.txt) - audio/video codecs with encoding support.
+* [ffhelp.txt](https://github.com/atauenis/webone/blob/master/Win32-full/ffhelp.txt) - common FFmpeg help.
 
 # Removed sections
 All of them were used in early versions of WebOne. Since v0.10.0 they became obsolete (but support was kept for compatibility purposes), and in v0.11+ their support was removed. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
@@ -269,7 +282,8 @@ To include contents from another configuration file or a directory, add `[Includ
 ***
 
 # Change log:
-* [0.15.0](https://github.com/atauenis/webone/compare/v0.14.0...v0.15.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+[0.15.0](https://github.com/atauenis/webone/compare/v0.14.0...v0.15.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.14.0](https://github.com/atauenis/webone/compare/v0.13.0...v0.14.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.13.0](https://github.com/atauenis/webone/compare/v0.12.3...v0.13.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.12.3](https://github.com/atauenis/webone/compare/v0.12.2...v0.12.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
