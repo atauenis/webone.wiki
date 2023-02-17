@@ -30,6 +30,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 :information_source: Support for Windows 7/8.1 and 2008 R2/2012 R2 hosts is kept. Probably it will be continued until move to .NET 8.0 LTS in far future.
 
 ## TODO (v0.15.1):
+✔️ Released.
 * ✔️ Fixed 80200011, 80244008, 80072f76 errors when using with LegacyUpdate.net or Windows Server Update Services.
   - By default, the fix of `80244008: Unknown error` is disabled. To allow work of Legacy Update, set `AllowHttpCompression=no` in `[Server]` section of WebOne configuration. The fix may some slow down the proxy, so this is why it's disabled by default.
 * ✔️ Fixed `text-transform` CSS declarations in Firefox <15.0.
@@ -37,33 +38,42 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Added support to get only video metadata via WebOne+Youtube-DL. Use `dump-json=yes` parameter of `/!webvideo/` for download.
 * ✔️ Removed old `yt.bat` and `yt.sh` scripts (`/!webvideo/` and `/!player/` pages are quite nice now).
 
-## TODO (v0.15.2?):
-* ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
-* ❓ Use yt-dlp instead of youtube-dl.
-  - 🕒 Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all).
+## TODO (v0.15.2):
+* 🕒 Think about CSS3 fixes for WebKit browsers by analogy with Firefox 3.6/4.0?
+  - They support a lot with `-webkit-` prefix.
+* 🕒 Think about CSS3 fixes for Opera 10.xx/11.xx browsers?
+  - Opera support a lot with `-o-` prefix.
+* 🕒 Windows Update -> LegacyUpdate.net redirect.
+* 🕒 FTP: add clickable address-bar (so track directory hierarchy).
+* 🕒 FTP: use absolute paths instead of relative (for multitab support).
+* 🕒 FTP: add bookmark support.
+* 🕒 FTP: add quick preview support for some file types, not only for TXT.
+  - List in configuration, and see to `Accept` HTTP header.
+* 🕒 FTP: full support for symbolic links.
+  - probably need to `ls` over link target.
+* 🕒 Add support to disable FTP via configuration.
+
+## TODO (v0.15.3?):
+* Replace HttpListener with TcpListener and own HTTP decoding code.
+  - Solves [#82](https://github.com/atauenis/webone/issues/82) and opens space for CERN proxy (FTP, GOPHER, WAIS), HTTPS proxy, etc ([#30](https://github.com/atauenis/webone/issues/30)).
+  - Don't forget about all HTTP compression algorithms: gzip, deflate, br and proprietary xpress (LZ77/LZ77+Huffman), used by WSUS & other Microsoft servers. Or wait for .NET 8 and not include xpress support?
+  - Ideas for code: https://www.codeproject.com/Articles/93301/Implementing-a-Multithreaded-HTTP-HTTPS-Debugging
+* Load most of in-proxy HTML contents from files, not from hardcoded strings.
+* FTP: think something about multiline server responses (or reset network buffer on every command somehow).
 
 ## TODO (v0.16?):
-* May be 0.15.3?
-* Find why MSN Messenger is not stable over Proxy.
-* FTP: add clickable address-bar (so track directory hierarchy).
-* FTP: add bookmark support.
-* FTP: add quick preview support for some file types, not only for TXT.
-* FTP: think something about multiline server responses (or reset network buffer on every command somehow).
-* FTP: full support for symbolic links.
-  - probably need to `ls` over link target.
-* Load most of in-proxy HTML contents from files, not from hardcoded strings.
-* Add support to disable FTP.
-
-## TODO (v0.17?):
-* Replace HttpListener with TcpListener and own HTTP decodigng code.
-  - Solves [#82](https://github.com/atauenis/webone/issues/82) and opens space for CERN proxy, FTP proxy, etc ([#30](https://github.com/atauenis/webone/issues/30)).
+* ❓ Add support for true HTTPS proxying (with TLS -> SSL 2.0 downgrade support instead of plain HTTP mode).
+  - https://www.codeproject.com/Articles/93301/Implementing-a-Multithreaded-HTTP-HTTPS-Debugging
+  - Need to discovery how about SSL 2.0/3.0 support in SslStream of current .NET 6.
+  - Need to discovery how about makecert.exe quivalent on Linux, macOS.
+* ❓ Find why MSN Messenger is not stable over Proxy.
+* ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
+* ❓ Use yt-dlp instead of youtube-dl.
+  - 🕒 Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all)/Ubuntu 18.04.
+* Think about ARM macOS binaries.
 
 ## TODO (v0.xx):
 Very long list, will be split because implementation will take **a lot** of time.
-* Replace HttpListener with TcpListener and own HTTP decodigng code.
-  - Solves [#82](https://github.com/atauenis/webone/issues/82) and opens space for CERN proxy, FTP proxy, etc ([#30](https://github.com/atauenis/webone/issues/30)).
-* Add manual decoding of HTTP compression algorithms.
-  - Some servers are returning HTTP content, compressed with non-standard algorithms (gzip, deflate, br). The example is WSUS servers which using xpress (LZ77/LZ77+Huffman) algorithm, not supported by .NET 6/7. May be .NET 8 will support it?
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
 * :grey_question: Add support for patching HTTP headers: `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
