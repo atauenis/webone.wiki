@@ -17,6 +17,9 @@ Web standards timeline:
 * [[CSS support|Changes-in-CSS]]
 * [[HSTS]]
 
+Troubleshooting guides:
+* [[Troubleshooting language support]]
+
 Developer corner:
 * [[Compatibility list]]
 * [[Project roadmap]]
