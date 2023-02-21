@@ -44,13 +44,11 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * 🕒 Think about CSS3 fixes for Opera 10.xx/11.xx browsers?
   - Opera support a lot with `-o-` prefix.
 * 🕒 Windows Update -> LegacyUpdate.net redirect.
-* 🕒 FTP: add clickable address-bar (so track directory hierarchy).
-* 🕒 FTP: use absolute paths instead of relative (for multitab support).
-* 🕒 FTP: add bookmark support.
-* 🕒 FTP: add quick preview support for some file types, not only for TXT.
-  - List in configuration, and see to `Accept` HTTP header.
-* 🕒 FTP: full support for symbolic links.
-  - probably need to `ls` over link target.
+* ✔️ FTP: add clickable address-bar (so track directory hierarchy).
+* ✔️ FTP: use absolute paths instead of relative (for multitab support).
+* ✔️ FTP: add bookmark support.
+* ✔️ FTP: add quick preview support for some file types, not only for TXT.
+  - `[MimeTypes]` in webone.conf
 * 🕒 Add support to disable FTP via configuration.
 
 ## TODO (v0.15.3?):
@@ -60,6 +58,8 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - Ideas for code: https://www.codeproject.com/Articles/93301/Implementing-a-Multithreaded-HTTP-HTTPS-Debugging
 * Load most of in-proxy HTML contents from files, not from hardcoded strings.
 * FTP: think something about multiline server responses (or reset network buffer on every command somehow).
+* FTP: full support for symbolic links.
+  - probably need to `ls` over link target.
 
 ## TODO (v0.16?):
 * ❓ Add support for true HTTPS proxying (with TLS -> SSL 2.0 downgrade support instead of plain HTTP mode).
