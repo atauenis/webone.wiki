@@ -44,12 +44,16 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * 🕒 Think about CSS3 fixes for Opera 10.xx/11.xx browsers?
   - Opera support a lot with `-o-` prefix.
 * 🕒 Windows Update -> LegacyUpdate.net redirect.
-* ✔️ FTP: add clickable address-bar (so track directory hierarchy).
-* ✔️ FTP: use absolute paths instead of relative (for multitab support).
-* ✔️ FTP: add bookmark support.
-* ✔️ FTP: add quick preview support for some file types, not only for TXT.
-  - `[MimeTypes]` in webone.conf
-* 🕒 Add support to disable FTP via configuration.
+  - ✔️ Added redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
+  - 🕒 Add catching WU Agent HTTP requests.
+* ✔️ Fixed opening of mozdev.org links (like "Add search engine" in Firefox 1.0).
+* ✔️ Added clickable address bar in Web-FTP client.
+* ✔️ Added ability to save link to a FTP directory (opened via WebOne FTP client) in bookmarks.
+* ✔️ Fixed work of Web-FTP client in multi-tab browsers. All links now are absolute, not relative.
+* ✔️ Added correct preview of some files from FTP servers in Web browsers. Not only `.TXT` files are now supported.
+  - Common file types are pre-defined in webone.conf.
+  - Set any file types via `[MimeTypes]` in configuration.
+* ✔️ Add support to disable FTP clinet via `EnableWebFtp` in `[Server]` of configuration file.
 
 ## TODO (v0.15.3?):
 * Replace HttpListener with TcpListener and own HTTP decoding code.
