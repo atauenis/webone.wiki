@@ -46,21 +46,24 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * 🕒 Windows Update -> LegacyUpdate.net redirect.
   - ✔️ Added redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
   - 🕒 Add catching WU Agent HTTP requests.
+    - 📝 Add to Wiki about `proxycfg -p webonehost:8080` (available since WinXP, work in Win2k too).
+    - 📝 Don't work with older Windows Update Agents (v5.4 from 2KSP4 at least).
+* ✔️ Fixed opening of Mozilla and Mozilla Firefox default start page for non-English locales (real http://start.mozilla.org/ is now available only in US English).
+* ✔️ Fixed installing XPI Mozilla add-ons from Forum.Mozilla-Russia.org via single click.
 * ✔️ Fixed opening of mozdev.org links (like "Add search engine" in Firefox 1.0).
 * ✔️ Added clickable address bar in Web-FTP client.
 * ✔️ Added ability to save link to a FTP directory (opened via WebOne FTP client) in bookmarks.
 * ✔️ Fixed work of Web-FTP client in multi-tab browsers. All links now are absolute, not relative.
-* ✔️ Added correct preview of some files from FTP servers in Web browsers. Not only `.TXT` files are now supported.
+* ✔️ Added correct preview of some file types from FTP servers in Web browsers. Not only `.TXT` files are now supported.
   - Common file types are pre-defined in webone.conf.
-  - Set any file types via `[MimeTypes]` in configuration.
-* ✔️ Add support to disable FTP clinet via `EnableWebFtp` in `[Server]` of configuration file.
+  - Set any extra file types via `[MimeTypes]` in configuration.
+* ✔️ Added support to disable built-in FTP client via `EnableWebFtp` option in `[Server]` of configuration file.
 
 ## TODO (v0.15.3?):
 * Replace HttpListener with TcpListener and own HTTP decoding code.
   - Solves [#82](https://github.com/atauenis/webone/issues/82) and opens space for CERN proxy (FTP, GOPHER, WAIS), HTTPS proxy, etc ([#30](https://github.com/atauenis/webone/issues/30)).
   - Don't forget about all HTTP compression algorithms: gzip, deflate, br and proprietary xpress (LZ77/LZ77+Huffman), used by WSUS & other Microsoft servers. Or wait for .NET 8 and not include xpress support?
   - Ideas for code: https://www.codeproject.com/Articles/93301/Implementing-a-Multithreaded-HTTP-HTTPS-Debugging
-* Load most of in-proxy HTML contents from files, not from hardcoded strings.
 * FTP: think something about multiline server responses (or reset network buffer on every command somehow).
 * FTP: full support for symbolic links.
   - probably need to `ls` over link target.
@@ -70,11 +73,15 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - https://www.codeproject.com/Articles/93301/Implementing-a-Multithreaded-HTTP-HTTPS-Debugging
   - Need to discovery how about SSL 2.0/3.0 support in SslStream of current .NET 6.
   - Need to discovery how about makecert.exe quivalent on Linux, macOS.
+* ❓ Load most of in-proxy HTML contents from files, not from hardcoded strings.
 * ❓ Find why MSN Messenger is not stable over Proxy.
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
 * ❓ Use yt-dlp instead of youtube-dl.
   - 🕒 Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all)/Ubuntu 18.04.
-* Think about ARM macOS binaries.
+* ❓ Add SVG converting.
+  - Quick debugging found that somewhy an edit set for `image/svg+xml` isn't enough as WebOne ignores it.
+  - May be need to write a new Edit Set processor?
+* ❓ Think about ARM macOS binaries.
 
 ## TODO (v0.xx):
 Very long list, will be split because implementation will take **a lot** of time.
