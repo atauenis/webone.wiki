@@ -41,8 +41,11 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 ## TODO (v0.15.2):
 * 🕒 Think about CSS3 fixes for WebKit browsers by analogy with Firefox 3.6/4.0?
   - They support a lot with `-webkit-` prefix.
+  - `AppleWebKit/537.36` is Chrome 28+, Safari 6.1+ and iOS 6.0+ Mobile Safari.
+  - Fixes are need for WebKit builds earlier than 537.
 * 🕒 Think about CSS3 fixes for Opera 10.xx/11.xx browsers?
   - Opera support a lot with `-o-` prefix.
+  - Were first (?) browser with prefix-free support.
 * 🕒 Windows Update -> LegacyUpdate.net redirect.
   - ✔️ Added redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
   - 🕒 Add catching WU Agent HTTP requests.
@@ -57,7 +60,10 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Added correct preview of some file types from FTP servers in Web browsers. Not only `.TXT` files are now supported.
   - Common file types are pre-defined in webone.conf.
   - Set any extra file types via `[MimeTypes]` in configuration.
+  - 📝 Add to [Wiki](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers) about this.
 * ✔️ Added support to disable built-in FTP client via `EnableWebFtp` option in `[Server]` of configuration file.
+* ❓ Add support for disable Web Archive requests for particular URLs or errors.
+  - Try to attach a file to VK Messenger (m.vk.com) - an 404 will return and confuse WebOne.
 
 ## TODO (v0.15.3?):
 * Replace HttpListener with TcpListener and own HTTP decoding code.
