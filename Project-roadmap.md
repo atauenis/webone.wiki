@@ -41,16 +41,17 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 ## TODO (v0.15.2):
 * 🕒 Think about CSS3 fixes for WebKit browsers by analogy with Firefox 3.6/4.0?
   - They support a lot with `-webkit-` prefix.
-  - `AppleWebKit/537.36` is Chrome 28+, Safari 6.1+ and iOS 6.0+ Mobile Safari.
+  - `AppleWebKit/537.36` is Chrome 28+, Safari 6.1 and iOS 6.0 Mobile Safari.
   - Fixes are need for WebKit builds earlier than 537.
-* 🕒 Think about CSS3 fixes for Opera 10.xx/11.xx browsers?
+* 🕒 Think about CSS3 fixes for Opera 9.6/10.xx/11.xx/12.00 browsers?
   - Opera support a lot with `-o-` prefix.
-  - Were first (?) browser with prefix-free support.
+  - Opera 12.1 (?) became prefix-free.
 * 🕒 Windows Update -> LegacyUpdate.net redirect.
   - ✔️ Added redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
   - 🕒 Add catching WU Agent HTTP requests.
     - 📝 Add to Wiki about `proxycfg -p webonehost:8080` (available since WinXP, work in Win2k too).
     - 📝 Don't work with older Windows Update Agents (v5.4 from 2KSP4 at least).
+* ✔️ Added correct display of SVG pictures (icons, etc) in Mozilla 1.x, Firefox pre-4.0.
 * ✔️ Fixed opening of Mozilla and Mozilla Firefox default start page for non-English locales (real http://start.mozilla.org/ is now available only in US English).
 * ✔️ Fixed installing XPI Mozilla add-ons from Forum.Mozilla-Russia.org via single click.
 * ✔️ Fixed opening of mozdev.org links (like "Add search engine" in Firefox 1.0).
@@ -75,18 +76,16 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - probably need to `ls` over link target.
 
 ## TODO (v0.16?):
-* ❓ Add support for true HTTPS proxying (with TLS -> SSL 2.0 downgrade support instead of plain HTTP mode).
+* Add support for true HTTPS proxying (with TLS -> SSL 2.0 downgrade support instead of plain HTTP mode).
   - https://www.codeproject.com/Articles/93301/Implementing-a-Multithreaded-HTTP-HTTPS-Debugging
   - Need to discovery how about SSL 2.0/3.0 support in SslStream of current .NET 6.
-  - Need to discovery how about makecert.exe quivalent on Linux, macOS.
+  - Need to discovery how about makecert.exe equivalent on Linux, macOS.
+* Add CERN-compatible Proxy mode (at least for FTP).
 * ❓ Load most of in-proxy HTML contents from files, not from hardcoded strings.
 * ❓ Find why MSN Messenger is not stable over Proxy.
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
 * ❓ Use yt-dlp instead of youtube-dl.
   - 🕒 Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all)/Ubuntu 18.04.
-* ❓ Add SVG converting.
-  - Quick debugging found that somewhy an edit set for `image/svg+xml` isn't enough as WebOne ignores it.
-  - May be need to write a new Edit Set processor?
 * ❓ Think about ARM macOS binaries.
 
 ## TODO (v0.xx):
