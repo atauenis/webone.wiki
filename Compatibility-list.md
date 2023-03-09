@@ -56,7 +56,7 @@ _**:heavy_check_mark:** **:green_circle:** - working. **:white_check_mark:** - r
 # Client software
 
 All browsers that support HTTP Proxy servers can be used with WebOne. Known problems and workarounds are below:
-
+## Browsers
 |Browser|Version|Score|Notes
 |---|---|---|---|
 |MS IE|1.5|Good|No FTP, Gopher; Don't know proxy authentication|
@@ -83,6 +83,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Opera|11.64|Perfect|
 |Opera|12.02|Perfect|
 |Opera|12.18|Usable|User must turn off HSTS after installing Opera because it's not fully disableable|
+|Netscape|2.02|Perfect|Working without problems|
 |Netscape|3.04 Gold|Perfect|Working without problems|
 |Netscape|4.75|Good|Sometimes loses connection (may be a VM or firewall bug)|
 |Mozilla|0.9.9|Perfect||
@@ -111,18 +112,32 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Netfront|3.5|Perfect|[:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77)|
 |WinMosaic|0.6|Bad|Don't support proxies|
 |Highwire|?|Some|Work only in local mode. [:link:](https://www.atari-forum.com/viewtopic.php?p=412752&hilit=WebOne#p412752) |
+|IBM WebExplorer|1.01|Good|No FTP, Gopher; Set proxy options in [such way](https://user-images.githubusercontent.com/4800266/224027181-a07dfb99-2563-494f-9b0d-5b3e4ad59145.png); Set ISO code pages in WebOne configuration for localized content (e.g. `iso-8859-5` for Cyrillic).|
+
+The list does not include well-known limitations of browsers, related to their rendering engines.
+
+## HTTP Applications
+|App|Version|Score|Notes
+|---|---|---|---|
+|MS IE Setup|4.01 SP2|Bad|`ie4setup.exe` can't access download mirrors as them are FTP or dead|
+|MS IE Setup|5.0|Good|`ie5setup.exe` can download and install IE|
+|MS IE Setup|5.01 SP2|Good|`ie5setup.exe` can download and install IE|
+|MS IE Setup|5.5 SP2|Good|`ie5setup.exe` can download and install IE|
+|MS IE Setup|6.0 SP1|Good|`ie6setup.exe` can download and install IE|
 |Windows Messenger|4.0|Some|Sometimes work over HTTP gateway to Escargot|
 |Pocket MSN|5.0|Bad|Have no support for HTTP gateways?|
-|Windows Media Player|6-11|Good|Works over WebOne (even Media Guide & Radio Tuner), except WMP auto-update|
-|Pocket Windows Media Player|10|Perfect||
 |Windows Update Client|5.4.3790|Bad|Cannot work over proxies|
 |Windows Update Client|7.4.7600|Bad|Cannot work over proxies|
-|Windows Update Client|7.6.7600|Bad|Finds updates, but can't download (0x80200011, see note below)|
-|MS IE Setup|6.0 SP1|Some|`ie6setup.exe` can download and install IE6 on some language versions (ok: RUS, ENG; broken: POL)|
+|Windows Update Client|7.6.7600|~~Bad~~|~~Finds updates, but can't download (0x80200011, see note below)~~|
+|Windows Update Client|7.6.7600|Good|Can update OS via LegacyUpdate.net after run `proxycfg -p 192.168.xxx.yyy` & reboot.|
 |Macstodon|0.2.1|Perfect| [:link:](https://mas.to/@smallsco@oldbytes.space/109333357417529891); See [Macstodon readme](https://github.com/smallsco/macstodon) for notes |
 |Mastodon 3.11 for Workgroups|?|Perfect| [:link:](https://github.com/meyskens/mastodon-for-workgroups); probably Macstodon notes also applicable here |
 
-The list does not include well-known limitations of browsers, related to their rendering engines.
+## HTML Applications
+|App|Version|Score|Notes
+|---|---|---|---|
+|Windows Media Player|6-11|Good|Works over WebOne (even Media Guide & Radio Tuner), except WMP auto-update|
+|Pocket Windows Media Player|10|Perfect||
 
 
 # Website compatibility
