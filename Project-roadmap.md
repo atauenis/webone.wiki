@@ -39,19 +39,8 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Removed old `yt.bat` and `yt.sh` scripts (`/!webvideo/` and `/!player/` pages are quite nice now).
 
 ## TODO (v0.15.2):
-* 🕒 Think about CSS3 fixes for WebKit browsers by analogy with Firefox 3.6/4.0?
-  - They support a lot with `-webkit-` prefix.
-  - `AppleWebKit/537.36` is Chrome 28+, Safari 6.1 and iOS 6.0 Mobile Safari.
-  - Fixes are need for WebKit builds earlier than 537.
-* 🕒 Think about CSS3 fixes for Opera 9.6/10.xx/11.xx/12.00 browsers?
-  - Opera support a lot with `-o-` prefix.
-  - Opera 12.1 (?) became prefix-free.
-* 🕒 Windows Update -> LegacyUpdate.net redirect.
-  - ✔️ Added redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
-  - 🕒 Add catching WU Agent HTTP requests.
-    - 📝 Add to Wiki about `proxycfg -p webonehost:8080` (available since WinXP, work in Win2k too).
-    - 📝 Don't work with older Windows Update Agents (v5.4 from 2KSP4 at least).
-* ✔️ Added correct display of SVG pictures (icons, etc) in Mozilla 1.x, Firefox pre-4.0.
+* ✔️ Added converting of SVG pictures for Mozilla 1.x, Firefox <4.0, MSIE <9, Opera <10.0.
+* ✔️ Added converting of WebP pictures for Opera <11.5, MS Internet Explorer.
 * ✔️ Fixed opening of Mozilla and Mozilla Firefox default start page for non-English locales (real http://start.mozilla.org/ is now available only in US English).
 * ✔️ Fixed installing XPI Mozilla add-ons from Forum.Mozilla-Russia.org via single click.
 * ✔️ Fixed opening of mozdev.org links (like "Add search engine" in Firefox 1.0).
@@ -64,10 +53,27 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - Set any extra file types via `[MimeTypes]` in configuration.
   - 📝 Add to [Wiki](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers) about this.
 * ✔️ Added support to disable built-in FTP client via `EnableWebFtp` option in `[Server]` of configuration file.
+* ✔️ Improved stability of systemd service on Linux.
+  - Thanks to @way5!
+* ✔️ Fixed loading of custom configuration files from custom directories.
+  - Thanks to @way5!
+* ✔️ Added support to load configuration from `/Library/Application Support/WebOne/webone.conf` (and `~/Library/Application Support/WebOne/webone.conf`) on macOS.
 * 🕒 Add support for disable Web Archive requests for particular URLs or errors.
-  - Try to attach a file to VK Messenger (m.vk.com) - an 404 will return and confuse WebOne.
+  - Try to attach a file to VK Messenger (m.vk.com) - an 404 will return and confuse WebOne. But 404 is not a true error here, it's by design of VKontakte and means "successful upload".
 
 ## TODO (v0.15.3?):
+* ❓ Windows Update -> LegacyUpdate.net redirect.
+  - Add~~ed~~ redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
+  - Add catching WU Agent HTTP requests.
+    - 📝 Add to Wiki about `proxycfg -p webonehost:8080` (available since WinXP, work in Win2k too).
+    - 📝 Don't work with older Windows Update Agents (v5.4 from 2KSP4 at least).
+* Think about CSS3 fixes for WebKit browsers by analogy with Firefox 3.6/4.0?
+  - They support a lot with `-webkit-` prefix.
+  - `AppleWebKit/537.36` is Chrome 28+, Safari 6.1 and iOS 6.0 Mobile Safari.
+  - Fixes are need for WebKit builds earlier than 537.
+* Think about CSS3 fixes for Opera 9.6/10.xx/11.xx/12.00 browsers?
+  - Opera support a lot with `-o-` prefix.
+  - Opera 12.1 (?) became prefix-free.
 * FTP: think something about multiline server responses (or reset network buffer on every command somehow).
 * FTP: full support for symbolic links.
   - probably need to `ls` over link target.
