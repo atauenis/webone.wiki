@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.15.1._
+_The article contains information related to WebOne version 0.15.2._
 
 # Common
 ## Location
@@ -32,7 +32,7 @@ Default pre-installed configuration file is containing optimal settings for most
 The section configures common proxy server settings.
 
 * **Port** - TCP port where the server should be run. Default: **80**. Port can be overriden by starting server as `webone PORT` or `webone PORT CONFIGFILE`.
-* **OutputEncoding** - encoding (code page) of output content. WebOne can convert text-based content from source encoding to any set in this parameter. This may allow browsing non-English sites on MS-DOS/Unix machines or via non-Unicode-aware browser. Here you may set any code page number, `Windows` (to auto-detect `ANSI` code page for server's locale), `DOS` (to auto-detect `OEM` code page), `EBCDIC` (to auto-detect `IBM` code page) or `Mac` (to auto-detect `Apple` code page for server's locale). Or to do not touch the code page set it to `AsIs`. Default: **AsIs**.
+* **OutputEncoding** - encoding (code page) of output content. WebOne can convert text-based content from source encoding to any set in this parameter. This may allow browsing non-English sites on MS-DOS/Unix machines or via non-Unicode-aware browser. Here you may set any code page number, `Windows` (to auto-detect `ANSI` code page for server's locale), `DOS` (to auto-detect `OEM` code page), `EBCDIC` (to auto-detect `IBM` code page) or `Mac` (to auto-detect `Apple` code page for server's locale). Or to do not touch the code page set it to `AsIs`. Default: **AsIs**. [FAQ](https://github.com/atauenis/webone/wiki/Troubleshooting-language-support).
 * **Authenticate** - HTTP Proxy authentication credentials. See [below](https://github.com/atauenis/webone/wiki/Configuration-file/#authenticate-options) for details. Default: **empty** (no authentication).
 * **HideClientErrors** - hide any client's errors in WebOne log. If browser rejects packages from proxy (if user has clicked "Stop" button, closed the tab, the browser doesn't like format of the file, etc) WebOne begins to be sad. Because empty tears are not need to be logged, they may be ignored by this parameter. Default: **no** (errors will be shown).
 * **SearchInArchive** - allow searching of archived copies of unavailable content via Internet Archive [[Wayback Machine]]. Default: **no**.
@@ -53,6 +53,7 @@ The section configures common proxy server settings.
 * **DisplayStatusPage** - configures content of proxy server status page (http://localhost:port/). It can be a `short` status page, `full` (with some debug information), or the page should `no` have content (to disable the status page). Default: **full**.
 * **UpperProxy** - another upper proxy server (if any) or `no` to don't use any upper proxies. If value is not set, system-wide proxy settings will be used. Default: **use system proxy settings**.
 * **PageStyleHtml** - style of internal pages (HTML 3.2, not CSS). This allows set custom colors for internal pages (text/bgcolor/link/vlink/alink="#RRGGBB") even in browsers without CSS support. Default: **empty**.
+* **EnableWebFtp** - enable built-in [FTP client](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers). Default: **enable**.
 
 ## [HostNames] list
 List of alternate server host names. If WebOne is running on a public VPS, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`. By default, this list contains only `DefaultHostName`, all local IPs, `127.0.0.1`, `[::1]` and `localhost`.
@@ -196,11 +197,19 @@ Note that errors will be displayed only if the WebOne is started in a Terminal w
 
 Any warnings and info messages produced by Youtube-DL or FFmpeg are displaying only in Terminal window, and not saving or redirecting anywhere.
 
-**ℹ️ Some help is preserved in WebOne code:**
+**ℹ️ Short set of cheat sheets below:**
 * [youtube-dl.txt](https://github.com/atauenis/webone/blob/master/Win32-full/youtube-dl.txt) - Youtube-DL parameters
 * [fformats.txt](https://github.com/atauenis/webone/blob/master/Win32-full/fformats.txt) - containers.
 * [ffencoders.txt](https://github.com/atauenis/webone/blob/master/Win32-full/ffencoders.txt) - audio/video codecs with encoding support.
 * [ffhelp.txt](https://github.com/atauenis/webone/blob/master/Win32-full/ffhelp.txt) - common FFmpeg help.
+
+# Web-FTP client
+Some options of [built-in FTP client](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers) can be configured. How to disable or re-enable it, see [above](https://github.com/atauenis/webone/wiki/Configuration-file/#server-options).
+
+### [MimeTypes] list
+Some files from FTP servers can be previewed in browser instead of full download. To use such feature, there must be a MIME Content-Type associated with file extension. And if the browser knows the specified Content-Type, it will display the file in window. The example is TXT, HTML files, JPG/PNG graphics. And in MS Internet Explorer also MS Office documents.
+
+The list items are stored in `extension=content/type` format. E.g. `htm=text/html`, `txt=text/plain` or `doc=application/msword`.
 
 # Removed sections
 All of them were used in early versions of WebOne. Since v0.10.0 they became obsolete (but support was kept for compatibility purposes), and in v0.11+ their support was removed. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
@@ -282,7 +291,7 @@ To include contents from another configuration file or a directory, add `[Includ
 ***
 
 # Change log:
-* [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.15.2](https://github.com/atauenis/webone/compare/v0.15.1...v0.15.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 [0.15.0](https://github.com/atauenis/webone/compare/v0.14.0...v0.15.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.14.0](https://github.com/atauenis/webone/compare/v0.13.0...v0.14.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.13.0](https://github.com/atauenis/webone/compare/v0.12.3...v0.13.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
