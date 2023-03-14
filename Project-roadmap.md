@@ -45,6 +45,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Fixed installing XPI Mozilla add-ons from Forum.Mozilla-Russia.org via single click.
 * ✔️ Fixed opening of mozdev.org links (like "Add search engine" in Firefox 1.0).
 * ✔️ Fixed correct character encoding for Netscape 1-3 on OS/2 Warp.
+* ✔️ Fixed incorrect lookup to Internet Archive on attempts to upload a photo via VK Messenger (m.vk.com).
 * ✔️ Added clickable address bar in Web-FTP client.
 * ✔️ Added ability to save link to a FTP directory (opened via WebOne FTP client) in bookmarks.
 * ✔️ Fixed work of Web-FTP client in multi-tab browsers. All links now are absolute, not relative.
@@ -58,8 +59,6 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Fixed loading of custom configuration files from custom directories.
   - Thanks to @way5!
 * ✔️ Added support to load configuration from `/Library/Application Support/WebOne/webone.conf` (and `~/Library/Application Support/WebOne/webone.conf`) on macOS.
-* 🕒 Add support for disable Web Archive requests for particular URLs or errors.
-  - Try to attach a file to VK Messenger (m.vk.com) - an 404 will return and confuse WebOne. But 404 is not a true error here, it's by design of VKontakte and means "successful upload".
 
 ## TODO (v0.15.3?):
 * ❓ Windows Update -> LegacyUpdate.net redirect.
