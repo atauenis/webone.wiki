@@ -39,6 +39,8 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Removed old `yt.bat` and `yt.sh` scripts (`/!webvideo/` and `/!player/` pages are quite nice now).
 
 ## TODO (v0.15.2):
+:heavy_check_mark:Released. :memo:Update wiki!
+
 * ✔️ Added converting of SVG pictures for Mozilla 1.x, Firefox <4.0, MSIE <9, Opera <10.0.
 * ✔️ Added converting of WebP pictures for Opera <11.5, MS Internet Explorer.
 * ✔️ Fixed opening of Mozilla and Mozilla Firefox default start page for non-English locales (real http://start.mozilla.org/ is now available only in US English).
