@@ -7,7 +7,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 ## TODO (v0.15):
 :heavy_check_mark:Released. ~~:memo:Update wiki!~~
 
-~~⚠️ 06.02.2023 14:10 MSK - cannot upload all binaries, GitHub is under ddos? So will be published some later.~~
+~~⚠️ 06.02.2023 14:10 MSK - cannot upload all binaries, GitHub is under DDoS? So will be published some later.~~
 ✔️ 06.02.2023 16:00 MSK - complete.
 
 * :heavy_check_mark: Added support for HTTP/2 remote connections (Linux, macOS, Windows 10+ only).
@@ -39,7 +39,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Removed old `yt.bat` and `yt.sh` scripts (`/!webvideo/` and `/!player/` pages are quite nice now).
 
 ## TODO (v0.15.2):
-:heavy_check_mark:Released. :memo:Update wiki!
+:heavy_check_mark:Released. ~~:memo:Update wiki!~~
 
 * ✔️ Added converting of SVG pictures for Mozilla 1.x, Firefox <4.0, MSIE <9, Opera <10.0.
 * ✔️ Added converting of WebP pictures for Opera <11.5, MS Internet Explorer.
@@ -54,7 +54,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Added correct preview of some file types from FTP servers in Web browsers. Not only `.TXT` files are now supported.
   - Common file types are pre-defined in webone.conf.
   - Set any extra file types via `[MimeTypes]` in configuration.
-  - 📝 Add to [Wiki](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers) about this.
+  - ✔️📝 Add to [Wiki](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers) about this.
 * ✔️ Added support to disable built-in FTP client via `EnableWebFtp` option in `[Server]` of configuration file.
 * ✔️ Improved stability of systemd service on Linux.
   - Thanks to @way5!
@@ -62,7 +62,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - Thanks to @way5!
 * ✔️ Added support to load configuration from `/Library/Application Support/WebOne/webone.conf` (and `~/Library/Application Support/WebOne/webone.conf`) on macOS.
 
-## TODO (v0.15.3?):
+## TODO (v0.15.3):
 * ❓ Windows Update -> LegacyUpdate.net redirect.
   - Add~~ed~~ redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
   - Add catching WU Agent HTTP requests.
@@ -70,14 +70,14 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
     - 📝 Don't work with older Windows Update Agents (v5.4 from 2KSP4 at least).
 * Think about CSS3 fixes for WebKit browsers by analogy with Firefox 3.6/4.0?
   - They support a lot with `-webkit-` prefix.
-  - `AppleWebKit/537.36` is Chrome 28+, Safari 6.1 and iOS 6.0 Mobile Safari.
+  - `AppleWebKit/537.36` is Chrome 28+, Android 5.0+ WebView, nearly Safari 6.1 and iOS 6.0 Mobile Safari.
   - Fixes are need for WebKit builds earlier than 537.
 * Think about CSS3 fixes for Opera 9.6/10.xx/11.xx/12.00 browsers?
   - Opera support a lot with `-o-` prefix.
   - Opera 12.1 (?) became prefix-free.
 * FTP: think something about multiline server responses (or reset network buffer on every command somehow).
-* FTP: full support for symbolic links.
-  - probably need to `ls` over link target.
+* Add support for setting ISO code page depending on system locale.
+* May be some support for auto-detecting code pages depending on locale set by webone.conf, not only by system settings.
 
 ## TODO (v0.16):
 * **[0.16 Alpha]** Replace HttpListener with TcpListener and own HTTP decoding code.
@@ -89,38 +89,18 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * **[0.16 Beta]** Add support for true HTTPS proxying (with TLS -> SSL 2.0 downgrade support instead of plain HTTP mode).
   - Need to discovery how about SSL 2.0/3.0 support in SslStream of current .NET 6.
   - Need to discovery how about makecert.exe equivalent on Linux, macOS.
-* ❓ Load most of in-proxy HTML contents from files, not from hardcoded strings.
+* **[0.16.0]** Load most of in-proxy HTML contents from files, not from hardcoded strings.
 * ❓ Find why MSN Messenger is not stable over Proxy.
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
 * ❓ Use yt-dlp instead of youtube-dl.
-  - 🕒 Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all)/Ubuntu 18.04.
+  - 🕒 Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all)/[Ubuntu 18.04](https://packages.ubuntu.com/search?keywords=yt-dlp&searchon=names&suite=all&section=all).
 * ❓ Think about ARM macOS binaries.
 
 ## TODO (v0.xx):
-Very long list, will be split because implementation will take **a lot** of time.
 * :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
 * :clock3: Probably fix some bugs from Issues tracker. :)
-* :grey_question: Add support for patching HTTP headers: `Request.Cookie.Replace="Tchaikovsky","Rammstein"` & `Response.Set-Cookie.Replace="classic","rock"`?
-* :grey_question: Add support for creating variables. So this will be useful to save videos from yt.bat with right `Content-Disposition` header:
-  ```INI
-  [Edit:^(http://www\.|http://)youtube.com/watch?v=(.*)]
-  AddConvert=yt.bat
-  Response.Content-Type=video/MP2T
-  Response.Content-Disposition=attachment; filename="%URL.$2%.M2TS"
-* :grey_question: AdBlock Plus rule import support (https://github.com/atauenis/webone/issues/34)
-* Allow some scripting in Edit Sets.
-* Rewrite dump save code to store both original request/response and real. Probably list of applied edit sets should be too in dump.
-  - May be made equal to `?operation.RequestHeaders` && `?new StreamReader(operation.RequestStream).ReadToEnd()` in VS interpretation prompt on debug time. But it will be better if dump will show difference between sent and unpatched headers.
-* Some web-GUI for configuring? At least for Web Archive options (or not only).
-* Docker package? If I'll be success in testing it on Linux test machine.
-  - 01 Jan 23 - not successful. But way5 made great package, may need to refer it in README.
 * Add HTML/CSS cleanup support for simplifying pages for very slow PCs (or with small RAM).
-* :grey_question: Add new easier syntax for setting headers:
-  ```INI
-  [Edit:http://example.com]
-  Request.upgrade-insecure-requests=1
-  Response.Access-Control-Allow-Origin=http://%UrlDomain%
-  ```
+* HTTP cache.
 
 ## TODO (v??.??):
 * Docker package
@@ -128,5 +108,6 @@ Very long list, will be split because implementation will take **a lot** of time
 * GUI?
 * macOS package
 * Android version
+* Cache
 * Other protocol support: POP3, SMTP, IMAP, FTP, GOPHER, MSN, ICQ, etc (fantasies :) )
 * Alternative HTTP server code which will support connecting clients w/o `Host:` header and proxy support. See WebOne 0.1-0.8 code for ideas?
