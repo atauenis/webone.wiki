@@ -2,7 +2,7 @@ Ideas and plans for future versions.
 
 Implementation status shown here may be outdated. See Git [commit log](https://github.com/atauenis/webone/commits/master) in **master** branch since last tag (stable release) for actual information.
 
-The list is initially made by main project contributor (@atauenis) as a "To Do" list and note storage. However the project accepts interesting ideas through [GitHub Discussions](https://github.com/atauenis/webone/discussions), and even any code support (via pull requests or [patch discussions](https://github.com/atauenis/webone/discussions/categories/website-patches)). If you want to help development, it is great. :+1:
+The list is initially made by main project contributor (@atauenis) as a "To Do" list and note storage. However the project accepts interesting ideas through [GitHub Discussions](https://github.com/atauenis/webone/discussions), and even any code support (via [pull requests](https://github.com/atauenis/webone/pulls) or [patch discussions](https://github.com/atauenis/webone/discussions/categories/website-patches)). If you want to help development, it is great. :+1:
 
 ## TODO (v0.15):
 :heavy_check_mark:Released. ~~:memo:Update wiki!~~
@@ -63,11 +63,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Added support to load configuration from `/Library/Application Support/WebOne/webone.conf` (and `~/Library/Application Support/WebOne/webone.conf`) on macOS.
 
 ## TODO (v0.15.3):
-* ❓ Windows Update -> LegacyUpdate.net redirect.
-  - Add~~ed~~ redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
-  - Add catching WU Agent HTTP requests.
-    - 📝 Add to Wiki about `proxycfg -p webonehost:8080` (available since WinXP, work in Win2k too).
-    - 📝 Don't work with older Windows Update Agents (v5.4 from 2KSP4 at least).
+* ✔️ Fixed crash on some non-interactive Linux terminals.
 * Think about CSS3 fixes for WebKit browsers by analogy with Firefox 3.6/4.0?
   - They support a lot with `-webkit-` prefix.
   - `AppleWebKit/537.36` is Chrome 28+, Android 5.0+ WebView, nearly Safari 6.1 and iOS 6.0 Mobile Safari.
@@ -77,7 +73,6 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - Opera 12.1 (?) became prefix-free.
 * FTP: think something about multiline server responses (or reset network buffer on every command somehow).
 * Add support for setting ISO code page depending on system locale.
-* May be some support for auto-detecting code pages depending on locale set by webone.conf, not only by system settings.
 
 ## TODO (v0.16):
 * **[0.16 Alpha]** Replace HttpListener with TcpListener and own HTTP decoding code.
@@ -89,25 +84,30 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * **[0.16 Beta]** Add support for true HTTPS proxying (with TLS -> SSL 2.0 downgrade support instead of plain HTTP mode).
   - Need to discovery how about SSL 2.0/3.0 support in SslStream of current .NET 6.
   - Need to discovery how about makecert.exe equivalent on Linux, macOS.
-* **[0.16.0]** Load most of in-proxy HTML contents from files, not from hardcoded strings.
+  - Will be a-la https://github.com/wheever/ProxHTTPSProxyMII & https://bitbucket.org/ValdikSS/oldssl-proxy
+* **[0.16.0]** ❓ Load most of in-proxy HTML contents from files, not from hardcoded strings.
+* **[0.16.0]** Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
+* **[0.16.0]** Add setting code page locales by webone.conf or even by User-Agent string.
 * ❓ Find why MSN Messenger is not stable over Proxy.
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
 * ❓ Use yt-dlp instead of youtube-dl.
   - 🕒 Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all)/[Ubuntu 18.04](https://packages.ubuntu.com/search?keywords=yt-dlp&searchon=names&suite=all&section=all).
 * ❓ Think about ARM macOS binaries.
+* ❓ Windows Update -> LegacyUpdate.net redirect.
+  - Add~~ed~~ redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
+  - Add catching WU Agent HTTP requests.
+    - 📝 Add to Wiki about `proxycfg -p webonehost:8080` (available since WinXP, work in Win2k too).
+    - 📝 Don't work with older Windows Update Agents (v5.4 from 2KSP4 at least).
 
-## TODO (v0.xx):
-* :grey_question: Add `Access-Control-Allow-Origin` everywhere it is need by browsers from 2010s (to completely bypass CORS).
+## TODO (all):
 * :clock3: Probably fix some bugs from Issues tracker. :)
-* Add HTML/CSS cleanup support for simplifying pages for very slow PCs (or with small RAM).
-* HTTP cache.
 
 ## TODO (v??.??):
-* Docker package
-* HTTPS/TLS proxy mode a-la https://github.com/wheever/ProxHTTPSProxyMII & https://bitbucket.org/ValdikSS/oldssl-proxy
-* GUI?
-* macOS package
-* Android version
+* Bypass CORS for modern browsers
+  - Via `Access-Control-Allow-Origin`?
+* HTML/CSS cleanup for slow clients
 * Cache
+* macOS package
+* GUI
+* Android version
 * Other protocol support: POP3, SMTP, IMAP, FTP, GOPHER, MSN, ICQ, etc (fantasies :) )
-* Alternative HTTP server code which will support connecting clients w/o `Host:` header and proxy support. See WebOne 0.1-0.8 code for ideas?
