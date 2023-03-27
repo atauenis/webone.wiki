@@ -92,14 +92,16 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Firefox|1.5|Perfect||
 |Firefox|2.0.0.20|Perfect||
 |Firefox|3.0.18|Perfect||
-|Firefox|3.6.0-yandex|Perfect||
+|Firefox|3.6.0-yandex|Good|Not all works in Yandex.Bar|
 |Firefox|3.6.28|Perfect|~Can play videos via VLC + Viewtube-Webone userscript~|
 |Firefox CE|3.6.28 20171107|Perfect||
-|Classilla|9.3.4|Perfect|[Supports](https://old.reddit.com/r/VintageApple/comments/wzbz0j/the_power_of_webone_http_proxy_fills_you_with/im1y33l/?context=3) HTTPS links opening via proxy.|
+|Firefox|4.0.1|Perfect||
+|Classilla|9.3.4|Perfect|[Supports](https://old.reddit.com/r/VintageApple/comments/wzbz0j/the_power_of_webone_http_proxy_fills_you_with/im1y33l/?context=3) HTTPS links opening via proxy|
 |K-Meleon|75.1|Perfect|Most of sites are opening & working, except some CORS banning|
 |SeaMonkey|2.53.12|Perfect|Almost no problems on sites, except some CORS banning|
 |Galeon|1.2.0|Perfect||
 |Splashtop Browser|0.2.360|Perfect|Firefox 3.0.4 stripped clone in ASUS Express Gate|
+|Safari|5.1.5|Good|Sometimes crashes on Windows XP, but working perfectly|
 |Google Chrome|79|Tested|~Can play videos via HTML5 + Viewtube-Webone userscript~|
 |Android Browser|2.3.5|Good|Acid3 95/100 without proxy, 93/100 through proxy|
 |Android OS|2.3.5|Good|If proxy is password-protected, first enter login&password in Internet app, then all software will work over WebOne|
