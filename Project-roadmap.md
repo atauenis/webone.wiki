@@ -65,10 +65,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 ## TODO (v0.15.3):
 * ✔️ Fixed crash on some non-interactive Linux terminals.
 * ✔️ Fixed work with multi-line FTP responses. The Web-FTP client is now working with most of known servers.
-* Think about CSS3 fixes for WebKit browsers by analogy with Firefox 3.6/4.0?
-  - They support a lot with `-webkit-` prefix.
-  - `AppleWebKit/537.36` is Chrome 28+, Android 5.0+ WebView, nearly Safari 6.1 and iOS 6.0 Mobile Safari.
-  - Fixes are need for WebKit builds earlier than 537.
+* ✔️ Added CSS patches for old WebKit browsers like Safari <6, Chrome <28, Android <5, iOS <6 (WebKit 536 and earlier).
 * Think about CSS3 fixes for Opera 9.6/10.xx/11.xx/12.00 browsers?
   - Opera support a lot with `-o-` prefix.
   - Opera 12.1 (?) became prefix-free.
@@ -80,7 +77,6 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - Solves [#82](https://github.com/atauenis/webone/issues/82) and opens space for CERN proxy (FTP, GOPHER, WAIS), HTTPS proxy, etc ([#30](https://github.com/atauenis/webone/issues/30)).
   - Don't forget about all HTTP compression algorithms: gzip, deflate, br and proprietary xpress (LZ77/LZ77+Huffman), used by WSUS & other Microsoft servers. Or wait for .NET 8 and not include xpress support?
   - Don't forget about keep-alive.
-* **[0.16 Alpha]** Expand Edit Set work to internal pages too.
 * **[0.16 Alpha]** Add CERN-compatible Proxy mode (at least for FTP).
 * **[0.16 Beta]** Add support for true HTTPS proxying (with TLS 1.3 -> SSL 2.0 downgrade support instead of plain HTTP mode).
   - Need to discovery how about SSL 2.0/3.0 support in SslStream of current .NET 6.
@@ -89,7 +85,8 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * **[0.16.0]** Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
 * **[0.16.0]** Add setting code page locales by webone.conf or even by User-Agent string.
 * **[0.16 Alpha]** Add building of ARM macOS binaries.
-* **[0.16 Beta]** ❓ Rename `osx-x64` to `mac-x64`, `osx-arm64` to `mac-arm64`.
+* **[0.16 Beta]** ❓ Rename `osx-x64` to `mac-x64`, `osx-arm64` to `mac-m`.
+* ❓ Expand Edit Set work to internal pages too.
 * ❓ Find why MSN Messenger is not stable over Proxy.
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
 * ❓ Use yt-dlp instead of youtube-dl.
