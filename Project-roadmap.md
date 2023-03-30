@@ -66,10 +66,12 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Fixed crash on some non-interactive Linux terminals.
 * ✔️ Fixed work with multi-line FTP responses. The Web-FTP client is now working with most of known servers.
 * ✔️ Added CSS patches for old WebKit browsers like Safari <6, Chrome <28, Android <5, iOS <6 (WebKit 536 and earlier).
-* Think about CSS3 fixes for Opera 9.6/10.xx/11.xx/12.00 browsers?
+* 🕒 Think about CSS3 fixes for Opera 9.6/10.xx/11.xx/12.00 browsers?
   - Opera support a lot with `-o-` prefix.
   - Opera 12.1 (?) became prefix-free.
-* Add support for setting ISO code page depending on system locale.
+* 🕒 Add support for setting ISO code page depending on system locale.
+* ✔️ Added experimental build for Apple M1/M2 macOS systems.
+  - Untested. I have no hardware able to run or emulate ARM Macintosh.
 
 ## TODO (v0.16):
 * **[0.16 Alpha]** Replace HttpListener with TcpListener and own HTTP decoding code.
@@ -84,8 +86,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - Will be a-la https://github.com/wheever/ProxHTTPSProxyMII & https://bitbucket.org/ValdikSS/oldssl-proxy
 * **[0.16.0]** Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
 * **[0.16.0]** Add setting code page locales by webone.conf or even by User-Agent string.
-* **[0.16 Alpha]** Add building of ARM macOS binaries.
-* **[0.16 Beta]** ❓ Rename `osx-x64` to `mac-x64`, `osx-arm64` to `mac-m`.
+* ❓ Rename `osx-x64` to `mac-x64`, `osx-arm64` to `mac-m`.
 * ❓ Expand Edit Set work to internal pages too.
 * ❓ Find why MSN Messenger is not stable over Proxy.
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
