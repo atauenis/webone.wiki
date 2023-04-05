@@ -69,7 +69,9 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * 🕒 Think about CSS3 fixes for Opera 9.6/10.xx/11.xx/12.00 browsers?
   - Opera support a lot with `-o-` prefix.
   - Opera 12.1 (?) became prefix-free.
-* 🕒 Add support for setting ISO code page depending on system locale.
+* ✔️ Added support for setting ISO 8859-1...8859-15 code page depending on system locale (now `ISO` alias is available).
+  - ⚠️ TEST HARDER ON LINUX & MACOS BEFORE RELEASE.
+* ✔️ Added automatic converting of text encoding for IBM WebExplorer (it accepts content encoded with ISO-8859-x code pages).
 * ✔️ Added experimental build for Apple M1/M2 macOS systems.
   - Untested. I have no hardware able to run or emulate ARM Macintosh.
 
