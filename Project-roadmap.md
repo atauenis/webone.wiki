@@ -71,9 +71,13 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - Opera 12.1 (?) became prefix-free.
 * ✔️ Added support for setting ISO 8859-1...8859-15 code page depending on system locale (now `ISO` alias is available).
   - ⚠️ TEST HARDER ON LINUX & MACOS BEFORE RELEASE.
+  - 📦 🐧 deb amd64: [webone.0.15.3pre.linux-amd64.deb.zip](https://github.com/atauenis/webone/files/11220366/webone.0.15.3pre.linux-amd64.deb.zip)
+  - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.zip](https://github.com/atauenis/webone/files/11220384/WebOne.0.15.3pre.osx-x64.zip)
 * ✔️ Added automatic converting of text encoding for IBM WebExplorer (it accepts content encoded with ISO-8859-x code pages).
 * ✔️ Added experimental build for Apple M1/M2 macOS systems.
   - Untested. I have no hardware able to run or emulate ARM Macintosh.
+  - 📦 🍎 macos silicon: [WebOne.0.15.3pre.osx-arm64.zip](https://github.com/atauenis/webone/files/11220392/WebOne.0.15.3pre.osx-arm64.zip)
+
 
 ## TODO (v0.16):
 * **[0.16 Alpha]** Replace HttpListener with TcpListener and own HTTP decoding code.
@@ -81,6 +85,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - Solves [#82](https://github.com/atauenis/webone/issues/82) and opens space for CERN proxy (FTP, GOPHER, WAIS), HTTPS proxy, etc ([#30](https://github.com/atauenis/webone/issues/30)).
   - Don't forget about all HTTP compression algorithms: gzip, deflate, br and proprietary xpress (LZ77/LZ77+Huffman), used by WSUS & other Microsoft servers. Or wait for .NET 8 and not include xpress support?
   - Don't forget about keep-alive.
+  - ❓ How about keeping old HttpListener as alternative server class? At least until full & well-stable HTTP 1.1 implementation in new server.
 * **[0.16 Alpha]** Add CERN-compatible Proxy mode (at least for FTP).
 * **[0.16 Beta]** Add support for true HTTPS proxying (with TLS 1.3 -> SSL 2.0 downgrade support instead of plain HTTP mode).
   - Need to discovery how about SSL 2.0/3.0 support in SslStream of current .NET 6.
