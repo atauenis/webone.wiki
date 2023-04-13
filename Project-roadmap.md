@@ -65,7 +65,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 ## TODO (v0.15.3):
 * ✔️ Fixed crash on some non-interactive Linux terminals.
 * ✔️ Fixed work with multi-line FTP responses. The Web-FTP client is now working with most of known servers.
-* :clock3: ⚠️ :bug: Fix not see of custom *.conf files from unzip directory on macos!
+* ~~:bug: Fix not see of custom *.conf files from unzip directory on macos!~~ Need to run via Terminal, not via Finder.
 * ✔️ Added CSS patches for old WebKit browsers like Safari <6, Chrome <28, Android <5, iOS <6 (WebKit 536 and earlier).
 * 🕒 Think about CSS3 fixes for Opera 9.6/10.xx/11.xx/12.00 browsers?
   - Opera support a lot with `-o-` prefix.
@@ -76,6 +76,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - 📦 🐧 deb amd64: [webone.0.15.3pre.linux-amd64.deb.zip](https://github.com/atauenis/webone/files/11220366/webone.0.15.3pre.linux-amd64.deb.zip)
   - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.zip](https://github.com/atauenis/webone/files/11220384/WebOne.0.15.3pre.osx-x64.zip)
   - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug.zip](https://github.com/atauenis/webone/files/11221569/WebOne.0.15.3pre.osx-x64.debug.zip)
+  - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug2.zip](https://github.com/atauenis/webone/files/11221680/WebOne.0.15.3pre.osx-x64.debug2.zip) - commented Transit.cs/line 222.
 * ✔️ Added automatic converting of text encoding for IBM WebExplorer (it accepts content encoded with ISO-8859-x code pages).
 * ✔️ Added experimental build for Apple M1/M2 macOS systems.
   - Untested. I have no hardware able to run or emulate ARM Macintosh.
