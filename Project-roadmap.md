@@ -72,7 +72,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - Opera 12.1 (?) became prefix-free.
 * ✔️ Added support for setting ISO 8859-1...8859-15 code page depending on system locale (now `ISO` alias is available).
   - ⚠️ TEST HARDER ON LINUX & MACOS BEFORE RELEASE.
-  - :warning: :bug: NullReference on attempt to use ISO code page on OS 10.14 English.
+  - :warning: :bug: NullReference on attempt to open /!codepages/ on OS 10.14 English.
   - 📦 🐧 deb amd64: [webone.0.15.3pre.linux-amd64.deb.zip](https://github.com/atauenis/webone/files/11220366/webone.0.15.3pre.linux-amd64.deb.zip)
   - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.zip](https://github.com/atauenis/webone/files/11220384/WebOne.0.15.3pre.osx-x64.zip)
   - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug.zip](https://github.com/atauenis/webone/files/11221569/WebOne.0.15.3pre.osx-x64.debug.zip)
