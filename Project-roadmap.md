@@ -63,25 +63,12 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Added support to load configuration from `/Library/Application Support/WebOne/webone.conf` (and `~/Library/Application Support/WebOne/webone.conf`) on macOS.
 
 ## TODO (v0.15.3):
+Almost ready for release. Need to test more...
 * ✔️ Fixed crash on some non-interactive Linux terminals.
 * ✔️ Fixed work with multi-line FTP responses. The Web-FTP client is now working with most of known servers.
-* ~~:bug: Fix not see of custom *.conf files from unzip directory on macos!~~ Need to run via Terminal, not via Finder.
 * ✔️ Added CSS patches for old WebKit browsers like Safari <6, Chrome <28, Android <5, iOS <6 (WebKit 536 and earlier).
-* 🕒 Think about CSS3 fixes for Opera 9.6/10.xx/11.xx/12.00 browsers?
-  - Opera support a lot with `-o-` prefix.
-  - Opera 12.1 (?) became prefix-free.
+* ✔️ Added CSS patches for Opera 9.6/10.xx/11.xx/12.00 browsers.
 * ✔️ Added support for setting ISO 8859-1...8859-15 code page depending on system locale (now `ISO` alias is available).
-  - ⚠️ TEST HARDER ON LINUX & MACOS BEFORE RELEASE.
-  - :warning: :bug: NullReference on attempt to open /!codepages/ on OS 10.14 English.
-  - 📦 🐧 deb amd64: [webone.0.15.3pre.linux-amd64.deb.zip](https://github.com/atauenis/webone/files/11220366/webone.0.15.3pre.linux-amd64.deb.zip)
-  - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.zip](https://github.com/atauenis/webone/files/11220384/WebOne.0.15.3pre.osx-x64.zip)
-  - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug.zip](https://github.com/atauenis/webone/files/11221569/WebOne.0.15.3pre.osx-x64.debug.zip)
-  - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug2.zip](https://github.com/atauenis/webone/files/11221680/WebOne.0.15.3pre.osx-x64.debug2.zip) - commented Transit.cs/line 222, variant 1.
-  - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug3.zip](https://github.com/atauenis/webone/files/11221743/WebOne.0.15.3pre.osx-x64.debug3.zip) - commented Transit.cs/line 222, variant 2.
-  - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug4.zip](https://github.com/atauenis/webone/files/11241843/WebOne.0.15.3pre.osx-x64.debug4.zip) - bugfix, variant 3 (split line & null check).
-  - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug5.zip](https://github.com/atauenis/webone/files/11241869/WebOne.0.15.3pre.osx-x64.debug5.zip) - bugfix, variant 4 (null check on iso cp && print all).
-  - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug6.zip](https://github.com/atauenis/webone/files/11242010/WebOne.0.15.3pre.osx-x64.debug6.zip) - bugfix, variant 5 (git published @ 16.04.2023).
-  - (Sorry, virtualizing a MacOS in Windows requires some intermediate file wastebasket, as no VBox guest additions for it)
 * ✔️ Added automatic converting of text encoding for IBM WebExplorer (it accepts content encoded with ISO-8859-x code pages).
 * ✔️ Added experimental build for Apple M1/M2 macOS systems.
   - Untested. I have no hardware able to run or emulate ARM Macintosh.
