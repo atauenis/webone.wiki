@@ -80,11 +80,12 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug3.zip](https://github.com/atauenis/webone/files/11221743/WebOne.0.15.3pre.osx-x64.debug3.zip) - commented Transit.cs/line 222, variant 2.
   - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug4.zip](https://github.com/atauenis/webone/files/11241843/WebOne.0.15.3pre.osx-x64.debug4.zip) - bugfix, variant 3 (split line & null check).
   - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug5.zip](https://github.com/atauenis/webone/files/11241869/WebOne.0.15.3pre.osx-x64.debug5.zip) - bugfix, variant 4 (null check on iso cp && print all).
+  - 📦 🍎 macos amd64: [WebOne.0.15.3pre.osx-x64.debug6.zip](https://github.com/atauenis/webone/files/11242010/WebOne.0.15.3pre.osx-x64.debug6.zip) - bugfix, variant 5 (git published @ 16.04.2023).
   - (Sorry, virtualizing a MacOS in Windows requires some intermediate file wastebasket, as no VBox guest additions for it)
 * ✔️ Added automatic converting of text encoding for IBM WebExplorer (it accepts content encoded with ISO-8859-x code pages).
 * ✔️ Added experimental build for Apple M1/M2 macOS systems.
   - Untested. I have no hardware able to run or emulate ARM Macintosh.
-  - 📦 🍎 macos silicon: [WebOne.0.15.3pre.osx-arm64.zip](https://github.com/atauenis/webone/files/11220392/WebOne.0.15.3pre.osx-arm64.zip)
+  - 📦 🍎 macos silicon: [WebOne.0.15.3pre.osx-arm64.zip](https://github.com/atauenis/webone/files/11220392/WebOne.0.15.3pre.osx-arm64.zip) - OLD BUILD!
 
 
 ## TODO (v0.16):
