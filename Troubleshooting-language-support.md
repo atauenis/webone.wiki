@@ -7,9 +7,9 @@ To view content in your language using a retro Web browser, you need:
    - Chinese/Japan/Korean and Middle-East languages are also somewhere supported.
 3. WebOne, running on a properly-configured server OS.
 
-Hint: Microsoft Windows 3.1 "for Central and Eastern Europe", Windows 95 "Pan European" and English Windows 98/2000+ have support for Cyrillic and Eastern-Europe languages if installed with proper locale selected
+Hint: Microsoft Windows 3.1 "for Central and Eastern Europe", Windows 95 "Pan European" and English Windows 98/2000+ have support for Cyrillic and Eastern-Europe languages if installed with proper locale selected.
 
-Hint: Apple MacOS 9 is providing proper multi-language support via [Language Kits](https://www.nisus.com/NisusWriter/Support/Tips/LanguageKitsOS9.php). If you still see incorrect characters, try run Language Register from Utilities folder, and register correct language for web browser application file.
+Hint: Apple MacOS 9 is providing proper multi-language support via [Language Kits](https://www.nisus.com/NisusWriter/Support/Tips/LanguageKitsOS9.php). If you still see incorrect characters, try run Language Register from Utilities folder, and register correct language for web browser application file. Also make sure that common fonts like Arial and Times New Roman are not overwritten with English-only versions (like after install of Microsoft Office 98, 2001).
 
 ## When WebOne is converting the character encoding?
 By default, WebOne is serving clients with the encoding, used on source Web server. Just not changes it. The exception is older browsers like listed below, for which it returns content in system code page:
@@ -18,6 +18,7 @@ By default, WebOne is serving clients with the encoding, used on source Web serv
 * Netscape Navigator 3 and earlier, MS Internet Explorer 3 and earlier (Windows): 1251-1258.
 * Netscape Navigator 3 and earlier, MS Internet Explorer 3 and earlier (Macintosh): 10000-10082.
 * Netscape Navigator 3 and earlier (OS/2 Warp): 850/851/866/etc.
+* IBM WebExplorer (OS/2 Warp Connect 3 & OS/2 Warp 4): 28591-28599 (a.k.a. ISO 8859-x).
 * All MS-DOS web-browsers, like DosLynx and xChaos Arachne: 850/851/866/etc.
 
 Microsoft Internet Explorer 4 (and newer), Netscape Communicator 4 (and newer), Mozilla, Opera, etc does support UTF-8, so they are serving with source encoding disregarding which is it.
@@ -39,7 +40,9 @@ This means that the server OS is incorrectly configured for locale. The most spr
 It is valid for browsing sites on Western European languages (English, French, German, Spain, etc), but only. To add support for other languages, it's need to configure proxy server OS or WebOne self.
 
 ### Linux
-On Linux try to google manuals for your distribution, and set `LOCALE` environment for entire OS. If it's not possible, configure systemd service file:
+Find manuals for your distribution, and set `LANG` environment variable for entire OS. Debian uses `sudo dpkg-reconfigure locales` command, other distributions use other commands for language changing.
+
+If it's not possible, configure systemd service file:
 ```
 $ su
 # nano /etc/systemd/system/webone.service
@@ -54,12 +57,16 @@ Ctrl+X, Save.
 ```
 
 ### Windows
-On Windows, open Regional Settings in Control Panel, and set Default system language. Then reboot Windows.
+Open classic Control Panel, Language applet, and place language you want on the top of the list. Then reboot Windows. Also this can be do via system Settings application.
+
+### MacOS
+Click Apple Menu, System Preferences, Language & Region, then add and move to up of Preferred Languages the language you want.
 
 ### I don't want to change system settings
 The another way is to edit `codepage.conf` file of WebOne, and change universal placeholders to real code page numbers.
 
 An example for CIS Cyrillic conditions:
-* `AddOutputEncoding=Windows` => `AddOutputEncoding=1251`
-* `AddOutputEncoding=DOS` => `AddOutputEncoding=866`
-* `AddOutputEncoding=Apple` => `AddOutputEncoding=10007`
+* `AddOutputEncoding=Windows` → `AddOutputEncoding=1251`
+* `AddOutputEncoding=DOS` → `AddOutputEncoding=866`
+* `AddOutputEncoding=Apple` → `AddOutputEncoding=10007` (or 10017)
+* `AddOutputEncoding=ISO` → `AddOutputEncoding=iso-8859-5`
