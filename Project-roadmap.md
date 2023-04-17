@@ -63,7 +63,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Added support to load configuration from `/Library/Application Support/WebOne/webone.conf` (and `~/Library/Application Support/WebOne/webone.conf`) on macOS.
 
 ## TODO (v0.15.3):
-Almost ready for release. Need to test more...
+✔️ Released.
 * ✔️ Fixed crash on some non-interactive Linux environments, such as TinyCore/`screen` (#87).
 * ✔️ Fixed work with multi-line FTP responses. The Web-FTP client is now working with most of known servers.
 * ✔️ Added CSS patches for old WebKit browsers like Safari <6, Chrome <28, Android <5, iOS <6 (WebKit 536 and earlier).
