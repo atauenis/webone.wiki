@@ -5,16 +5,19 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 The list is initially made by main project contributor (@atauenis) as a "To Do" list and note storage. However the project accepts interesting ideas through [GitHub Discussions](https://github.com/atauenis/webone/discussions), and even any code support (via [pull requests](https://github.com/atauenis/webone/pulls) or [patch discussions](https://github.com/atauenis/webone/discussions/categories/website-patches)). If you want to help development, it is great. :+1:
 
 ## TODO (v0.16):
-### v0.16 Alpha
+### ✔️ v0.16 Alpha
 * **[0.16 Alpha]** ✔️ 🕒 Replace HttpListener with TcpListener and own HTTP decoding code.
   - Ideas for code: https://www.codeproject.com/Articles/93301/Implementing-a-Multithreaded-HTTP-HTTPS-Debugging
   - Solves [#82](https://github.com/atauenis/webone/issues/82) and opens space for CERN proxy (FTP, GOPHER, WAIS), HTTPS proxy, etc ([#30](https://github.com/atauenis/webone/issues/30)).
   - 🕒 Don't forget about all HTTP compression algorithms: gzip, deflate, br ~~and proprietary xpress (LZ77/LZ77+Huffman), used by WSUS & other Microsoft servers. Or wait for .NET 8 and not include xpress support?~~
-  - 🕒 Don't forget about keep-alive.
-  - 🕒 Must not crash or freeze known web browsers. :)
+    - Skipped at this moment.
+  - ✔️ Don't forget about keep-alive.
+  - ✔️ Must not crash or freeze known web browsers. :)
+  - ℹ️ By this time, both servers are available: old at Port 8080, new at Port 8081.
 * **[0.16 Alpha]** ✔️ Added CERN-compatible Proxy mode for access to FTP servers via WWW browsers.
-    - 🌟 Set `EnableNewHttpServer=yes` in `[Server]` of weboone.conf to enable new HTTP server with CERN-mode support.
     - It's not yet stable & functional, but some working.
+
+ℹ️ Decided to don't release it as binary. Beta will be published.
 ### v0.16 Beta
 * **[0.16 Beta]** Add support for true HTTPS proxying (with TLS 1.3 -> SSL 2.0 downgrade support instead of plain HTTP mode).
   - Need to discovery how about SSL 2.0/3.0 support in SslStream of current .NET 6.
