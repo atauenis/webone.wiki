@@ -132,6 +132,7 @@ The list does not include well-known limitations of browsers, related to their r
 |Windows Update Client|7.4.7600|Bad|Cannot work over proxies|
 |Windows Update Client|7.6.7600|~~Bad~~|~~Finds updates, but can't download (0x80200011, see note below)~~|
 |Windows Update Client|7.6.7600|Good|Can update OS via LegacyUpdate.net after run `proxycfg -p 192.168.xxx.yyy` & reboot.|
+|Apple Software Update|2.1.3|Some|Can find updates for self and Apple Safari 5.1, but on download says that digital signature is broken.|
 |Macstodon|0.2.1|Perfect| [:link:](https://mas.to/@smallsco@oldbytes.space/109333357417529891); See [Macstodon readme](https://github.com/smallsco/macstodon) for notes |
 |Mastodon 3.11 for Workgroups|?|Perfect| [:link:](https://github.com/meyskens/mastodon-for-workgroups); probably Macstodon notes also applicable here |
 
