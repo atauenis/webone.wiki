@@ -18,12 +18,18 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
     - It's not yet stable & functional, but some working.
 
 ℹ️ Decided to don't release it as binary. Beta will be published.
-### v0.16 Beta
-* **[0.16 Beta]** Add support for true HTTPS proxying (with TLS 1.3 -> SSL 2.0 downgrade support instead of plain HTTP mode).
-  - Need to discovery how about SSL 2.0/3.0 support in SslStream of current .NET 6.
-  - Need to discovery how about makecert.exe equivalent on Linux, macOS.
+
+### 🕒 v0.16 Beta 1
+* **[0.16 Beta]** ✔️ Add support for true HTTPS proxying (with TLS 1.3 -> SSL 2.0 downgrade support instead of plain HTTP mode).
   - Will be a-la https://github.com/wheever/ProxHTTPSProxyMII & https://bitbucket.org/ValdikSS/oldssl-proxy
-### v0.16.0 Release or Beta 2
+* **[0.16 Beta]** 🕒 Add URL correcting depending on protocol (remove hardcoded "http://" strings).
+* **[0.16 Beta]** 🕒 Add configuring of SSL versions & certificate options.
+
+### v0.16 Beta 2 or RC 1
+* **[0.16 Beta 2]** Revert to single-port mode (8080). Choose HttpServer1 or HttpServer2 by webone.conf (or command line arguments).
+* **[0.16 Beta 2]** Add support for non-HTTP protocols over SSL.
+
+### v0.16.0 Release or Beta 3 or RC 2
 * **[0.16.0]** Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
 * **[0.16.0]** Add setting code page locales by webone.conf or even by User-Agent string.
 * ❓ Rename `osx-x64` to `mac-x64`, `osx-arm64` to `mac-m`.
