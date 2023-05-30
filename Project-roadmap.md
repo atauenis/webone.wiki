@@ -5,8 +5,8 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 The list is initially made by main project contributor (@atauenis) as a "To Do" list and note storage. However the project accepts interesting ideas through [GitHub Discussions](https://github.com/atauenis/webone/discussions), and even any code support (via [pull requests](https://github.com/atauenis/webone/pulls) or [patch discussions](https://github.com/atauenis/webone/discussions/categories/website-patches)). If you want to help development, it is great. :+1:
 
 ## TODO (v0.16):
-### ✔️ v0.16 Alpha
-* **[0.16 Alpha]** ✔️ 🕒 Replace HttpListener with TcpListener and own HTTP decoding code.
+### v0.16 Alpha
+* **[0.16 Alpha 1]** ✔️ 🕒 Replace HttpListener with TcpListener and own HTTP decoding code.
   - Ideas for code: https://www.codeproject.com/Articles/93301/Implementing-a-Multithreaded-HTTP-HTTPS-Debugging
   - Solves [#82](https://github.com/atauenis/webone/issues/82) and opens space for CERN proxy (FTP, GOPHER, WAIS), HTTPS proxy, etc ([#30](https://github.com/atauenis/webone/issues/30)).
   - 🕒 Don't forget about all HTTP compression algorithms: gzip, deflate, br ~~and proprietary xpress (LZ77/LZ77+Huffman), used by WSUS & other Microsoft servers. Or wait for .NET 8 and not include xpress support?~~
@@ -14,20 +14,40 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - ✔️ Don't forget about keep-alive.
   - ✔️ Must not crash or freeze known web browsers. :)
   - ℹ️ By this time, both servers are available: old at Port 8080, new at Port 8081.
-* **[0.16 Alpha]** ✔️ Added CERN-compatible Proxy mode for access to FTP servers via WWW browsers.
+* **[0.16 Alpha 2]** ✔️ Added CERN-compatible Proxy mode for access to FTP servers via WWW browsers.
     - It's not yet stable & functional, but some working.
 
 ℹ️ Decided to don't release it as binary. Beta will be published.
 
-### 🕒 v0.16 Beta 1
+### v0.16 Beta 1
+* ℹ️ Still have two servers working in parallel.
 * **[0.16 Beta]** ✔️ Add support for true HTTPS proxying (with TLS 1.3 -> SSL 2.0 downgrade support instead of plain HTTP mode).
-  - Will be a-la https://github.com/wheever/ProxHTTPSProxyMII & https://bitbucket.org/ValdikSS/oldssl-proxy
-* **[0.16 Beta]** 🕒 Add URL correcting depending on protocol (remove hardcoded "http://" strings).
-* **[0.16 Beta]** 🕒 Add configuring of SSL versions & certificate options.
+  - A-la https://github.com/wheever/ProxHTTPSProxyMII & https://bitbucket.org/ValdikSS/oldssl-proxy
+* **[0.16 Beta]** ✔️ Add URL correcting depending on protocol (remove hardcoded "http://" strings).
+* **[0.16 Beta]** ✔️ Add configuring of SSL versions & certificate options.
+
+```
+Ciphers used:
+* Ssl2 with Rc4 128-bit, Md5 128-bit
+* Ssl3 with TripleDes 168-bit, Sha1 160-bit
+* Tls with Aes256 256-bit, Sha1 160-bit
+* Tls12 with Aes256 256-bit, Sha1 160-bit
+```
+
+:memo: Add in Wiki in future:
+* Not compatible with Export versions of web browsers, released before 1999:
+  - ✖️ Netscape 4 "n32e408.exe": ![SSL 40bit error](https://github.com/atauenis/webone/assets/4800266/fa3e0aa1-1dce-440f-8997-22c4f4dd0811)
+  - ✔️ Netscape 4 "n32d408.exe": all works
+  - ✖️IE 5.01 56-bit: "Server not found"
+  - ✔️IE 5.01 128-bit ("ie501dom.exe"): all works
+  - Hresult in log if client is with low-grade SSL support: (-2146233087)
+
+🔗 Release notes: https://github.com/atauenis/webone/blob/master/README-0.16-BETA.md
 
 ### v0.16 Beta 2 or RC 1
 * **[0.16 Beta 2]** Revert to single-port mode (8080). Choose HttpServer1 or HttpServer2 by webone.conf (or command line arguments).
 * **[0.16 Beta 2]** Add support for non-HTTP protocols over SSL.
+* **[0.16 Beta 2]** Fix HTTP/HTTPS-related problems found in Beta 1. If they will be found.
 
 ### v0.16.0 Release or Beta 3 or RC 2
 * **[0.16.0]** Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
