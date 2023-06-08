@@ -43,7 +43,8 @@ Ciphers used:
   - ✖️IE 5.01 56-bit/NT4: "Server not found"
   - ✔️IE 5.01 128-bit/NT4 ("ie501dom.exe"): all works
   - ✔️IE 5.5 128-bit/2KSP4: all works
-  - **HRESULT** in log if client is with low-grade SSL support: (**-2146233087**)
+* If you see error that says `The certificate is not trusted because the issuer certificate is unknown. (Error code: sec_error_unknown_issuer)`, install CA root certificate.
+* If you see error `Peer's certificate has an invalid signature. (Error code: sec_error_bad_signature)` after reinstall of WebOne, remove from browser the CA root certificate and install it again.
 
 🔗 Release notes: https://github.com/atauenis/webone/blob/master/README-0.16-BETA.md
 
@@ -51,6 +52,8 @@ Ciphers used:
 ⏳ 
 * **[0.16 Beta 2]** Fix #93. 
   - Add configuring lifetime period of CA and sites certificates.
+  - Add configuring CA certificate name.
+  - Add check for CA certificate date, time and validness.
 * **[0.16 Beta 2]** Revert to single-port mode (8080). Choose HttpServer1 or HttpServer2 by webone.conf (or command line arguments).
 * **[0.16 Beta 2]** Add support for non-HTTPS protocols over SSL.
 * **[0.16 Beta 2]** Fix HTTP/HTTPS-related problems found in Beta 1. If they will be found.
