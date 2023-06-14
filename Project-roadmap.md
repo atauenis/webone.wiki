@@ -41,27 +41,32 @@ Ciphers used:
     ![SSL 40bit error](https://github.com/atauenis/webone/assets/4800266/fa3e0aa1-1dce-440f-8997-22c4f4dd0811)
   - ✔️ Netscape 4 "n32d408.exe": all works
   - ✖️IE 5.01 56-bit/NT4: "Server not found"
-  - ✔️IE 5.01 128-bit/NT4 ("ie501dom.exe"): all works
-  - ✔️IE 5.5 128-bit/2KSP4: all works
+  - ✔️IE 5.01 128-bit/NT4 ("ie501dom.exe"): ~~all works~~ can't import CA but working
+  - ✔️IE 5.5 128-bit/2KSP4: ~~all works~~ can't import CA but working
 * If you see error that says `The certificate is not trusted because the issuer certificate is unknown. (Error code: sec_error_unknown_issuer)`, install CA root certificate.
 * If you see error `Peer's certificate has an invalid signature. (Error code: sec_error_bad_signature)` after reinstall of WebOne, remove from browser the CA root certificate and install it again.
 
 🔗 Release notes: https://github.com/atauenis/webone/blob/master/README-0.16-BETA.md
 
 ### v0.16 Beta 2 or RC 1
-⏳ 
+:clock3:
 * **[0.16 Beta 2]** Fix #93. 
-  - Add configuring lifetime period of CA and sites certificates.
-  - Add configuring CA certificate name.
-  - Add check for CA certificate date, time and validness.
+  - ✔️ Add configuring lifetime period of CA and sites certificates.
+  - ✔️ Add configuring CA certificate name.
+  - ✔️ Add check for CA certificate date, time and validness.
+  - ✔️ Add configuring hash mode of CA certificate: MD5/SHA1/SHA256.
+    - A.k.a. "fixed import of root certificate to Windows NT, 2000, pre-SP3 XP".
+  - 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256.
 * **[0.16 Beta 2]** Revert to single-port mode (8080). Choose HttpServer1 or HttpServer2 by webone.conf (or command line arguments).
 * **[0.16 Beta 2]** Add support for non-HTTPS protocols over SSL.
 * **[0.16 Beta 2]** Fix HTTP/HTTPS-related problems found in Beta 1. If they will be found.
+* 🐞 🔍 ⚠️ ⚠️ ⚠️ **Important HttpServer2 & SecureFtpServer tests:**
 * ⚠️ Test file uploading. Check that Webdav or some strange browsers do not use chunks - it's not supported. But if chunked transfer for POST is used, it's need to implement it.
 * ⚠️ Test content-length-less downloads. HttpServer2 at this moment don't support managing chunked transfers. But, may be, it's not need?
 * ⚠️ Test with TinyCore build. It wants some strings to find port number. May be need to bring back "Listening on port xxxx for HTTP 1.x." message.
 
 ### v0.16.0 Release
+* **[0.16.0]** Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2. If they will be found.
 * **[0.16.0]** Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
 * **[0.16.0]** Fix IBM OS/2 WebExplorer content type parsing bug. Strip Content-Type header value until semicolon for this browser.
   - Check all versions of WE. May be only first are affected? I'm tested on Warp 3, but not tested on Warp 4.x.
