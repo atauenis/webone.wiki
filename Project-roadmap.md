@@ -48,20 +48,23 @@ Ciphers used:
 
 🔗 Release notes: https://github.com/atauenis/webone/blob/master/README-0.16-BETA.md
 
-### v0.16 Beta 2 or RC 1
-:clock3:
+### v0.16 Beta 2
+✔️ Released.
 * **[0.16 Beta 2]** 🕒 ✔️ Fix #93. 
   - ✔️ Add configuring lifetime period of CA and sites certificates.
   - ✔️ Add configuring CA certificate name.
   - ✔️ Add check for CA certificate date, time and validness.
   - ✔️ Add configuring hash mode of CA certificate: MD5/SHA1/SHA256.
     - A.k.a. "fixed import of root certificate to Windows NT, 2000, pre-SP3 XP".
-  - 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256.
 * **[0.16 Beta 2]** ✔️ Fixed huge memory leak: https://github.com/atauenis/webone/issues/94
 * **[0.16 Beta 2]** ✔️ Revert to single-port mode (8080). Choose HttpServer1 or HttpServer2 by webone.conf ~~(or command line arguments)~~.
   - 📝 Set `UseMsHttpApi=yes` to use old HttpServer1 instead of HttpServer2 if have problems or to compare 0.15 vs 0.16.
-* **[0.16 Beta 2]** 🕒 Add support for non-HTTPS protocols over SSL.
-* **[0.16 Beta 2]** 🕒 Fix HTTP/HTTPS-related problems found in Beta 1. If they will be found.
+
+### v0.16 Beta 3
+🕒
+* **[0.16 Beta 3]**  🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93].
+* **[0.16 Beta 3]** 🕒 Add support for non-HTTPS protocols over SSL.
+* **[0.16 Beta 3]** 🕒 Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2. If they will be found.
 * 🐞 🔍 ⚠️ ⚠️ ⚠️ **Important HttpServer2 & SecureFtpServer tests:** ⚠️ ⚠️ ⚠️ 
 * ⚠️ Test file uploading. Check that Webdav or some strange browsers do not use chunks - it's not supported currently. But if chunked transfer for POST is used, it's need to implement it.
 * ⚠️ Test content-length-less downloads. HttpServer2 at this moment don't support managing chunked transfers. But, may be, it's not need?
