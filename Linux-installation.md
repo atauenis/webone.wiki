@@ -20,7 +20,7 @@ WebOne runs with Microsoft .NET Runtime 6.0. On amd64 architecture it is `dotnet
 * YouTube video processing: **youtube-dl** _Optional_
 
 ## Install on Ubuntu, Debian
-There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 10/11 (buster/bullseye). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint, Kali or Astra).
+There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 10/11/12 (buster/bullseye/bookworm). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint, Kali or Astra).
 
 ### Ubuntu 22.04, 22.10
 Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all required dependencies in repositories.
@@ -28,8 +28,8 @@ Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all
 1. Download and install WebOne package.
    ```
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.14.0/webone.0.14.0.linux-amd64.deb
-   $ sudo apt install ./webone.0.14.0.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.15.3/webone.0.15.3.linux-amd64.deb
+   $ sudo apt install ./webone.0.15.3.linux-amd64.deb
    ```
    :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `youtube-dl` packages are need only for video transcoding and YouTube download support.
 2. (Optional) Set configuration as you want.
@@ -47,13 +47,15 @@ Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all
 
 1. Download and install .NET Runtime and WebOne:
    ```
-   $ wget https://packages.microsoft.com/config/ubuntu/18.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+   $ wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.14.0/webone.0.14.0.linux-amd64.deb
-   $ sudo apt install ./webone.0.14.0.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.15.3/webone.0.15.3.linux-amd64.deb
+   $ sudo apt install ./webone.0.15.3.linux-amd64.deb
    ```
-   For other versions of Ubuntu or Debian, change **`ubuntu/18.04`** to your distribution name and version. WebOne version and architecture (**`0.14.0`**&**`amd64`**) also may be different. If installation seems to be very huge, install package with `--no-install-recommends` argument.
+   - :bulb: If installation seems to be very huge, install WebOne package with `--no-install-recommends` argument.
+   - For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.15.3`**&**`amd64`**) also may be different.
+   - [07.07.2023] For Debian 12 it is possible to use `https://packages.microsoft.com/config/debian/11/packages-microsoft-prod.deb` package instead of "designed" for Debian 12 one. Currently Microsoft servers are misconfigured, so there's no dotnet-runtime-6.0 package for Bookworm, but one for Bullseye is working great.
 2. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -79,9 +81,9 @@ There are RPM packages for Fedora 33 and newer. They also should work with forks
      ```
 2. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.14.0/webone.0.14.0.linux-amd64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.15.3/webone.0.15.3.linux-amd64.rpm
    ```
-   All dependencies will be installed automatically. Change **`0.14.0`** version and **`amd64`** architecture to which you want.
+   All dependencies will be installed automatically. Change **`0.15.3`** version and **`amd64`** architecture to which you want.
 3. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -120,8 +122,8 @@ Because Android OS is based on Linux, it's [possible](https://phantom.sannata.or
    ```
    apt update && sudo apt upgrade
    apt install wget nano mc imagemagick
-   wget https://github.com/atauenis/webone/releases/download/v0.14.0/webone.0.14.0.linux-arm64.deb
-   apt install ./webone.0.14.0.linux-arm64.deb
+   wget https://github.com/atauenis/webone/releases/download/v0.15.3/webone.0.15.3.linux-arm64.deb
+   apt install ./webone.0.15.3.linux-arm64.deb
    ```
 1. Start the proxy server:
    ```
