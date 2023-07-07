@@ -16,14 +16,14 @@ By default WebOne is running on TCP Port **8080**. If your network is using a fi
 ## List of required packages
 WebOne runs with Microsoft .NET Runtime 6.0. On amd64 architecture it is `dotnet-runtime-6.0` package, available from Ubuntu/Fedora/CentOS or Microsoft repositories. The Runtime is included in ARM packages of WebOne (so this is why the packages are so fat). For file format converting WebOne is using external software:
 * image file converting: **ImageMagick** (`convert`) _Dependency_
-* audio and video converting: **FFmpeg** (`ffmpeg`) or **AVconv** (with a symlink from `/usr/bin/ffmpeg` to `avconv`) _Optional_
-* YouTube video processing: **youtube-dl** _Optional_
+* audio and video converting: **FFmpeg** or **AVconv** _Optional_
+* YouTube video processing: **youtube-dl** or **yt-dlp** _Optional_
 
 ## Install on Ubuntu, Debian
-There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 10/11/12 (buster/bullseye/bookworm). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint, Kali or Astra).
+There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 10/11/12 (Buster/Bullseye/Bookworm). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint, Kali or Astra).
 
-### Ubuntu 22.04, 22.10
-Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all required dependencies in repositories.
+### Ubuntu 22.04 and up
+Ubuntu 22.04, 22.10, 23.04 and later versions [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all required dependencies in repositories.
 
 1. Download and install WebOne package.
    ```
@@ -55,7 +55,7 @@ Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all
    ```
    - :bulb: If installation seems to be very huge, install WebOne package with `--no-install-recommends` argument.
    - For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.15.3`**&**`amd64`**) also may be different.
-   - [07.07.2023] For Debian 12 it is possible to use `https://packages.microsoft.com/config/debian/11/packages-microsoft-prod.deb` package instead of "designed" for Debian 12 one. Currently Microsoft servers are misconfigured, so there's no dotnet-runtime-6.0 package for Bookworm, but one for Bullseye is working great.
+   - [07.07.2023] For Debian 12 it is possible to use `https://packages.microsoft.com/config/debian/11/packages-microsoft-prod.deb` package instead of "designed" for Debian 12 one. Currently Microsoft servers are misconfigured, so there's no `dotnet-runtime-6.0` package for Bookworm, but one for Bullseye is working great. [Monitoring link](https://packages.microsoft.com/debian/12/prod/pool/main/d/): if 404 error is gone, the bug is fixed.
 2. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -68,6 +68,15 @@ Ubuntu 22.04 and up [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all
    ```
 
 To disable systemd service, run `$ sudo systemctl disable webone`. To enable: `$ sudo systemctl enable webone; sudo systemctl start webone`.
+
+### Debian 12, Ubuntu 23.04 notes
+These distributions does not providing real package for `youtube-dl`. To use `yt-dlp` with WebOne, install the package, and create an overriding configuration file:
+```INI
+; /etc/webone.conf.d/youtube.conf
+[WebVideoOptions]
+YouTubeDlApp=yt-dlp
+```
+📖 [Documentation](https://github.com/atauenis/webone/wiki/Configuration-file#youtubedlapp-ffmpegapp).
 
 ## Install on Fedora
 There are RPM packages for Fedora 33 and newer. They also should work with forks of these distributions (like CentOS 7+, CentOS Stream and Red Hat Enterprise Linux 7+).
