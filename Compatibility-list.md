@@ -28,7 +28,8 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 20.04 LTS.
 * :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, 21H1, 21H2.
 * :heavy_check_mark: Windows 11: 21H2, 22H2.
 * :heavy_check_mark: Ubuntu  18.04, 20.04, 21.10, 22.04.
-* :heavy_check_mark: Debian 10, Debian 11.
+* :heavy_check_mark: Debian 10, Debian 11, Debian 12.
+* :heavy_check_mark: Astra 2.12.46CE.
 * :heavy_check_mark: macOS 10.14.6.
 
 * :green_circle: Android 12 (community-reported).
