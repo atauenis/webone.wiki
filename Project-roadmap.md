@@ -62,14 +62,18 @@ Ciphers used:
 
 ### v0.16 Beta 3
 🕒
+* **[0.16 Beta 3]** ✔️ Fixed `Error while loading configuration: String '31.12.2070 23:59 +0' was not recognized as a valid DateTime.` (https://github.com/atauenis/webone/issues/97).
+* **[0.16 Beta 3]** ✔️ Fixed `/etc/systemd/system/webone.service` and `/etc/logrotate.d/webone` file mode, now `644`. The bug first appear in version 0.10.x.
 * **[0.16 Beta 3]**  🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93].
 * **[0.16 Beta 3]** 🕒 Add support for non-HTTPS protocols over SSL.
+* **[0.16 Beta 3]** 🕒 Use yt-dlp instead of youtube-dl.
 * **[0.16 Beta 3]** 🕒 Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2. If they will be found.
 * 🐞 🔍 ⚠️ ⚠️ ⚠️ **Important HttpServer2 & SecureFtpServer tests:** ⚠️ ⚠️ ⚠️ 
 * ⚠️ Test file uploading. Check that Webdav or some strange browsers do not use chunks - it's not supported currently. But if chunked transfer for POST is used, it's need to implement it.
 * ⚠️ Test content-length-less downloads. HttpServer2 at this moment don't support managing chunked transfers. But, may be, it's not need?
 * ~~⚠️ Test with TinyCore build. It wants some strings to find port number. May be need to bring back "Listening on port xxxx for HTTP 1.x." message.~~
   - ✔️ Fixed. Now using terminal output format similar to 0.15.3.
+  - ✔️ Tested by misha_weba.
 
 ### v0.16.0 Release
 * **[0.16.0]** Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2. If they will be found.
