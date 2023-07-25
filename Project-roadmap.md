@@ -65,17 +65,15 @@ Ciphers used:
 🕒
 * **[0.16 Beta 3]** ✔️ Fixed `Error while loading configuration: String '31.12.2070 23:59 +0' was not recognized as a valid DateTime.` (https://github.com/atauenis/webone/issues/97).
 * **[0.16 Beta 3]** ✔️ Fixed `/etc/systemd/system/webone.service` and `/etc/logrotate.d/webone` file mode, now `644`. The bug first appear in version 0.10.x.
+* **[0.16 Beta 3]** ✔️ Using latest `yt-dlp` instead of obsolete `youtube-dl`.
 * **[0.16 Beta 3]** 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93].
 * **[0.16 Beta 3]** 🕒 Add support for non-HTTPS protocols over SSL.
-* **[0.16 Beta 3]** 🕒 Use yt-dlp instead of youtube-dl. 
-  - Important, as youtube-dl is now broken.
-  - Find 32bit version for Win32 builds. Or keep x64 in all and add note for x86 users (Win7/8/10 32bit)?
 * **[0.16 Beta 3]** 🕒 Add chunked transfer support. At least for downloads.
   - ROVP is using content-length-less stream, and videos are downloading incomplete without well-formatted chunks.
   - Support for processing chunked uploads is not a first order task.
 * **[0.16 Beta 3]** 🕒 Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2. If they will be found.
 * 🐞 🔍 ⚠️ ⚠️ ⚠️ **Important HttpServer2 & SecureFtpServer tests:** ⚠️ ⚠️ ⚠️ 
-* ⚠️ Test file uploading. Check that Webdav or some strange browsers do not use chunks - it's not supported currently. But if chunked transfer for POST is used, it's need to implement it. **Firefox don't use it, IE6 too, Opera 7 also. Probably this is not first order task.**
+* ⚠️ Test file uploading. Check that Webdav or some strange browsers do not use chunks - it's not supported currently. But if chunked transfer for POST is used, it's need to implement it. **Firefox don't use it, IE6 too, Opera 7 also. Probably this is not a first order task.**
 * ⚠️ Test content-length-less downloads. HttpServer2 at this moment don't support managing chunked transfers. ~~But, may be, it's not need?~~ **NEED.**
 
 ### v0.16.0 Release
@@ -83,6 +81,7 @@ Ciphers used:
 * **[0.16.0]** Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
 * **[0.16.0]** Fix IBM OS/2 WebExplorer content type parsing bug. Strip Content-Type header value until semicolon for this browser.
   - Check all versions of WE. May be only first are affected? I'm tested on Warp 3, but not tested on Warp 4.x.
+  - Sometimes MS IE 3.0 also understand such HTMLs as "unknown type" files.
 * **[0.16.0]** Add setting code page locales by webone.conf or even by User-Agent string.
 * **[0.16.0]** Rename `osx-x64` to `mac-x64`, `osx-arm64` to `mac-m`.
 
@@ -90,8 +89,6 @@ Ciphers used:
 * ❓ Expand Edit Set work to internal pages too.
 * ❓ Find why MSN Messenger is not stable over Proxy.
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
-* ❓ Use yt-dlp instead of youtube-dl.
-  - 🕒 Wait until Debian 10 EOL. [No yt-dlp in Debian 10](https://packages.debian.org/search?keywords=yt-dlp&searchon=names&suite=all&section=all)/[Ubuntu 18.04](https://packages.ubuntu.com/search?keywords=yt-dlp&searchon=names&suite=all&section=all).
 * ❓ Windows Update -> LegacyUpdate.net redirect.
   - Add~~ed~~ redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
   - Add catching WU Agent HTTP requests.
