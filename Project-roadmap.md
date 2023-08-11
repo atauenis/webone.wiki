@@ -67,6 +67,7 @@ Ciphers used:
 * **[0.16 Beta 3]** ✔️ Fixed `/etc/systemd/system/webone.service` and `/etc/logrotate.d/webone` file mode, now `644`. The bug first appear in version 0.10.x.
 * **[0.16 Beta 3]** ✔️ Fixed unwanted `unknown/unknown` Content-Type header [#99].
 * **[0.16 Beta 3]** ✔️ Fixed guru meditation `'"utf-8"' is not a supported encoding name.`
+* **[0.16 Beta 3]** ✔️ Fixed log entry look for responses without valid `Content-Length` header
 * **[0.16 Beta 3]** ✔️ Using latest `yt-dlp` instead of obsolete `youtube-dl`.
 * **[0.16 Beta 3]** 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93].
 * **[0.16 Beta 3]** 🕒 Add support for non-HTTPS protocols over SSL.
