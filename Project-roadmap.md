@@ -69,8 +69,8 @@ Ciphers used:
 * **[0.16 Beta 3]** ✔️ Fixed guru meditation `'"utf-8"' is not a supported encoding name.`
 * **[0.16 Beta 3]** ✔️ Fixed log entry look for responses without valid `Content-Length` header
 * **[0.16 Beta 3]** ✔️ Using latest `yt-dlp` instead of obsolete `youtube-dl`.
+* **[0.16 Beta 3]** ✔️ Added support for non-HTTPS protocols over `CONNECT` method. Now it's possible to use IRC (and not only) over WebOne.
 * **[0.16 Beta 3]** 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93].
-* **[0.16 Beta 3]** 🕒 Add support for non-HTTPS protocols over SSL.
 * **[0.16 Beta 3]** 🕒 Add chunked transfer support. At least for downloads.
   - ROVP is using content-length-less stream, and videos are downloading incomplete without well-formatted chunks.
   - Support for processing chunked uploads is not a first order task, only download is important.
