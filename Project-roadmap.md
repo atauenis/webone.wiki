@@ -63,6 +63,7 @@ Ciphers used:
 
 ### v0.16 Beta 3
 🕒
+* Seems to be enough stable.
 * **[0.16 Beta 3]** ✔️ Fixed `Error while loading configuration: String '31.12.2070 23:59 +0' was not recognized as a valid DateTime.` (https://github.com/atauenis/webone/issues/97).
 * **[0.16 Beta 3]** ✔️ Fixed `/etc/systemd/system/webone.service` and `/etc/logrotate.d/webone` file mode, now `644`. The bug first appear in version 0.10.x.
 * **[0.16 Beta 3]** ✔️ Fixed unwanted `unknown/unknown` Content-Type header [#99].
@@ -71,12 +72,13 @@ Ciphers used:
 * **[0.16 Beta 3]** ✔️ Using latest `yt-dlp` instead of obsolete `youtube-dl`.
 * **[0.16 Beta 3]** ✔️ Added automatic build of PAC script, depending on WebOne settings.
 * **[0.16 Beta 3]** ✔️ Added support for non-HTTPS protocols over `CONNECT` method. Now it's possible to use IRC (and not only) over WebOne.
-* **[0.16 Beta 3]** 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93]. ❔ 
+* --- Here may be splitted to Beta 4 or RC1. If development speed will be too slow. Or all will be in Beta 3 if all tasks will be successful. I don't know at this moment. [@atauenis]
+* **[0.16 Beta]** 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93]. ❔ 
   - May be too difficult to implement. Need community help!
-* **[0.16 Beta 3]** 🕒 Add chunked transfer support. At least for downloads.
+* **[0.16 Beta]** 🕒 Add chunked transfer support. At least for downloads.
   - ROVP is using content-length-less stream, and videos are downloading incomplete without well-formatted chunks.
   - Support for processing chunked uploads is not a first order task, only download is important.
-* **[0.16 Beta 3]** 🕒 Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2. If they will be found.
+* **[0.16 Beta]** 🕒 Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2. If they will be found.
 * 🐞 🔍 ⚠️ ⚠️ ⚠️ **Important HttpServer2 & SecureFtpServer tests:** ⚠️ ⚠️ ⚠️ 
 * ⚠️ Test file uploading. Check that Webdav or some strange browsers do not use chunks - it's not supported currently. But if chunked transfer for POST is used, it's need to implement it.
   - Firefox 👍, IE 6 👍, Opera 7 👍.
