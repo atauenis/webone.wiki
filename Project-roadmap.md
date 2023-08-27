@@ -75,7 +75,7 @@ Ciphers used:
 * **[0.16 Beta 3]** ✔️ Added automatic build of PAC script, depending on WebOne settings.
 * **[0.16 Beta 3]** ✔️ Added support for non-HTTPS protocols over `CONNECT` method. Now it's possible to use IRC (and not only) over WebOne.
 * **[0.16 Beta 3]** 🕒 Add support to load site certificates from external files.
-* **[0.16 Beta 3]** 🕒 Rename `osx-x64` to `mac-x64`, `osx-arm64` to `mac-m`.
+* **[0.16 Beta 3]** ✔️ Rename `osx-x64` to `mac-intel`, `osx-arm64` to `mac-m`.
 
 🔗 Release notes: https://github.com/atauenis/webone/blob/master/README-0.16-BETA.md
 
