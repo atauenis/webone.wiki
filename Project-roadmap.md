@@ -61,6 +61,8 @@ Ciphers used:
   - 📝 Set `UseMsHttpApi=yes` to use old HttpServer1 instead of HttpServer2 if have problems or to compare 0.15 vs 0.16.
 * **[0.16 Beta 2]** ✔️ Reverted log messages format to similar to used in v0.15.3. TinyCore Linux build is working again.
 
+🔗 Release notes: https://github.com/atauenis/webone/blob/master/README-0.16-BETA.md
+
 ### v0.16 Beta 3
 🕒
 * Seems to be enough stable.
@@ -72,28 +74,32 @@ Ciphers used:
 * **[0.16 Beta 3]** ✔️ Using latest `yt-dlp` instead of obsolete `youtube-dl`.
 * **[0.16 Beta 3]** ✔️ Added automatic build of PAC script, depending on WebOne settings.
 * **[0.16 Beta 3]** ✔️ Added support for non-HTTPS protocols over `CONNECT` method. Now it's possible to use IRC (and not only) over WebOne.
-* --- Here may be splitted to Beta 4 or RC1. If development speed will be too slow. Or all will be in Beta 3 if all tasks will be successful. I don't know at this moment. [@atauenis]
+* **[0.16 Beta 3]** 🕒 Add support to load site certificates from external files.
+* **[0.16 Beta 3]** 🕒 Rename `osx-x64` to `mac-x64`, `osx-arm64` to `mac-m`.
+
+🔗 Release notes: https://github.com/atauenis/webone/blob/master/README-0.16-BETA.md
+
+### v0.16 Beta 4 or RC or RTM
+* Plans may be shortened if implementing will take too much time.
 * **[0.16 Beta]** 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93]. ❔ 
   - May be too difficult to implement. Need community help!
 * **[0.16 Beta]** 🕒 Add chunked transfer support. At least for downloads.
   - ROVP is using content-length-less stream, and videos are downloading incomplete without well-formatted chunks.
   - Support for processing chunked uploads is not a first order task, only download is important.
-* **[0.16 Beta]** 🕒 Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2. If they will be found.
+* **[0.16 Beta]** 🕒 Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2, Beta 3. If they will be found.
 * 🐞 🔍 ⚠️ ⚠️ ⚠️ **Important HttpServer2 & SecureFtpServer tests:** ⚠️ ⚠️ ⚠️ 
 * ⚠️ Test file uploading. Check that Webdav or some strange browsers do not use chunks - it's not supported currently. But if chunked transfer for POST is used, it's need to implement it.
   - Firefox 👍, IE 6 👍, Opera 7 👍.
 * ⚠️ Test content-length-less downloads. HttpServer2 at this moment don't support managing chunked transfers. ~~But, may be, it's not need?~~ **NEED.**
-
-### v0.16.0 Release
-* **[0.16.0]** Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2, Beta 3. If they will be found.
-* **[0.16.0]** Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
 * **[0.16.0]** Fix IBM OS/2 WebExplorer content type parsing bug. Strip Content-Type header value until semicolon for this browser.
   - Check all versions of WE. May be only first are affected? I'm tested on Warp 3, but not tested on Warp 4.x.
   - Sometimes MS IE 3.0 also understand such HTMLs as "unknown type" files.
-* **[0.16.0]** Add setting code page locales by webone.conf or even by User-Agent string.
-* **[0.16.0]** Rename `osx-x64` to `mac-x64`, `osx-arm64` to `mac-m`.
 
-## TODO (v0.17?):
+## TODO (v0.17):
+* Add setting code page locales by webone.conf or even by User-Agent string.
+* Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
+
+## TODO (v0.18?):
 * ❓ Expand Edit Set work to internal pages too.
 * ❓ Find why MSN Messenger is not stable over Proxy.
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
