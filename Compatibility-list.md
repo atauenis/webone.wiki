@@ -62,7 +62,8 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |---|---|---|---|
 |MS IE|1.5|Good|Don't know proxy authentication|
 |MS IE|2.0|Good|Don't know proxy authentication|
-|MS IE|3.0|Perfect||
+|MS IE|3.0 16-bit|Good|Don't well support proxy authentication|
+|MS IE|3.0 32-bit|Perfect||
 |MS IE|4.0|Perfect||
 |MS IE|4.01 SP2|Perfect||
 |MS IE|4.01 Mac|Perfect|[:link:](https://oldbytes.space/@apt@mas.to/109335991682602290) |
