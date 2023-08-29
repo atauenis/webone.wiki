@@ -60,10 +60,10 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 ## Browsers
 |Browser|Version|Score|Notes
 |---|---|---|---|
-|MS IE|1.5|Good|No FTP, Gopher; Don't know proxy authentication|
-|MS IE|2.0|Good|No FTP, Gopher|
+|MS IE|1.5|Good|Don't know proxy authentication|
+|MS IE|2.0|Good|Don't know proxy authentication|
 |MS IE|3.0|Perfect||
-|MS IE|4.0|Good||
+|MS IE|4.0|Perfect||
 |MS IE|4.01 SP2|Perfect||
 |MS IE|4.01 Mac|Perfect|[:link:](https://oldbytes.space/@apt@mas.to/109335991682602290) |
 |MS IE|4.01 CE|Perfect|Windows Mobile 5.0 / CE 5.1|
@@ -84,8 +84,9 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Opera|11.64|Perfect|
 |Opera|12.02|Perfect|
 |Opera|12.18|Usable|User must turn off HSTS after installing Opera because it's not fully disableable|
-|Netscape|2.02|Perfect|Working without problems|
-|Netscape|3.04 Gold|Perfect|Working without problems|
+|Mosaic Netscape|0.9b|Good|Don't understand HTML tag values inside single quote (`'`), only double (`"`) seems to be valid for it.; Don't know proxy authentication|
+|Netscape|2.02|Perfect||
+|Netscape|3.04 Gold|Perfect||
 |Netscape|4.75|Good|Sometimes loses connection (may be a VM or firewall bug)|
 |Mozilla|0.9.9|Perfect||
 |Mozilla|1.0|Perfect||
@@ -102,6 +103,8 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |SeaMonkey|2.53.12|Perfect|Almost no problems on sites, except some CORS banning|
 |Galeon|1.2.0|Perfect||
 |Splashtop Browser|0.2.360|Perfect|Firefox 3.0.4 stripped clone in ASUS Express Gate|
+|NCSA Mosaic|0.6b|Bad|Problems on TCP packet exchange (may be WinXP NTVDM bug?)|
+|NCSA Mosaic|0.7b|Good|Sometimes crashing (because under NTVDM?), but working|
 |Safari|5.1.5|Good|Sometimes crashes on Windows XP, but working perfectly|
 |Google Chrome|79|Tested|~Can play videos via HTML5 + Viewtube-Webone userscript~|
 |Android Browser|2.3.5|Good|Acid3 95/100 without proxy, 93/100 through proxy|
@@ -113,7 +116,6 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Blazer|4.3|Perfect|[:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77)|
 |Netfront|3.0|Perfect|[:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77)|
 |Netfront|3.5|Perfect|[:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77)|
-|WinMosaic|0.6|Bad|Don't support proxies|
 |Highwire|?|Some|Work only in local mode. [:link:](https://www.atari-forum.com/viewtopic.php?p=412752&hilit=WebOne#p412752) |
 |IBM WebExplorer|1.01|Good|No FTP, Gopher; Set proxy options in [such way](https://user-images.githubusercontent.com/4800266/224027181-a07dfb99-2563-494f-9b0d-5b3e4ad59145.png); Set ISO code pages in WebOne configuration for localized content (e.g. `iso-8859-5` for Cyrillic).|
 
