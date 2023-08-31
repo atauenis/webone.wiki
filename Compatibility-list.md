@@ -131,12 +131,18 @@ The list does not include well-known limitations of browsers, related to their r
 |MS IE Setup|5.5 SP2|Good|`ie5setup.exe` can download and install IE|
 |MS IE Setup|6.0 SP1|Good|`ie6setup.exe` can download and install IE|
 |Windows Messenger|4.0|Some|Sometimes work over HTTP gateway to Escargot|
+|Windows Messenger|4.0|Good|[v0.16b3] Work correctly with edit set|
+|MSN Messenger|6.2-escargot|Good|[v0.16b3] Work correctly with edit set over HTTPS|
+|MSN Messenger|7.0|Bad|[v0.16b3] Require HTTPS connect redirect not available at this moment in WebOne. [Hints](https://escargot.chat/services/messenger/forums/110002000196110/ideas-about-getting-back-the-old-patching-method/).|
+|Windows Messenger|4.7|Bad|[v0.16b3] Require HTTPS connect redirect not available at this moment in WebOne|
 |Pocket MSN|5.0|Bad|Have no support for HTTP gateways?|
 |Windows Update Client|5.4.3790|Bad|Cannot work over proxies|
 |Windows Update Client|7.4.7600|Bad|Cannot work over proxies|
 |Windows Update Client|7.6.7600|~~Bad~~|~~Finds updates, but can't download (0x80200011, see note below)~~|
 |Windows Update Client|7.6.7600|Good|Can update OS via LegacyUpdate.net after run `proxycfg -p 192.168.xxx.yyy` & reboot.|
 |Apple Software Update|2.1.3|Some|Can find updates for self and Apple Safari 5.1, but on download says that digital signature is broken.|
+|mIRC|6.1|Good|Working with plain-text servers|
+|mIRC|7.75|Good|Working with plain-text and IRCS servers|
 |Macstodon|0.2.1|Perfect| [:link:](https://mas.to/@smallsco@oldbytes.space/109333357417529891); See [Macstodon readme](https://github.com/smallsco/macstodon) for notes |
 |Mastodon 3.11 for Workgroups|?|Perfect| [:link:](https://github.com/meyskens/mastodon-for-workgroups); probably Macstodon notes also applicable here |
 
