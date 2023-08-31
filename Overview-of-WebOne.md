@@ -1,9 +1,23 @@
-The WebOne Proxy Server is a HTTP 1.0 server that receives requests from classic Internet browsers, then makes a new request to requested remote server (using HTTP/HTTPS 1.1/2.0 and all security things) and returns the requested content with adaptations need to display it in "elderly" browser.
+The WebOne Proxy Server is a HTTP 1.1 server that receives requests from classic Internet browsers, then makes a new request to requested remote server (using HTTPS 1.1/2.0/3.0 and all security things) and returns the requested content with adaptations need to display it in "elderly" browser.
 
-Few tens years ago all access to WWW in some networks was made through proxies. So now this network architecture is back, but for help older systems interact with modern Internet.
+Few tens years ago all access to WWW in some networks was made through proxies (gateways). So now this network architecture is back, but for help older systems interact with modern Internet.
 
-## Network adaptations
-All HTTP traffic from browser is sent to real HTTP and HTTPS servers. If the server can't work in insecure mode, the Proxy retries the request in HTTPS mode. But for client it continues to look like the protocol (regular HTTP 1.0) hasn't changed. So all sites being available again via classic "insecure" HTTP protocol.
+## HTTPS decrypting to HTTP 1.1
+Nowadays almost all Web servers are working over secure HTTPS protocol with 256-bit TLS 1.2/1.3 encryption. But many older Web browsers and software cannot work with this encryption. For them, WebOne is able to accept HTTP 1.0 incoming traffic, then made a request to remote server via HTTP or HTTPS, and return content over plain HTTP.
+
+## HTTPS cipher downgrade
+WebOne can also accept incoming HTTPS-Proxy connections (aka HTTP `CONNECT` method), and work via pseudo-HTTPS. In this mode the proxy server is decrypting TLS 1.2/1.3 tunnel and re-encrypting it to SSL 3.0 tunnel suitable for older software. The limitation is that real certificates are lost, and a fake certificate issued by proxy server is used to sign the SSL traffic.
+
+This feature is available in WebOne v0.16 and up. Supported ciphers include:
+
+* Ssl2 with Rc4 128-bit, Md5 128-bit
+* Ssl3 with TripleDes 168-bit, Sha1 160-bit
+* Tls with Aes256 256-bit, Sha1 160-bit
+* Tls12 with Aes256 256-bit, Sha1 160-bit
+* Test environment: server - Win8.1, clients - Netscape 3, Firefox 3.6, MSIE 5.01.
+
+## Traffic adaptations
+All HTTP traffic from browser is sent to real HTTP and HTTPS servers. If the server can't work in insecure mode, the Proxy retries the request in HTTPS mode. But for client it continues to look like the protocol (regular HTTP 1.0) hasn't changed. So all sites being available again via classic "insecure" HTTP protocol. If the client browser is accessing an URL with `https://` protocol, WebOne will establish secure connection with self.
 
 Because cookies and some headers for HTTPS 1.1/2.0 have slightly different format than for classic HTTP, they are gets edited to HTTP 1.0 syntax, otherwise browsers will reject them.
 
@@ -17,8 +31,10 @@ All content that are text-based (like HTML, CSS, JS) being edited by WebOne. Bin
 
 Some sites or internet applications to display and work correctly in old browsers require manual editing of some content using something like "find and replace" function of text editors. For such cases the proxy can apply all required [[Sets of edits]].
 
-## Codepage convertion
-If [_OutputEncoding_](https://github.com/atauenis/webone/wiki/Configuration-file#server-options) option is set to `AsIs`, the content encoding (code page) aren't changing. Most of modern web is encoded in UTF8. But if you want to use non-UTF-aware browser, WebOne can convert text content to any available encoding. Even alphabet transliteration is available for really old browsers without non-Latin letter support.
+## Code page conversion
+If [_OutputEncoding_](https://github.com/atauenis/webone/wiki/Configuration-file#server-options) option is set to `AsIs`, the content encoding (code page) aren't changing. Most of modern web is encoded in UTF-8. But if you want to use non-UTF-aware browser, WebOne can convert text content to any available encoding. Even alphabet transliteration is available for really old browsers without non-Latin letter support.
+
+Default WebOne configuration defines automatic converting UTF-8 to classic code pages for all historical browsers without UTF-8 support.
 
 All content from remote servers is downloaded by WebOne using encoding said in Content-type header or by finding Byte Order Mark. But for servers with invalid UTF-8 content you may set forced downloading using selected code page in webone.conf. _Currently it's [_ForceUtf8_](https://github.com/atauenis/webone/wiki/Configuration-file#forceutf8-list) section but probably it will be changed in later nightly builds_
 
@@ -32,6 +48,9 @@ Older browsers cannot correctly display "Wayback Machine doesn't have that page 
 
 ## File format converting
 Because older browsers cannot correctly display pictures in WebP and PNG formats, WebOne can convert them to acceptable [[picture formats]] like GIF or even XBM. This feature also can be used to convert video files, if the Proxy is running on a fast modern machine with fast Internet connection. All format converting things is configured via Edit Sets with `OnContentType` detection rule ([syntax](https://github.com/atauenis/webone/wiki/Sets-of-edits#oncontenttype)).
+
+## Other protocols support
+All HTTPS proxies by the protocol are able to work with other protocols, such as IRC, MSNP or FTP. For them, a HTTPS proxy such as WebOne is establishing a TCP tunnel to remote server. Just like other SSL downgrade software, such as ProxHttpsProxyMII, WebOne can change encryption algorithm used in tunnel from TLS 1.3 to TLS 1.0 or SSL 3.0.
 
 ## Anything more?
 I (the main developer, Alexander "atauenis" Tauenis) have many ideas about what can be added to the Proxy, but if you have own suggestions, you may leave them in [GitHub Issues](https://github.com/atauenis/webone/issues).
