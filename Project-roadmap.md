@@ -64,7 +64,7 @@ Ciphers used:
 🔗 Release notes: https://github.com/atauenis/webone/blob/master/README-0.16-BETA.md
 
 ### v0.16 Beta 3
-🕒
+✔️ Released.
 * Seems to be enough stable.
 * **[0.16 Beta 3]** ✔️ Fixed `Error while loading configuration: String '31.12.2070 23:59 +0' was not recognized as a valid DateTime.` (https://github.com/atauenis/webone/issues/97).
 * **[0.16 Beta 3]** ✔️ Fixed `/etc/systemd/system/webone.service` and `/etc/logrotate.d/webone` file mode, now `644`. The bug first appear in version 0.10.x.
@@ -79,29 +79,36 @@ Ciphers used:
 
 🔗 Release notes: https://github.com/atauenis/webone/blob/master/README-0.16-BETA.md
 
-### v0.16 Beta 4 or RC or RTM
+### v0.16 RC or RTM
 * Plans may be shortened if implementing will take too much time.
-* **[0.16 Beta]** 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93]. ❔ 
+* **[0.16.0]** 🕒 Add redirect for CONNECT method for some domains. This will bring back MSN Messenger to work with Escargot without .exe patch.
+* **[0.16.0]** 🕒 Add enable/disable CERN mode via webone.conf.
+* **[0.16.0]** 🕒 Replace `'` with `"` in internal status page (for NSCA/Netscape Mosaic 0.7, 0.9).
+* **[0.16.0]** 🕒 Add support for de-SSL-ize traffic via CONNECT.
+* **[0.16.?]** Fix IBM OS/2 WebExplorer content type parsing bug. Strip Content-Type header value until semicolon for this browser.
+  - Check all versions of WE. May be only first are affected? I'm tested on Warp 3, but not tested on Warp 4.x.
+  - Sometimes MS IE 3.0 also understand such HTMLs as "unknown type" files.
+* **[0.16.?]** 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93]. ❔ 
   - May be too difficult to implement. Need community help!
-* **[0.16 Beta]** 🕒 Add chunked transfer support. At least for downloads.
+  - `SslSiteCertGenerator` may be replacement for this. But I'm not so skilled with OpenSSL/NSS apps.
+* **[0.16.?]** 🕒 Add chunked transfer support. At least for downloads. ❔ 
   - ROVP is using content-length-less stream, and videos are downloading incomplete without well-formatted chunks.
   - Support for processing chunked uploads is not a first order task, only download is important.
-* **[0.16 Beta]** 🕒 Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2, Beta 3. If they will be found.
+  - Also may be difficult.
+* **[0.16.0]** 🕒 Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2, Beta 3. If they will be found.
 * 🐞 🔍 ⚠️ ⚠️ ⚠️ **Important HttpServer2 & SecureFtpServer tests:** ⚠️ ⚠️ ⚠️ 
 * ⚠️ Test file uploading. Check that Webdav or some strange browsers do not use chunks - it's not supported currently. But if chunked transfer for POST is used, it's need to implement it.
   - Firefox 👍, IE 6 👍, Opera 7 👍.
 * ⚠️ Test content-length-less downloads. HttpServer2 at this moment don't support managing chunked transfers. ~~But, may be, it's not need?~~ **NEED.**
-* **[0.16.0]** Fix IBM OS/2 WebExplorer content type parsing bug. Strip Content-Type header value until semicolon for this browser.
-  - Check all versions of WE. May be only first are affected? I'm tested on Warp 3, but not tested on Warp 4.x.
-  - Sometimes MS IE 3.0 also understand such HTMLs as "unknown type" files.
 
 ## TODO (v0.17):
 * Add setting code page locales by webone.conf or even by User-Agent string.
 * Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
+* Add support for customize status page.
+* New YouTube player with navigation.
 
 ## TODO (v0.18?):
 * ❓ Expand Edit Set work to internal pages too.
-* ❓ Find why MSN Messenger is not stable over Proxy.
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
 * ❓ Windows Update -> LegacyUpdate.net redirect.
   - Add~~ed~~ redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
