@@ -55,7 +55,6 @@ Ubuntu 22.04, 22.10, 23.04 and later versions [have](https://ubuntu.com/blog/ins
    ```
    - :bulb: If installation seems to be very huge, install WebOne package with `--no-install-recommends` argument.
    - For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.15.3`**&**`amd64`**) also may be different.
-   - [07.07.2023] For Debian 12 it is possible to use `https://packages.microsoft.com/config/debian/11/packages-microsoft-prod.deb` package instead of "designed" for Debian 12 one. Currently Microsoft servers are misconfigured, so there's no `dotnet-runtime-6.0` package for Bookworm, but one for Bullseye is working great. [Monitoring link](https://packages.microsoft.com/debian/12/prod/pool/main/d/): if 404 error is gone, the bug is fixed.
 2. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -77,6 +76,8 @@ These distributions does not providing real package for `youtube-dl`. To use `yt
 YouTubeDlApp=yt-dlp
 ```
 📖 [Documentation](https://github.com/atauenis/webone/wiki/Configuration-file#youtubedlapp-ffmpegapp).
+
+📰 The next version of WebOne, v0.16, will use `yt-dlp` by default. However, it will not conflict with custom configuration files.
 
 ## Install on Fedora
 There are RPM packages for Fedora 33 and newer. They also should work with forks of these distributions (like CentOS 7+, CentOS Stream and Red Hat Enterprise Linux 7+).
