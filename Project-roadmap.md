@@ -81,6 +81,7 @@ Ciphers used:
 
 ### v0.16 RC or RTM
 * Plans may be shortened if implementing will take too much time.
+* **[0.16.0]** 🕒 https://github.com/atauenis/webone/discussions/47
 * **[0.16.0]** 🕒 Add redirect for CONNECT method for some domains. This will bring back MSN Messenger to work with Escargot without .exe patch.
 * **[0.16.0]** 🕒 Add enable/disable CERN mode via webone.conf.
 * **[0.16.0]** 🕒 Replace `'` with `"` in internal status page (for NSCA/Netscape Mosaic 0.7, 0.9).
