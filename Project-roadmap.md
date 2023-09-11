@@ -83,8 +83,10 @@ Ciphers used:
 * Plans may be shortened if implementing will take too much time.
 * **[0.16.0]** 🕒 https://github.com/atauenis/webone/discussions/47
 * **[0.16.0]** 🕒 Add redirect for CONNECT method for some domains. This will bring back MSN Messenger to work with Escargot without .exe patch.
-* **[0.16.0]** 🕒 Add enable/disable CERN mode via webone.conf.
-* **[0.16.0]** 🕒 Replace `'` with `"` in internal status page (for NSCA/Netscape Mosaic 0.7, 0.9).
+* **[0.16.0]** ✔️ Fixed work of links in status page and FTP client in NCSA/Netscape Mosaic 0.7, 0.9.
+* **[0.16.0]** ✔️ Fixed work of FTP:// links processing via Netscape Mosaic 0.9.
+* **[0.16.0]** ✔️ Added `AllowNonHttpsCONNECT` option which allows enable/disable support for protocols like MSNP, IRC, POP3, SMTP over HTTPS proxy.
+* **[0.16.0]** ✔️  Fixed `System.Net.Sockets.TcpListener.TcpListener(int)' is obsolete: '"This method has been deprecated. Please use TcpListener(IPAddress localaddr, int port) instead.` compiler warning.
 * **[0.16.0]** 🕒 Add support for de-SSL-ize traffic via CONNECT.
 * **[0.16.?]** Fix IBM OS/2 WebExplorer content type parsing bug. Strip Content-Type header value until semicolon for this browser.
   - Check all versions of WE. May be only first are affected? I'm tested on Warp 3, but not tested on Warp 4.x.
