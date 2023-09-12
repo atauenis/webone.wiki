@@ -49,8 +49,13 @@ Older browsers cannot correctly display "Wayback Machine doesn't have that page 
 ## File format converting
 Because older browsers cannot correctly display pictures in WebP and PNG formats, WebOne can convert them to acceptable [[picture formats]] like GIF or even XBM. This feature also can be used to convert video files, if the Proxy is running on a fast modern machine with fast Internet connection. All format converting things is configured via Edit Sets with `OnContentType` detection rule ([syntax](https://github.com/atauenis/webone/wiki/Sets-of-edits#oncontenttype)).
 
+## Playing YouTube videos
+WebOne also makes possible to watch videos from YouTube and some other online video services. The Retro Online Video Player can even convert codecs to make the video compatible with older players (such as Flash plugin or Windows Media 6.4 plugin) and slow PCs. See [[YouTube playback]] article for details.
+
 ## Other protocols support
-All HTTPS proxies by the protocol are able to work with other protocols, such as IRC, MSNP or FTP. For them, a HTTPS proxy such as WebOne is establishing a TCP tunnel to remote server. Just like other SSL downgrade software, such as ProxHttpsProxyMII, WebOne can change encryption algorithm used in tunnel from TLS 1.3 to TLS 1.0 or SSL 3.0.
+All HTTPS proxies by the protocol are able to work with other protocols, such as IRC/IRCS, MSN Messenger or FTP. For them, a HTTPS proxy such as WebOne is establishing a TCP tunnel to remote server. Just like other SSL downgrade software, such as ProxHttpsProxyMII, WebOne can change encryption algorithm used in tunnel from TLS 1.3 to TLS 1.0 or SSL 3.0.
+
+The list of supported applications includes, for example, mIRC client and some versions of MSN Messenger (Windows .NET Messenger).
 
 ## Anything more?
 I (the main developer, Alexander "atauenis" Tauenis) have many ideas about what can be added to the Proxy, but if you have own suggestions, you may leave them in [GitHub Issues](https://github.com/atauenis/webone/issues).
