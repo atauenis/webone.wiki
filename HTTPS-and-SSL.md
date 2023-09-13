@@ -1,0 +1,53 @@
+WebOne since version 0.16 is supporting work as HTTPS and TLS gateway. So you may open `https://` websites through old browsers and WebOne, and get access SSL/TLS-based servers from applications that can work with HTTPS proxies.
+
+For such software, the proxy server is able to downgrade security level to compatible.
+
+## Common
+The HTTPS downgrade feature (which actually is TLS traffic decrypting and then new SSL/TLS encrypting via WebOne) replaces original server's certificate with WebOne's own certificate. All certificates are signed by proxy server's root certificate, so it must be imported to web browser's certificate authority store to made HTTPS working.
+
+Proxy server's root certificate is unique for each WebOne installation, and gets generated on first run of WebOne. To download it, open proxy's status page (https://localhost:8080/), and download the certificate file.
+
+Microsoft Internet Explorer, Apple Safari and Google Chrome (including other Chromium-based browsers such as Opera 15+, Yandex, Atom, Otter) is using system-wide root certificate store.
+
+## Client requirements
+At this moment, the minimum level of SSL support is:
+* Protocol: SSL 3.0 (2.0 is also sometimes work)
+* Cypher strength: 128-bit Triple-DES
+* Certificate signing: SHA256
+
+So, HTTPS through WebOne is working with these apps:
+* Microsoft Internet Explorer: 6.0 and up on Windows XP SP3 or Vista+.
+* Mozilla: 1.4 and up.
+* Netscape: 7.1 and up.
+* Firefox, SeaMonkey: all versions.
+* Opera: 9.64+ (probably 6.0+ should too).
+* Safari: 3.0+ on MacOS X 10.5+ or Windows XP SP3 or Vista+.
+* Windows SSL applications like MSN Messenger 4.7+: Windows XP SP3 or Vista+.
+* Linux SSL applications: all which use OpenSSL 0.9.8o or newer.
+* Google Chrome: 38+ on Windows XP SP2 and all versions on SP3 or Vista+.
+
+The maximum available level is TLS 1.2 with 256-bit AES cyphers. It's compatible with Firefox 3.x, Internet Explorer 8 (on Windows 7), Chrome 47 and similar "modern" software.
+
+Partial work of HTTPS (with warning messages) is also may be available in:
+* Microsoft Internet Explorer 4.0-6.0 on all OS (with 128-bit update).
+* Netscape Navigator 3.0, 4.x (non-export editions).
+
+## System-specific notes
+### Windows clients
+In some cases, the certificate does not installing properly with automatically detected settings. So it's need to specify store location:
+
+![Root Certificate](https://github.com/atauenis/webone/assets/4800266/9caa1e0e-5920-46eb-ba43-21c92aefa36d)
+
+If you have troubles with SSL/TLS on Windows XP or Server 2003, try to install updates: 
+[SSL Updates XP.zip](https://github.com/atauenis/webone/files/12597105/SSL.Updates.XP.zip). On Vista or Server 2008 - try to install SP2.
+
+On Windows systems before XP SP3, HTTPS will work only with software with own SSL module. So, Firefox will open HTTPS sites, and Internet Explorer or MSN Messenger will not. This is caused by absence of SHA256 support in OS. However, if you won't install WebOne CA certificate, IE (even 4.0 with 128-bit update) will open HTTPS sites with warning message. Sadly, but MSN Messenger 4.7+ still won't connect (it unable to bypass certificate warning).
+
+### OS/2 clients
+The IBM Web Browser included in OS/2 Warp 4.52 is based on a early build of Mozilla Suite (rv:0.9.2 aka Netscape 6.0). It does not include SHA256 support, so does not work with HTTPS via WebOne. You need to install a newer version of Mozilla or Firefox.
+
+## Links
+* https://support.globalsign.com/ssl/ssl-certificates-life-cycle/sha-256-compatibility
+* https://techcommunity.microsoft.com/t5/core-infrastructure-and-security/sha2-and-windows/ba-p/1128617
+* https://www.emailarchitect.net/easendmail/sdk/html/object_tls12_a.htm
+* https://web.archive.org/web/20131226222853/http://blogs.msdn.com/b/ieinternals/archive/2009/06/19/windows-7-support-for-tls-and-ciphers.aspx
