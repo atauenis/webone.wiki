@@ -15,6 +15,7 @@
 Web standards timeline:
 * [[Graphics support|Picture formats]]
 * [[CSS support|Changes-in-CSS]]
+* [[HTTPS and SSL]]
 * [[HSTS]]
 
 Troubleshooting guides:
