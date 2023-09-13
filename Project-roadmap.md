@@ -86,8 +86,8 @@ Ciphers used:
 * **[0.16.0]** ✔️ Fixed work of links in status page and FTP client in NCSA/Netscape Mosaic 0.7, 0.9.
 * **[0.16.0]** ✔️ Fixed work of FTP:// links processing via Netscape Mosaic 0.9.
 * **[0.16.0]** ✔️ Added `AllowNonHttpsCONNECT` option which allows enable/disable support for protocols like MSNP, IRC, POP3, SMTP over HTTPS proxy.
-* **[0.16.0]** ✔️  Fixed `System.Net.Sockets.TcpListener.TcpListener(int)' is obsolete: '"This method has been deprecated. Please use TcpListener(IPAddress localaddr, int port) instead.` compiler warning.
-* **[0.16.0]** 🕒 Add support for de-SSL-ize traffic via CONNECT.
+* **[0.16.0]** ✔️ Fixed `System.Net.Sockets.TcpListener.TcpListener(int)' is obsolete: '"This method has been deprecated. Please use TcpListener(IPAddress localaddr, int port) instead.` compiler warning.
+* **[0.16.0]** 🕒 Add domain name instead of `[SSL]` in log entries.
 * **[0.16.?]** Fix IBM OS/2 WebExplorer content type parsing bug. Strip Content-Type header value until semicolon for this browser.
   - Check all versions of WE. May be only first are affected? I'm tested on Warp 3, but not tested on Warp 4.x.
   - Sometimes MS IE 3.0 also understand such HTMLs as "unknown type" files.
@@ -105,10 +105,12 @@ Ciphers used:
 * ⚠️ Test content-length-less downloads. HttpServer2 at this moment don't support managing chunked transfers. ~~But, may be, it's not need?~~ **NEED.**
 
 ## TODO (v0.17):
+* Add support for de-SSL-ize traffic via CONNECT.
 * Add setting code page locales by webone.conf or even by User-Agent string.
 * Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
 * Add support for customize status page.
 * New YouTube player with navigation.
+* Add Microsoft.com/ISAPI link database?
 
 ## TODO (v0.18?):
 * ❓ Expand Edit Set work to internal pages too.
