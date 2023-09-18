@@ -37,7 +37,7 @@ Partial work of HTTPS (with warning messages) is also may be available in:
 * Netscape Navigator 3.0, 4.x (non-export editions).
 * Opera 6.0 and up.
 
-## System-specific notes
+## Client-specific notes
 ### Windows clients
 In some cases, the certificate does not installing properly with automatically detected settings. So it's need to specify store location:
 
@@ -47,6 +47,11 @@ If you have troubles with SSL/TLS on Windows XP or Server 2003, try to install u
 [SSL Updates XP.zip](https://github.com/atauenis/webone/files/12597105/SSL.Updates.XP.zip). On Vista or Server 2008 - try to install SP2.
 
 On Windows systems before XP SP3, HTTPS will work only with software with own SSL module. So, Firefox will open HTTPS sites, and Internet Explorer or MSN Messenger will not. This is caused by absence of SHA256 support in OS. However, if you won't install WebOne CA certificate, IE (even 4.0 with 128-bit update) will open HTTPS sites with warning message. Sadly, but MSN Messenger 4.7+ still won't connect (it unable to bypass certificate warning).
+
+### Miranda NG
+If you're running Miranda NG on systems without SHA2 support (like Windows XP SP2), it's need to disable certificate validating. This will solve SSL connection failures.
+
+![MirandaICQ](https://github.com/atauenis/webone/assets/4800266/1d661e21-1376-4d3a-9433-b4b8e91915b8)
 
 ### OS/2 clients
 The IBM Web Browser included in OS/2 Warp 4.52 is based on a early build of Mozilla Suite (rv:0.9.2 aka Netscape 6.1). It does not include SHA256 support, so does not work with HTTPS via WebOne. You need to install a newer version of Mozilla or Firefox.
