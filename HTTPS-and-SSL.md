@@ -7,7 +7,7 @@ The HTTPS downgrade feature (which actually is TLS traffic decrypting and then n
 
 Proxy server's root certificate is unique for each WebOne installation, and gets generated on first run of WebOne. To download it, open proxy's status page (https://localhost:8080/), and download the certificate file.
 
-Microsoft Internet Explorer, Apple Safari and Google Chrome (including other Chromium-based browsers such as Opera 15+, Yandex, Atom, Otter) are using operating system root certificate store. Mozilla-based applications are using own store, configurable via browser's preferences.
+Microsoft Internet Explorer, Apple Safari and Google Chrome (including other Chromium-based browsers such as Opera 15+, Yandex, Atom, Otter) are using operating system root certificate store. Mozilla-based applications and Opera browser are using own store, configurable via browser's preferences.
 
 ## Client requirements
 At this moment, the minimum level of SSL support is:
@@ -17,12 +17,12 @@ At this moment, the minimum level of SSL support is:
 
 So, HTTPS through WebOne is working with these apps:
 * Microsoft Internet Explorer: 6.0 and up on Windows XP SP3 or Vista+.
-* Mozilla: 1.4 and up.
-* Netscape: 7.1 and up.
+* Mozilla: 1.7 and up.
+* Netscape: 7.2 and up.
 * Firefox, SeaMonkey: all versions.
-* Opera: 9.0+.
-* Safari: 3.0+ on MacOS X 10.5+ or Windows XP SP3 or Vista+.
-* Windows SSL applications like MSN Messenger 4.7+: Windows XP SP3 or Vista+.
+* Opera: 9.0 and up.
+* Safari: 3.0 and up on MacOS X 10.5+ or Windows XP SP3 or Vista+.
+* Windows SSL applications: Windows XP SP3 or Vista+.
 * Linux SSL applications: all which use OpenSSL 0.9.8o or newer.
 * MacOS X SSL applications: MacOS X 10.5+.
 * Konqueror: 3.5.6 and up.
@@ -36,6 +36,7 @@ Partial work of HTTPS (with warning messages) is also may be available in:
 * Microsoft Internet Explorer 4.0-6.0 on all OS (with 128-bit update).
 * Netscape Navigator 3.0, 4.x (non-export editions).
 * Opera 6.0 and up.
+* Mozilla 1.4 and up.
 
 ## Client-specific notes
 ### Windows clients
@@ -43,13 +44,14 @@ In some cases, the certificate does not installing properly with automatically d
 
 ![Root Certificate](https://github.com/atauenis/webone/assets/4800266/9caa1e0e-5920-46eb-ba43-21c92aefa36d)
 
-If you have troubles with SSL/TLS on Windows XP, try to install updates: 
-[SSL Updates XP.zip](https://github.com/atauenis/webone/files/12597105/SSL.Updates.XP.zip). On Vista or Server 2008 - try to install SP2. On Windows Server 2003 - KB938397 or KB968730 is required.
+Windows XP SP2 and earlier versions have no internal support for SHA256. On these systems Firefox/Opera will open HTTPS sites, and Internet Explorer will not. Also software like MSN Messenger will not connect to server because unable to verify SSL certificate. The temporary solution is to not install WebOne CA certificate, and at least MSIE (even 4.0 with 128-bit update) will open HTTPS sites with a warning message box. Sadly, but this won't enable work of MSN Messenger, as it is unable to bypass certificate warning.
 
-On Windows systems before XP SP3, HTTPS will work only with software with own SSL module. So, Firefox will open HTTPS sites, and Internet Explorer or MSN Messenger will not. This is caused by absence of SHA256 support in OS. However, if you won't install WebOne CA certificate, IE (even 4.0 with 128-bit update) will open HTTPS sites with warning message. Sadly, but MSN Messenger 4.7+ still won't connect (it unable to bypass certificate warning).
+On Windows Server 2003 the SHA256 support is available after install of KB938397 or KB968730. So they are required.
+
+Windows XP SP3 and Vista/Server 2008 have proper support for WebOne certificates. However, if you're experiencing problems, try to install updates: [SSL Updates XP.zip](https://github.com/atauenis/webone/files/12597105/SSL.Updates.XP.zip).
 
 ### Miranda NG
-If you're running Miranda NG on systems without SHA2 support (like Windows XP SP2), it's need to disable certificate validating. This will solve SSL connection failures.
+If you're running Miranda NG on systems without SHA256 support (like Windows XP SP2), it's need to disable certificate validating. This will solve SSL connection failures.
 
 ![MirandaICQ](https://github.com/atauenis/webone/assets/4800266/1d661e21-1376-4d3a-9433-b4b8e91915b8)
 
@@ -58,6 +60,9 @@ Support for SHA256 certificates is also available in [Blackwingcat](http://blog.
 
 ### OS/2 clients
 The IBM Web Browser included in OS/2 Warp 4.52 is based on a early build of Mozilla Suite (rv:0.9.2 aka Netscape 6.1). It does not include SHA256 support, so does not work with HTTPS via WebOne. You need to install a newer version of Mozilla or Firefox.
+
+### E-Mail SSL support
+WebOne currently does not have support for processing [STARTTLS](https://en.wikipedia.org/wiki/Opportunistic_TLS) method for E-Mail protocols (POP3, IMAP, SMTP, etc).
 
 ## Server configuring
 Options of HTTPS/SSL proxy are configuring via [`[SecureProxy]`](https://github.com/atauenis/webone/wiki/Configuration-file#secureproxy-section) section of configuration file(s).
