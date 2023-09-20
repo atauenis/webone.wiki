@@ -117,7 +117,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Blazer|4.3|Perfect|[:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77)|
 |Netfront|3.0|Perfect|[:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77)|
 |Netfront|3.5|Perfect|[:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77)|
-|Highwire|?|Some|Work only in local mode. [:link:](https://www.atari-forum.com/viewtopic.php?p=412752&hilit=WebOne#p412752) |
+|Highwire|?|Some|Work only in alternate mode. [:link:](https://www.atari-forum.com/viewtopic.php?p=412752&hilit=WebOne#p412752) |
 |IBM WebExplorer|1.01|Good|No FTP, Gopher; Set proxy options in [such way](https://user-images.githubusercontent.com/4800266/224027181-a07dfb99-2563-494f-9b0d-5b3e4ad59145.png); Set ISO code pages in WebOne configuration for localized content (e.g. `iso-8859-5` for Cyrillic).|
 
 The list does not include well-known limitations of browsers, related to their rendering engines.
@@ -132,6 +132,7 @@ The list does not include well-known limitations of browsers, related to their r
 |MS IE Setup|6.0 SP1|Good|`ie6setup.exe` can download and install IE|
 |Windows Messenger|4.0|Some|Sometimes work over HTTP gateway to Escargot|
 |Windows Messenger|4.0|Good|[v0.16b3] Work correctly with edit set|
+|MSN Messenger|4.6|Good|[v0.16b3] Work correctly with edit set|
 |MSN Messenger|6.2-escargot|Good|[v0.16b3] Work correctly with edit set over HTTPS|
 |MSN Messenger|7.0|Good|[v0.16] Work correctly with edit set over HTTPS|
 |MSN Messenger|8.1|Good|[v0.16] Work correctly with edit set over HTTPS|
@@ -153,6 +154,7 @@ The list does not include well-known limitations of browsers, related to their r
 |---|---|---|---|
 |mIRC|6.1|Good|Working with plain-text servers|
 |mIRC|7.75|Good|Working with plain-text and IRCS servers|
+|Outlook Express|6.0 SP1|None|Doesn't support proxies for everything else that HTTPMail protocol|
 
 ## HTML Applications
 |App|Version|Score|Notes
@@ -180,8 +182,8 @@ Name|URL|Browser|WebOne version|Notes|
 |The Drudge Report 2020| http://www.drudgereport.com|IE 3/Netscape 3|Any|Set `UserAgent=Mozilla/4.75 [en] (Windows NT 5.0; U)` to get away `error 1010` message.|
 |VOGONS|http://www.vogons.org/|Any|0.11.0|Can't log in.|
 |YouTube|http://www.youtube.com/watch?v=...|K-Meleon 75.1|0.10.2|No video playback: `Error: Untrusted URL: https://somedomain.googlevideo.com/videoplayback?......`|
-|GitHub|http://github.com/|Chrome 88|0.10.5|Cannot log in in local mode ("What‽ Your browser did something unexpected. Please contact us if the problem persists."). Probably, GitHub detecting that there is a proxy or bot.|
-|phpBB 3.3 forums|e.g. http://atari-forum.com/|Any|0.10.5|Can't log in in local mode|
+|GitHub|http://github.com/|Chrome 88|0.10.5|Cannot log in in alternate mode ("What‽ Your browser did something unexpected. Please contact us if the problem persists."). Probably, GitHub detecting that there is a proxy or bot.|
+|phpBB 3.3 forums|e.g. http://atari-forum.com/|Any|0.10.5|Can't log in in alternate mode|
 |IPv6 sites|e.g. http://6.ifconfig.pro/|Any|0.10.6|Operating correctly|
 |IPv6 sites by IP|e.g. http://[2604:180:f1::92]/|Any|0.10.6|Returning `Bad Request (Invalid url: http://[2604:8088/)`|
 |How's My SSL|https://www.howsmyssl.com/|Any|0.12.0|`UnknownError` and SSL bad news in suberror when running in Win11 21H2. In Win8.1 all great. Probably an Windows SChannel bug.|
