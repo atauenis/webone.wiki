@@ -79,35 +79,35 @@ Ciphers used:
 
 🔗 Release notes: https://github.com/atauenis/webone/blob/master/README-0.16-BETA.md
 
-### v0.16 RC or RTM
+### v0.16.0 RTM
 * Plans may be shortened if implementing will take too much time.
-* **[0.16.0]** 🕒 https://github.com/atauenis/webone/discussions/47
-* **[0.16.0]** 🕒 Add redirect for CONNECT method for some domains. This will bring back MSN Messenger to work with Escargot without .exe patch.
+* **[0.16.0]** 💬 https://github.com/atauenis/webone/discussions/47
+* **[0.16.0]** ✔️ Add redirect for CONNECT method for some domains.
 * **[0.16.0]** ✔️ Fixed work of links in status page and FTP client in NCSA/Netscape Mosaic 0.7, 0.9.
 * **[0.16.0]** ✔️ Fixed work of FTP:// links processing via Netscape Mosaic 0.9.
 * **[0.16.0]** ✔️ Added `AllowNonHttpsCONNECT` option which allows enable/disable support for protocols like MSNP, IRC, POP3, SMTP over HTTPS proxy.
 * **[0.16.0]** ✔️ Fixed `System.Net.Sockets.TcpListener.TcpListener(int)' is obsolete: '"This method has been deprecated. Please use TcpListener(IPAddress localaddr, int port) instead.` compiler warning.
-* **[0.16.0]** 🕒 Add domain name instead of `[SSL]` in log entries.
-* **[0.16.?]** Fix IBM OS/2 WebExplorer content type parsing bug. Strip Content-Type header value until semicolon for this browser.
+* **[0.16.0]** ✔️ Add domain name instead of `[SSL]` in log entries.
+* 🐞 Known that length-less files are not always properly downloading. [#103]
+
+### v0.16.1
+* **[0.16.1]** Fix IBM OS/2 WebExplorer content type parsing bug. Strip Content-Type header value until semicolon for this browser.
   - Check all versions of WE. May be only first are affected? I'm tested on Warp 3, but not tested on Warp 4.x.
   - Sometimes MS IE 3.0 also understand such HTMLs as "unknown type" files.
-* **[0.16.?]** 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93]. ❔ 
+* **[0.16.1]** Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
+* **[0.16.1]** Think about flexbox support for some Mozillas. Even Firefox 2 have support for `display: -moz-flex` which is a bit similar to modern flexbox (but have some differences). Gecko 1.7 also have some `-moz-box-flex` CSS options.
+
+### v0.16.2 (?)
+* **[0.16.2]** 🕒 Fix [103](https://github.com/atauenis/webone/issues/103). ⚠️
+  - Add chunked transfer support. At least for downloads.
+  - May be difficult to do.
+* **[0.16.2]** 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93]. ❔ 
   - May be too difficult to implement. Need community help!
   - `SslSiteCertGenerator` may be replacement for this. But I'm not so skilled with OpenSSL/NSS apps.
-* **[0.16.?]** 🕒 Add chunked transfer support. At least for downloads. ❔ 
-  - ROVP is using content-length-less stream, and videos are downloading incomplete without well-formatted chunks.
-  - Support for processing chunked uploads is not a first order task, only download is important.
-  - Also may be difficult.
-* **[0.16.0]** 🕒 Fix HTTP/HTTPS-related problems found in Beta 1, Beta 2, Beta 3. If they will be found.
-* 🐞 🔍 ⚠️ ⚠️ ⚠️ **Important HttpServer2 & SecureFtpServer tests:** ⚠️ ⚠️ ⚠️ 
-* ⚠️ Test file uploading. Check that Webdav or some strange browsers do not use chunks - it's not supported currently. But if chunked transfer for POST is used, it's need to implement it.
-  - Firefox 👍, IE 6 👍, Opera 7 👍.
-* ⚠️ Test content-length-less downloads. HttpServer2 at this moment don't support managing chunked transfers. ~~But, may be, it's not need?~~ **NEED.**
 
-## TODO (v0.17):
+## TODO (v0.17?):
 * Add support for de-SSL-ize traffic via CONNECT.
 * Add setting code page locales by webone.conf or even by User-Agent string.
-* Made hiding internal pages's CSS for browsers by user-agent string. For example, IBM WebExplorer shows it as plain text (unwanted condition).
 * Add support for customize status page.
 * New YouTube player with navigation.
 * Add Microsoft.com/ISAPI link database?
@@ -132,4 +132,4 @@ Ciphers used:
 * macOS package
 * GUI
 * Android version
-* Other protocol support: POP3, SMTP, IMAP, FTP, GOPHER, MSN, ICQ, etc (fantasies :) )
+* Other protocol support: POP3, SMTP, IMAP, FTP, GOPHER, etc (fantasies :) )
