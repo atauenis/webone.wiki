@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.15.2._
+_The article contains information related to WebOne version 0.16.0._
 
 # Common
 ## Location
@@ -54,6 +54,7 @@ The section configures common proxy server settings.
 * **UpperProxy** - another upper proxy server (if any) or `no` to don't use any upper proxies. If value is not set, system-wide proxy settings will be used. Default: **use system proxy settings**.
 * **PageStyleHtml** - style of internal pages (HTML 3.2, not CSS). This allows set custom colors for internal pages (text/bgcolor/link/vlink/alink="#RRGGBB") even in browsers without CSS support. Default: **empty**.
 * **EnableWebFtp** - enable built-in [FTP client](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers). Default: **enable**.
+* **UseMsHttpApi** - enable legacy traffic processing code. Useful to solve problems with communicating with the proxy if any (but this option will also disable SSL&FTP support) Default: **no**.
 
 ## [HostNames] list
 List of alternate server host names. If WebOne is running on a public VPS, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`. By default, this list contains only `DefaultHostName`, all local IPs, `127.0.0.1`, `[::1]` and `localhost`.
@@ -165,24 +166,56 @@ If you want to limit access through proxy only to particular web sites, enter pa
 ## [IpWhiteList] section
 To limit access to the proxy only for clients with particular IP addresses, enter them here. All other clients will no able to use proxy. This feature is intended for private proxies running on public servers (with "white" IP).
 
+# HTTPS/SSL proxy and non-HTTP protocols support
+According to [RFC9110, §9.3.6](https://httpwg.org/specs/rfc9110.html#rfc.section.9.3.6), HTTPS proxies are using HTTP 1.1 protocol only for initial connection establishing (the `CONNECT` method). Then the proxy is working as agent which is keeping a low-level TCP tunnel between the client and the server. As result any HTTPS proxy, such as WebOne, can transfer any TCP/IP based protocol, not limiting to HTTP/HTTPS. The traffic encryption used in HTTPS and other SSL/TLS-based protocols are identical. And some other protocols, compatible with HTTPS proxies, are not using encryption at all.
+
+:information_source: **See full article about the [[HTTPS and SSL]].**
+
+## [SecureProxy] section
+This section configures work of HTTPS/SSL Proxy Server.
+
+* **SslEnable** - enable HTTPS proxy. Default: **yes**.
+* **SslCertificate** - path to CA certificate file. Default: **`ssl.crt`**.
+* **SslPrivateKey** - path to CA certificate private key file. Default: **`ssl.key`**.
+* **SslProtocols** - versions of SSL/TLS protocols used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.security.authentication.sslprotocols?view=net-6.0)). Default: **`0` (let OS choice)**.
+* **SslRootValidAfter** - begin of life period of CA Certificate. Default: **1970-01-01 00:00:00+0**.
+* **SslRootValidBefore** - end of life period of CA Certificate. Default: **2070-12-31 23:59:00+0**.
+* **SslHashAlgorithm** - signature algorithm for CA certificate (MD5, SHA1 are ok for old browsers; SHA256, SHA384, SHA512 for modern). Default: **`SHA1`**.
+* **SslRootSubject** - subject string of CA certificate. Default: **`C=SU, O=MITM Proxy, OU=This is not really secure connection, CN=WebOne Certificate Authority`**.
+* **SslCertVaildBeforeNow** - begin of life period of sites certificates (relative to today). Default: **-7 days**.
+* **SslCertVaildAfterNow** - end of life period of sites certificates (relative to today): **+7 days**.
+* **SslSiteCerts** - path to site certificate files (if use external generator). Default: **blank, unused**.
+* **SslSiteCertGenerator** - external utility which will generate site certificates and private keys. Default: **blank, unused**.
+* **AllowNonHttpsCONNECT** - allow use HTTPS proxy tunnel (`CONNECT` method) with non-HTTPS protocols. Default: **yes**.
+
+All CA certificate generator options are used only when `.crt` and `.key` files are not exist, and WebOne is attempting to build them from scratch. It's not possible to update existing CA certificate without its delete and then re-creation.
+
+## [NonHttpSslServers] section
+By default, WebOne is working with all remote servers on Port 443 as with HTTPS servers, and with all other as insecure plain-text servers (like Telnet, IRC, etc). To enable SSL processing with servers running on other ports (like IRCS running on port 6697), add them onto the list.
+
+This section is working only if `AllowNonHttpsCONNECT` SecureProxy option is set to `true`.
+
+## [NonHttpConnectRedirect] sections
+This is a single Edit set which is working with non-HTTP protocols. WebOne can redirect connection from a one non-HTTP server to other.
+
+This section is working only if `AllowNonHttpsCONNECT` SecureProxy option is set to `true`.
+
 # Online video converting
 
 ## [WebVideoOptions] section
-This section configures online video downloading feature of WebOne. Some options configures the proxy server, and some are for third-party applications used as video downloader (Youtube-DL) and converter (FFmpeg).
+This section configures online video downloading feature of WebOne. Some options configures the proxy server, and some are for third-party applications used as video downloader (Youtube-DL or YT-DLP) and converter (FFmpeg).
 
 ### Enable
 Set `Enable=yes` to enable video player, downloader and converter. Or set to `Enable=no` to disable this. May be useful on slow systems to reduce CPU/RAM/LAN load.
 
 ### YouTubeDlApp, FFmpegApp
-Paths to the specified programs. You may use `yt-dlp` instead of `youtube-dl`, and `avconv` instead of `ffmpeg`.
-
-:star: Consider set `yt-dlp` instead of `youtube-dl`. It have no download speed limit and receives frequent updates. But the `yt-dlp` program is not available on some systems like Ubuntu 18.04, Debian 10, 32-bit Windows. For Ubuntu 20.04 it's located in `focal-backports`, and for Debian 11 it's in `bullseye-backports` official repositories.
+Paths to the specified programs. You may use `youtube-dl` instead of `yt-dlp`, and `avconv` instead of `ffmpeg`.
 
 ### format
-_Youtube-DL parameter._ Resolution of video, which will be obtained by the downloader program. By default it's `best` but can be reduced if your network is slow.
+_YT-DLP parameter._ Resolution of video, which will be obtained by the downloader program. By default it's `best` but can be reduced if your network is slow.
 
 ### merge-output-format
-_Youtube-DL parameter._ Because YouTube uses DASH format with separate picture and sound files, it is not easy to transfer film contents to converter or client. So to solve this, the downloader program should merge picture and sound streams to a single file. This option sets the container used as input stream for FFmpeg.
+_YT-DLP parameter._ Because YouTube uses DASH format with separate picture and sound files, it is not easy to transfer film contents to converter or client. So to solve this, the downloader program should merge picture and sound streams to a single file. This option sets the container used as input stream for FFmpeg.
 
 ### f
 _FFmpeg parameter._ Container for audio&video content, which will be used to serve the client. By default it's `mpegts` (MPEG Transport Stream).
@@ -190,15 +223,15 @@ _FFmpeg parameter._ Container for audio&video content, which will be used to ser
 ### vcodec, acodec
 _FFmpeg parameters._ Codecs, used for video (`vcodec`) and audio (`acodec`) in the container file. You may choose any codecs, supported by FFmpeg, or keep default value (`copy` - use YouTube's default codecs).
 
-### Other Youtube-DL and FFmpeg parameters
+### Other YT-DLP and FFmpeg parameters
 You may specify many other options for these programs, according to their documentation. Also all parameters (except `Enable`, `YouTubeDlApp`, `FFmpegApp`) can be overridden by client when he/she set them in [Retro Online Video Player](https://github.com/atauenis/webone/wiki/YouTube-playback) GUI.
 
-Note that errors will be displayed only if the WebOne is started in a Terminal window, and only in it. Some Youtube-DL errors are redirected to HTTP program as HTML (and gets saved to WebOne log), but not all. And any FFmpeg error will produce a 0 byte long file.
+Note that errors will be displayed only if the WebOne is started in a Terminal window, and only in it. Some YT-DLP errors are redirected to HTTP program as HTML (and gets saved to WebOne log), but not all. And any FFmpeg error will produce a 0 byte long file.
 
-Any warnings and info messages produced by Youtube-DL or FFmpeg are displaying only in Terminal window, and not saving or redirecting anywhere.
+Any warnings and info messages produced by YT-DLP or FFmpeg are displaying only in Terminal window, and not saving or redirecting anywhere.
 
 **ℹ️ Short set of cheat sheets below:**
-* [youtube-dl.txt](https://github.com/atauenis/webone/blob/master/Win32-full/youtube-dl.txt) - Youtube-DL parameters
+* [yt-dlp.txt](https://github.com/atauenis/webone/blob/master/Win32-full/yt-dlp.txt) - YouTube downloader parameters.
 * [fformats.txt](https://github.com/atauenis/webone/blob/master/Win32-full/fformats.txt) - containers.
 * [ffencoders.txt](https://github.com/atauenis/webone/blob/master/Win32-full/ffencoders.txt) - audio/video codecs with encoding support.
 * [ffhelp.txt](https://github.com/atauenis/webone/blob/master/Win32-full/ffhelp.txt) - common FFmpeg help.
@@ -291,7 +324,8 @@ To include contents from another configuration file or a directory, add `[Includ
 ***
 
 # Change log:
-* [0.15.2](https://github.com/atauenis/webone/compare/v0.15.1...v0.15.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.16.0](https://github.com/atauenis/webone/compare/v0.16.0...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.15.3](https://github.com/atauenis/webone/compare/v0.15.2...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.2](https://github.com/atauenis/webone/compare/v0.15.1...v0.15.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 [0.15.0](https://github.com/atauenis/webone/compare/v0.14.0...v0.15.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.14.0](https://github.com/atauenis/webone/compare/v0.13.0...v0.14.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.13.0](https://github.com/atauenis/webone/compare/v0.12.3...v0.13.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
