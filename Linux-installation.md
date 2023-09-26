@@ -17,7 +17,7 @@ By default WebOne is running on TCP Port **8080**. If your network is using a fi
 WebOne runs with Microsoft .NET Runtime 6.0. On amd64 architecture it is `dotnet-runtime-6.0` package, available from Ubuntu/Fedora/CentOS or Microsoft repositories. The Runtime is included in ARM packages of WebOne (so this is why the packages are so fat). For file format converting WebOne is using external software:
 * image file converting: **ImageMagick** (`convert`) _Dependency_
 * audio and video converting: **FFmpeg** or **AVconv** _Optional_
-* YouTube video processing: **youtube-dl** or **yt-dlp** _Optional_
+* YouTube video processing: **yt-dlp** or **youtube-dl** _Optional_
 
 ## Install on Ubuntu, Debian
 There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 10/11/12 (Buster/Bullseye/Bookworm). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint, Kali or Astra).
@@ -28,10 +28,10 @@ Ubuntu 22.04, 22.10, 23.04 and later versions [have](https://ubuntu.com/blog/ins
 1. Download and install WebOne package.
    ```
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.15.3/webone.0.15.3.linux-amd64.deb
-   $ sudo apt install ./webone.0.15.3.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.16.0/webone.0.16.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.16.0.linux-amd64.deb
    ```
-   :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `youtube-dl` packages are need only for video transcoding and YouTube download support.
+   :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `yt-dlp` packages are need only for video transcoding and YouTube download support.
 2. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -50,11 +50,11 @@ Ubuntu 22.04, 22.10, 23.04 and later versions [have](https://ubuntu.com/blog/ins
    $ wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.15.3/webone.0.15.3.linux-amd64.deb
-   $ sudo apt install ./webone.0.15.3.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.16.0/webone.0.16.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.16.0.linux-amd64.deb
    ```
    - :bulb: If installation seems to be very huge, install WebOne package with `--no-install-recommends` argument.
-   - For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.15.3`**&**`amd64`**) also may be different.
+   - For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.16.0`**&**`amd64`**) also may be different.
 2. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -68,16 +68,7 @@ Ubuntu 22.04, 22.10, 23.04 and later versions [have](https://ubuntu.com/blog/ins
 
 To disable systemd service, run `$ sudo systemctl disable webone`. To enable: `$ sudo systemctl enable webone; sudo systemctl start webone`.
 
-### Debian 12, Ubuntu 23.04 notes
-These distributions does not providing real package for `youtube-dl`. To use `yt-dlp` with WebOne, install the package, and create an overriding configuration file:
-```INI
-; /etc/webone.conf.d/youtube.conf
-[WebVideoOptions]
-YouTubeDlApp=yt-dlp
-```
-📖 [Documentation](https://github.com/atauenis/webone/wiki/Configuration-file#youtubedlapp-ffmpegapp).
-
-📰 The next version of WebOne, v0.16, will use `yt-dlp` by default. However, it will not conflict with custom configuration files.
+Note: Ubuntu 20.04, Debian 11 are providing `yt-dlp` package only via `focal-backports` and `bullseye-backports` repositories. The `youtube-dl` package available in stock repository is obsolete and no longer works. Consider use the updated version.
 
 ## Install on Fedora
 There are RPM packages for Fedora 33 and newer. They also should work with forks of these distributions (like CentOS 7+, CentOS Stream and Red Hat Enterprise Linux 7+).
@@ -91,9 +82,9 @@ There are RPM packages for Fedora 33 and newer. They also should work with forks
      ```
 2. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.15.3/webone.0.15.3.linux-amd64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.16.0/webone.0.16.0.linux-amd64.rpm
    ```
-   All dependencies will be installed automatically. Change **`0.15.3`** version and **`amd64`** architecture to which you want.
+   All dependencies will be installed automatically. Change **`0.16.0`** version and **`amd64`** architecture to which you want.
 3. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -132,8 +123,8 @@ Because Android OS is based on Linux, it's [possible](https://phantom.sannata.or
    ```
    apt update && sudo apt upgrade
    apt install wget nano mc imagemagick
-   wget https://github.com/atauenis/webone/releases/download/v0.15.3/webone.0.15.3.linux-arm64.deb
-   apt install ./webone.0.15.3.linux-arm64.deb
+   wget https://github.com/atauenis/webone/releases/download/v0.16.0/webone.0.16.0.linux-arm64.deb
+   apt install ./webone.0.16.0.linux-arm64.deb
    ```
 1. Start the proxy server:
    ```
@@ -184,7 +175,7 @@ Some distributions (like Ubuntu 20.04 LTS in first few months after its release)
 4. Download WebOne binary packages or archives for same-architecture Linux, macOS or Windows.
 5. Unpack them manually.
 
-   Hint: On Debian/Ubuntu machines you can unpack DEB package with this command: `dpkg -x webone.0.12.3.linux-armhf.deb ~/WebOneDeb`.
+   Hint: On Debian/Ubuntu machines you can unpack DEB package with this command: `dpkg -x webone.0.12.3.linux-x64.deb ~/WebOneDeb`.
 6. Configure and run WebOne:
    ```
    $ nano webone.conf
@@ -210,3 +201,4 @@ To build WebOne from sources or debug, install `dotnet-sdk-6.0` package. Also yo
 * WebOne <0.10.1 used STDOUT pipe instead of log file. WebOne <0.10.3 hadn't support for systemd service mode.
 * Support for ARM64 was introduced in WebOne 0.11.2.
 * WebOne 0.10.x and 0.11.x used .NET Core 3.1 runtime instead of .NET 6.0, used since version 0.12.
+* WebOne 0.9.x - 0.15.x used `youtube-dl` instead of `yt-dlp`.
