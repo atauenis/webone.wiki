@@ -25,13 +25,15 @@ If the URL in the title is not single, additional URL masks can be added as OnUr
 OnUrl=jquery2.js
 
 ;Will fire on:
+; http://example.com/0458/jquery2.js
 ; https://example.com/0458/jquery2.js
-; https://example.com/assets/javascript/jquery.min.js?assets_version=102
-; https://example.com/libs/jquery/jquery.min.js
+; http://example.com/assets/javascript/jquery.min.js?assets_version=102
+; http://example.com/libs/jquery/jquery.min.js
 ```
 _Added in v0.10.0._
 
-**Hint**: when the Set should apply on all URLs, use `[Edit:.*]` title or its shortcut _(added in v0.10.2)_: `[Edit]`.
+* **Hint**: when the Set should apply on all URLs, use `[Edit:.*]` title or its shortcut _(added in v0.10.2)_: `[Edit]`.
+* Use `^http://` address mask start for both HTTP and HTTPS requests. Currently the only way to differ protocols are `OnHttpsOnly` and `OnHttpOnly` detection rules _(added in v0.16.0)_.
 
 ### IgnoreUrl
 If the OnUrl masks (or the mask in the title) is not so quite detailed, you may add similar masks that will determine URL black list. Example:
@@ -76,6 +78,16 @@ OnHeader=User-Agent: Mozilla/3
 ; because it sends "User-Agent: Mozilla/3.04Gold (WinNT; U)" header to every request.
 ```
 _Added in v0.10.1._
+
+### OnHttpsOnly
+To enable the Set only for requests sent via HTTPS protocol, add this detection rule: `OnHttpsOnly=yes`.
+
+_Added in v0.16.0._
+
+### OnHttpOnly
+Similar to above, but means only plain HTTP protocol.
+
+_Added in v0.16.0._
 
 ### OnHostOS
 This detection rule is useful if Set rely on a format converter, available only on particular operating systems. This rule disables the Set if the proxy server's OS is incorrect. Example:
@@ -203,3 +215,8 @@ Since WebOne v0.10.2 there was `AddHeaderDumping` and `AddRequestDumping` rules,
 
 ### AddRequestDumping
 See above.  _Added in v0.10.2, removed in 0.12.3._
+
+## Edits for non-HTTP(S) protocols
+The only available edit for protocols other than HTTP/HTTPS (such as IRC or OSCAR) is connection redirect. Use [[NonHttpConnectRedirect] sections](https://github.com/atauenis/webone/wiki/Configuration-file#nonhttpconnectredirect-sections) instead of [Edit] to redirect non-HTTPS connections. But be careful - most applications, like ICQ (modern) or Windows Messenger, are working with HTTP gateways or with HTTP-based API. So regular edit sets are useful for them. The WebOne log is always displaying which protocol is really used.
+
+_Added in v0.16.0._
