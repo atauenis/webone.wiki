@@ -13,34 +13,32 @@ The server host operating system can be:
 * Windows 10 1507, Server 2016 or newer.
 * Windows 8.1 or Server 2012 R2 with all updates until 10 January 2023. (_see note bellow_)
 * Windows 7 SP1 or Server 2008 R2 with all updates until 14 January 2020 or ESU. (_see note bellow_)
-* Or [[Linux|Linux installation]] /  [[macOS|MacOS X installation]]. See corresponding Wiki pages about them.
+* Or [[Linux|Linux installation]] / [[macOS|MacOS X installation]]. See corresponding Wiki pages about them.
 
-_Note: SP1 for Windows 7 is a minimum to start WebOne. But to made it correctly working, many standard support period updates are required on Windows 7 and 8.1. Extended Support Updates are recommended for safety purposes, but are not required._
+_Note: SP1 for Windows 7 is a minimum to start WebOne. But to made it correctly working, many standard support period updates are required on Windows 7 and 8.1. Extended Support Updates are recommended for security purposes, but are not required._
 
 Even if the OS version is supported, there is **[Microsoft .NET Runtime 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. The Runtime isn't need for `x86.full.self-contained` build.
 
-At time of writing of this article, the latest version of Runtime is 6.0.13:
-* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.13-windows-x86-installer.
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.13-windows-x64-installer.
-* For **ARM** (Windows IoT Core) the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.13-windows-arm64-installer.
+At time of writing of this article, the latest version of Runtime is 6.0.22:
+* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.22-windows-x86-installer.
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.22-windows-x64-installer.
+* For **ARM** (Windows IoT Core) the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.22-windows-arm64-installer.
 
 ## Installing
 The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **msi** installer, but WebOne can run from any directory where the archive is unpacked.
 
-WebOne is a console application. It can be started from Command Prompt or from a shortcut. On first time it will configure system to work without administrator privileges. If you don't want to allow WebOne made these configurations, you may [do them manually](#how-to-run-without-admin-privileges) or simply run WebOne with administrator rights.
+WebOne is a console application. It can be started from Command Prompt or from a shortcut.
 
-On all Windows-based systems it's need to allow inbound traffic on TCP port 8080 (or other used) for system process (allowing only WebOne.exe is not enough as it using http.sys, the HTTP kernel-mode driver included in Windows). On first run, WebOne will try to open the port automatically.
+On all Windows-based systems it's need to allow inbound traffic on TCP port 8080 (or other used). Use "Windows Firewall with Advanced Security" management console.
 
-The configuration file is `webone.conf` (and all `*.conf` files in program's directory). It is not need to edit configuration files to use your proxy server with Windows-based clients inside LAN. If any clients are planned to be not only Windows-based (or if the server is not visible in "My Network Places"/"Network Neighborhood" folder from clients), it is need to set IP address of server machine in `DefaultHostName` section of configuration file.
-
-The configuration file also can be moved to `%AppData%\webone.conf` or `C:\ProgramData\webone.conf` paths. These files will be used if there is no `webone.conf` file in application's directory.
+The configuration file is `webone.conf` (and all `*.conf` files in program's directory). In default conditions, it's not need to edit it. The configuration file also can be moved to `%AppData%\webone.conf` or `C:\ProgramData\webone.conf` paths. These files will be used if there is no `webone.conf` file in application's directory.
 
 The operation log file is `C:\Users\ username \AppData\Roaming\webone.log`.
 
-Basic build (WebOne._ver_.win-_arch_.zip) can be converted to Full by copying FFmpeg & Youtube-Dl binaries from their authors, and [yt.bat](https://github.com/atauenis/webone/blob/master/Win32-full/yt.bat) file from Git. But if you don't want to convert video streams on fly, they are don't need and will only waste disk space. Internal image file converter, ImageMagick, is included in all builds of WebOne.
+Basic build (WebOne._ver_.win-_arch_.zip) can be converted to Full by copying [FFmpeg](https://ffmpeg.org/download.html#build-windows) & [Yt-dlp](https://github.com/yt-dlp/yt-dlp#release-files) binaries from their authors. But if you don't want to convert video streams on fly, they are don't need and will only waste disk space. Internal image file converter, ImageMagick, is included in all builds of WebOne.
 
 ## Troubleshooting
-To test working of the Proxy Server, you can open http://localhost/ in any browser on server machine.
+To test working of the Proxy Server, you can open http://localhost:8080/ in any browser on server machine.
 
 * If the server is running, but properly-configured clients can't see the proxy (even there are no messages in console log window), open 8080 port in Windows Firewall control panel. Also this can be caused by LAN problems.
 
@@ -73,6 +71,9 @@ To remove these rules (bring system back to original state), run these reverse c
 netsh http delete urlacl url=http://*:8080/
 netsh advfirewall firewall delete rule name=HTTP
 ```
+
+## Building from sources
+To build WebOne from source code, it's need to have Microsoft .NET SDK v6.0 or Microsoft Visual Studio installed. With such environment, just run included `build.bat` file. It will produce release builds. To made debug builds, use `dotnet publish -c Debug` command or Visual Studio GUI.
 
 ## WebOne Legacy (0.9.3 and earlier)
 Older versions of WebOne (0.1.0 - 0.9.3) used Microsoft .NET Framework 4 instead of modern .NET Runtime. They worked on Windows XP SP3 (POSReady) and Windows Server 2003 SP2 as well as on Windows Vista.
