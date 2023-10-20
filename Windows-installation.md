@@ -19,10 +19,10 @@ _Note: SP1 for Windows 7 is a minimum to start WebOne. But to made it correctly 
 
 Even if the OS version is supported, there is **[Microsoft .NET Runtime 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. The Runtime isn't need for `x86.full.self-contained` build.
 
-At time of writing of this article, the latest version of Runtime is 6.0.22:
-* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.22-windows-x86-installer.
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.22-windows-x64-installer.
-* For **ARM** (Windows IoT Core) the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.22-windows-arm64-installer.
+At time of writing of this article, the latest version of Runtime is 6.0.23:
+* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.23-windows-x86-installer.
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.23-windows-x64-installer.
+* For **ARM** (Windows IoT Core) the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.23-windows-arm64-installer.
 
 ## Installing
 The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **msi** installer, but WebOne can run from any directory where the archive is unpacked.
@@ -35,7 +35,7 @@ The configuration file is `webone.conf` (and all `*.conf` files in program's dir
 
 The operation log file is `C:\Users\ username \AppData\Roaming\webone.log`.
 
-Basic build (WebOne._ver_.win-_arch_.zip) can be converted to Full by copying [FFmpeg](https://ffmpeg.org/download.html#build-windows) & [Yt-dlp](https://github.com/yt-dlp/yt-dlp#release-files) binaries from their authors. But if you don't want to convert video streams on fly, they are don't need and will only waste disk space. Internal image file converter, ImageMagick, is included in all builds of WebOne.
+Basic build (WebOne._ver_.win-_arch_.zip) can be converted to Full by copying [FFmpeg](https://ffmpeg.org/download.html#build-windows) [[32](https://github.com/sudo-nautilus/FFmpeg-Builds-Win32/releases/latest)/[64](https://github.com/BtbN/FFmpeg-Builds/releases)] & [Yt-dlp](https://github.com/yt-dlp/yt-dlp#release-files) binaries from their authors. But if you don't want to convert video streams on fly, they are don't need and will only waste disk space. Internal image file converter, [ImageMagick](https://imagemagick.org/script/download.php#windows), is included in all builds of WebOne.
 
 ## Troubleshooting
 To test working of the Proxy Server, you can open http://localhost:8080/ in any browser on server machine.
@@ -71,6 +71,8 @@ To remove these rules (bring system back to original state), run these reverse c
 netsh http delete urlacl url=http://*:8080/
 netsh advfirewall firewall delete rule name=HTTP
 ```
+
+Note: adding HTTP URL ACL rule is necessary only if using WebOne with `UseMsHttpApi` option enabled. If the option is disabled (default value), WebOne will work without the rule.
 
 ## Building from sources
 To build WebOne from source code, it's need to have Microsoft .NET SDK v6.0 or Microsoft Visual Studio installed. With such environment, just run included `build.bat` file. It will produce release builds. To made debug builds, use `dotnet publish -c Debug` command or Visual Studio GUI.
