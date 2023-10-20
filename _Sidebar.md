@@ -7,10 +7,13 @@
 * [[Android installation|Linux-installation#install-on-android]]
 * [[Configuration file]]
 * [[Command line arguments]]
+
+Usage:
 * [[YouTube playback]]
 * [[Using with ViewTube]]
 * [[Using with virtual machines]]
 * [[Using with FTP servers]]
+* [[Using with MSN Messenger]]
 
 Web standards timeline:
 * [[Graphics support|Picture formats]]
