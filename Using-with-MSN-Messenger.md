@@ -12,12 +12,13 @@ To use Windows Live Messenger application for chat with other people using Escar
 
 At this moment, only a valid e-mail address is required to [create](https://escargot.chat/register/) a Escargot account. Then you'll get an equivalent of ".NET Passport" in `user@escargot.chat` username format.
 
-Escargot project supports both original Windows Live Messenger client applications (with a Windows registry edit or a MITM proxy server to redirect the traffic to Escargot servers instead of original) and patched editions (MSN Messenger 5.0+ requiring this because they are ignoring the registry edit and still trying to connect to Microsoft servers, hardcoded in EXE file).
+Escargot project supports both original Windows Live Messenger client applications (with a Windows registry edit or a MITM proxy server to redirect the traffic to Escargot servers instead of original) and patched editions (MSN Messenger 5.0+ requiring this because they are ignoring the registry edit and still trying to connect to servers, hardcoded in EXE file).
 
 ### Supported clients
-1. Most original versions can work via WebOne as it includes proper redirect, but some versions still requires Escargot's EXE file patch for unknown reasons (original editions does not work). They are marked with ✏️.
-2. MSN/Windows Live Messenger 4.7 and up are requiring Windows XP SP3 or up to work due to limitations of SSL/TLS features of WebOne. This is related to both original and patched editions.
-3. MSN/Windows Live Messenger 6.0 and up are requiring to set WebOne proxy in Internet Properties control panel (MSIE options). Just setting HTTP proxy in Messenger options is not enough due to some bug of the application.
+1. All patched versions are working through both a direct Internet connection and a WebOne proxy.
+1. Most of original versions can work via WebOne as it includes proper redirect, but some versions are still requiring Escargot's EXE file patch for unknown reasons (original editions does not work). They are marked with ✏️.
+1. MSN/Windows Live Messenger 4.7 and up are requiring Windows XP SP3 or up to work due to limitations of SSL/TLS features of WebOne. This is related to both original and patched editions.
+1. MSN/Windows Live Messenger 6.0 and up are requiring to set WebOne proxy in Internet Properties control panel (MSIE options). Just setting HTTP proxy in Messenger options is not enough due to some bug of the application.
 
 |Version|Status|
 |-------|------|
@@ -28,15 +29,15 @@ Escargot project supports both original Windows Live Messenger client applicatio
 |Windows Messenger 4.5|✔️ Supported|
 |Windows Messenger 4.6|✔️ Supported|
 |Windows Messenger 4.7|✔️ Supported ✏️ |
-|MSN Messenger 5|✔️ Supported ✏️ |
-|MSN Messenger 6|✔️ Supported ✏️ |
-|MSN Messenger 7|✔️ Supported. MSN 7 supports receiving offline messages (OIMs), but can't send them to others. ✏️ |
+|MSN Messenger 5.x|✔️ Supported ✏️ |
+|MSN Messenger 6.x|✔️ Supported ✏️ |
+|MSN Messenger 7.x|✔️ Supported. MSN 7 supports receiving offline messages (OIMs), but can't send them to others. ✏️ |
 |MSN Messenger 7.5|✔️ Supported|
-|WL Messenger 8.1/2007|✔️ Supported|
-|WL Messenger 8.5/2008|✔️ Supported|
-|WL Messenger '09|✔️ Supported|
-|WL Messenger '11|❌  Not yet|
-|WL Messenger '12|❌ Not yet|
+|Windows Live Messenger 8.1/2007|✔️ Supported|
+|Windows Live Messenger 8.5/2008|✔️ Supported|
+|Windows Live Messenger '09|✔️ Supported|
+|Windows Live Messenger '11|❌  Not yet|
+|Windows Live Messenger '12|❌ Not yet|
 |Messaging (Win8)|❌ Not yet|
 |Microsoft Skype|❌ Not yet|
 
