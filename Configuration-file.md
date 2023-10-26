@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.16.0._
+_The article contains information related to WebOne version 0.16.1._
 
 # Common
 ## Location
@@ -65,6 +65,9 @@ List of alternate server host names. If WebOne is running on a public VPS, enter
 The [[Proxy Automatic Configuration]] script, used by clients to set proxy configuration. This is the file, which can be requested by http://proxyhost:port/auto.pac URL.
 
 :information_source: **See full article about the [[PAC/WPAD|Proxy Automatic Configuration]] scripts.**
+
+## [Http10Only] section
+Some antique browsers does not support HTTP 1.1 replies, and thus incorrectly interpreting complex content type information (`text/html; charset=windows-1252`), sent by modern servers. Add parts of User Agent strings of such browsers in the list. Browsers listed in this section will receive HTTP 0.9/1.0-style content type strings (e.g. `text/html`). By default the list is empty, and default webone.conf contains IBM WebExplorer (part of IBM Internet Connection for OS/2 Warp) User Agent string.
 
 ## [PageStyleCss] section
 This section defines style sheet for all internal pages. This is similar to `PageStyleHtml` option, but intended for browsers with CSS support. These styles are not applied to Internet pages, and only used on WebOne internal error, status and information pages. By default it is empty (no CSS styles at all), but webone.conf contains some light style.
@@ -324,7 +327,7 @@ To include contents from another configuration file or a directory, add `[Includ
 ***
 
 # Change log:
-* [0.16.0](https://github.com/atauenis/webone/compare/v0.16.0...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.16.1](https://github.com/atauenis/webone/compare/v0.16.1...v0.16.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.0](https://github.com/atauenis/webone/compare/v0.16.0...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.15.3](https://github.com/atauenis/webone/compare/v0.15.2...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.2](https://github.com/atauenis/webone/compare/v0.15.1...v0.15.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 [0.15.0](https://github.com/atauenis/webone/compare/v0.14.0...v0.15.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.14.0](https://github.com/atauenis/webone/compare/v0.13.0...v0.14.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
