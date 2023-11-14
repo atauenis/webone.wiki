@@ -18,6 +18,8 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 ## TODO v0.16.2
 * ✔️ Fixed SVG converting for Netscape Navigator, MSIE 1-3.
 * 🕒 Think about flexbox support for some Mozillas. Even Firefox 2 have support for `display: -moz-flex` which is a bit similar to modern flexbox (but have some differences). Gecko 1.7 also have some `-moz-box-flex` CSS options.
+* 🕒 Security update: allow to disable run of format converters via `/!convert` URL. E.g. allow only "seamless" converting via edit sets.
+  - Will require to rewrite `/!img-test` page.
 * 🕒 Fix 🐞[103](https://github.com/atauenis/webone/issues/103). ⚠️
   - Add chunked transfer support. At least for downloads.
   - May be difficult to do.
@@ -26,7 +28,10 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 ## TODO v0.16.3 (?)
 * 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93]. ❔ 
   - May be too difficult to implement. Need community help!
-  - `SslSiteCertGenerator` may be replacement for this. But I'm not so skilled with OpenSSL/NSS apps.
+  - `SslSiteCertGenerator` may be replacement for this. But I'm not enough skilled with OpenSSL/NSS apps.
+* 🕒 Add alternate subject names (DNS name) in site certificates. ❔ 
+  - See above.
+  - Probably this breaking from work with Firefox 100+ on HSTS-enabled domains.
 
 ## TODO (v0.17?):
 * Add support for de-SSL-ize traffic via CONNECT.
@@ -48,12 +53,18 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 ## TODO (all):
 * :clock3: Probably fix some bugs from Issues tracker. :)
 
+## .NET SDK/Runtime upgrade timeline
+According to [.NET Release Lifetime](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core#lifecycle), the 6.0 LTS version will be supported until at least **November 12, 2024**.
+
+The good side of .NET 6 is that it's compatible with Windows 7, Debian 10, Ubuntu 16.04 hosts for both running and developing (as well as with latest Windows 11, Debian 12, Ubuntu 23.10). Short-living .NET 7 introduces [partial support of ARMv6 in SDK](https://stackoverflow.com/questions/74561337/can-i-publish-targeting-linux-armv6-runtime-in-net-core-7), but drops support of pre-Win10 systems. And .NET 8 LTS won't work on earlier Linux systems than Ubuntu 20.04 or Debian 11.
+
+Old netbooks with Win7*32 are more widespread than RPi 1A/1B/Zero boards, costs identical, and I'm don't want to lose support for Win7 SP1 machines as long as it will be possible. However, nothing prevents from developing custom tweaked builds of WebOne for ARMv6 devices, based on .NET 7 or 8 SDK.
+
 ## TODO (v??.??):
 * Bypass CORS for modern browsers
   - Via `Access-Control-Allow-Origin`?
-* HTML/CSS cleanup for slow clients
 * Cache
 * macOS package
 * GUI
 * Android version
-* Other protocol support: POP3, SMTP, IMAP, FTP, GOPHER, etc (fantasies :) )
+* Other protocol support: POP3, SMTP, IMAP, FTP, GOPHER, etc
