@@ -18,8 +18,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 ## TODO v0.16.2
 * ✔️ Fixed SVG converting for Netscape Navigator, MSIE 1-3.
 * 🕒 Think about flexbox support for some Mozillas. Even Firefox 2 have support for `display: -moz-flex` which is a bit similar to modern flexbox (but have some differences). Gecko 1.7 also have some `-moz-box-flex` CSS options.
-* 🕒 Security update: allow to disable run of format converters via `/!convert` URL. E.g. allow only "seamless" converting via edit sets.
-  - Will require to rewrite `/!img-test` page.
+* ✔️ Security update: allow limit converters to work only via Edit Sets (with `/!convert` URLs been disabled). `EnableManualConverting` option.
 * 🕒 Fix 🐞[103](https://github.com/atauenis/webone/issues/103). ⚠️
   - Add chunked transfer support. At least for downloads.
   - May be difficult to do.
