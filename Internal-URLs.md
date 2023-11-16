@@ -9,10 +9,34 @@ This is a list of them. Some pages have multiple URLs for easier access.
 
 This page contains information about the server, its current load and debug information. The page look can be configured via `DisplayStatusPage` setting in webone.conf. It can be `short` (the default value, meaning that the page will contain only some status information), `full` (with all IP addresses of the machine and information about which is set as default in `DefaultHostName` setting) and `no` (the status page containing only WebOne version and nothing more).
 
+## FTP client
+* http://localhost:8080/!ftp/
+
+Main article: [[Using with FTP servers]]. Available since v0.14.0.
+
+## Online video player
+* http://localhost:8080/!player/
+
+Main article: [[YouTube playback]]. Available since v0.15.0.
+
+## Online video downloader-converter
+* http://localhost:8080/!webvideo/
+
+Backend of [[Online video player|Internal URLs#Online video player]]. Manual use parameters:
+
+* **url** - Address of the video (e.g. https://www.youtube.com/watch?v=fPnO26CwqYU or similar)
+* **f** - Target format of the file (e.g. avi)
+* **vcodec** - Codec for video (e.g. mpeg4)
+* **acodec** - Codec for audio (e.g. mp3)
+* **content-type** - override default MIME content type for the file (optional).
+* Also you can use many yt-dlp and ffmpeg options like **aspect**, **b**, **no-mark-watched** and other.
+* Default parameter values are stored in configuration file.
+* Available since v0.15.0.
+
 ## File format converter
 * http://localhost:8080/!convert/
 
-WebOne can launch external programs (like ImageMagick, FFmpeg, etc) to perform converting file formats. They are used to convert images (e.g. from WebP to GIF) and to convert or download videos (e.g. to watch YouTube in VLC on slow machines).
+WebOne can launch external programs (like ImageMagick, FFmpeg, etc) to perform converting file formats. They are used to convert images (e.g. from WebP to GIF) and to convert or download videos (e.g. to watch YouTube in VLC on slow machines by [[ViewTube|Using with ViewTube]]).
 
 Required arguments:
 * **url=** - remote file URL. It will be downloaded and then converted.
@@ -27,15 +51,25 @@ Optional arguments:
 
 The converters are set up in [Converters](Configuration-file#converters-list) list in configuration file.
 
+Available since v0.9.0. Since WebOne v0.16.2 the page can be disabled by `EnableManualConverting` option of configuration file.
+
 ## Image conversion test
-* http://localhost:8080/!img-test/
+* http://localhost:8080/!img-test/ - Available since v0.9.0.
+* http://localhost:8080/!imagemagicktest.gif - Available since v0.16.2.
 
 This page can be used to verify if the ImageMagick picture converter is working.
 
 ## Clear temporary files
 * http://localhost:8080/!clear/
 
-Some converters are producing temporary files. They are not used again at all, and can be removed by opening this page.
+Some converters are producing temporary files. They are not used again at all, and can be removed by opening this page. Available since v0.9.0.
+
+## Code page list
+* http://localhost:8080/!codepages/
+
+List of supported content encodings (code pages). The list is host OS specific, and can be viewed on this page. Main article: [[Troubleshooting language support]].
+
+Available since v0.2.1.
 
 ## Proxy Automatic Configuration script
 * http://localhost:8080/!pac/
@@ -45,7 +79,7 @@ Some converters are producing temporary files. They are not used again at all, a
 * http://localhost:8080/wpad.dat
 * http://localhost:8080/wpad.da
 
-To allow automatic configuration in browsers, WebOne hosts a PAC script (WPAD in Microsoft terminology). WebOne also can handle bug in IE 6.0 SP2, which is looking for `wpad.da` file instead of `wpad.dat`.
+To allow automatic configuration in browsers, WebOne hosts a [[PAC|Proxy Automatic Configuration]] script (WPAD in Microsoft terminology). WebOne also can handle bug in IE 6.0 SP2, which is looking for `wpad.da` file instead of `wpad.dat`. Available since v0.9.0.
 
 ## Robots.txt
 * http://localhost:8080/robots.txt
@@ -62,8 +96,3 @@ Initially there was an idea to open a public accessible proxy server. But some p
 * http://localhost:8080/!file/
 
 WebOne before v0.10.3 contained an simple file server, which allowed users to download files from the server PC. It was a security hole, and I'm deiced to remove the feature at all.
-
-## Code page list
-* http://localhost:8080/!codepages/
-
-Early versions of WebOne had this page to help with setting output encoding (code page) for particular browsers. The encodings was set via their numbers (e.g. English DOS = 437, Cyrillic DOS = 866, Latin Windows = 1252, etc), so this page was a hint-list. Since v0.10.0 it doesn't work correctly and seems to be not need as the code pages now can be set via their names. The equivalent list at Microsoft Documentation: https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding.getencodings?view=netcore-3.1 .
