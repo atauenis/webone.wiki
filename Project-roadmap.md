@@ -16,21 +16,23 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * 🐞 #103 still present.
 
 ## TODO v0.16.2
+* ✔️ Done. Binary packages are coming soon.
+* ✔️ Added ARMv6 builds.
 * ✔️ Fixed SVG converting for Netscape Navigator, MSIE 1-3.
-* 🕒 Think about flexbox support for some Mozillas. Even Firefox 2 have support for `display: -moz-flex` which is a bit similar to modern flexbox (but have some differences). Gecko 1.7 also have some `-moz-box-flex` CSS options.
 * ✔️ Security update: allow limit converters to work only via Edit Sets (with `/!convert` URLs been disabled). `EnableManualConverting` option.
-* 🕒 Fix 🐞[103](https://github.com/atauenis/webone/issues/103). ⚠️
-  - Add chunked transfer support. At least for downloads.
-  - May be difficult to do.
-* 🕒 ❔ Think about NINA.chat Yahoo Messenger support?
+* ✔️ Fixed 🐞[103](https://github.com/atauenis/webone/issues/103).
+  - Added chunked transfer support. At least for downloads.
+* ✔️ Few other bugs fixed, see release description.
 
 ## TODO v0.16.3 (?)
+* 🕒 Think about flexbox support for some Mozillas. Even Firefox 2 have support for `display: -moz-flex` which is a bit similar to modern flexbox (but have some differences). Gecko 1.7 also have some `-moz-box-flex` CSS options.
 * 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93]. ❔ 
   - May be too difficult to implement. Need community help!
   - `SslSiteCertGenerator` may be replacement for this. But I'm not enough skilled with OpenSSL/NSS apps.
 * 🕒 Add alternate subject names (DNS name) in site certificates. ❔ 
   - See above.
   - Probably this breaking from work with Firefox 100+ on HSTS-enabled domains.
+* 🕒 Think about NINA.chat Yahoo Messenger support?
 
 ## TODO (v0.17?):
 * Add support for de-SSL-ize traffic via CONNECT.
