@@ -28,8 +28,8 @@ Ubuntu 22.04, 22.10, 23.04 and later versions [have](https://ubuntu.com/blog/ins
 1. Download and install WebOne package.
    ```
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.16.0/webone.0.16.0.linux-amd64.deb
-   $ sudo apt install ./webone.0.16.0.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.16.2/webone.0.16.2.linux-amd64.deb
+   $ sudo apt install ./webone.0.16.2.linux-amd64.deb
    ```
    :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `yt-dlp` packages are need only for video transcoding and YouTube download support.
 2. (Optional) Set configuration as you want.
@@ -50,11 +50,11 @@ Ubuntu 22.04, 22.10, 23.04 and later versions [have](https://ubuntu.com/blog/ins
    $ wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.16.0/webone.0.16.0.linux-amd64.deb
-   $ sudo apt install ./webone.0.16.0.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.16.2/webone.0.16.2.linux-amd64.deb
+   $ sudo apt install ./webone.0.16.2.linux-amd64.deb
    ```
    - :bulb: If installation seems to be very huge, install WebOne package with `--no-install-recommends` argument.
-   - For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.16.0`**&**`amd64`**) also may be different.
+   - For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.16.2`**&**`amd64`**) also may be different.
 2. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -82,9 +82,9 @@ There are RPM packages for Fedora 33 and newer. They also should work with forks
      ```
 2. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.16.0/webone.0.16.0.linux-amd64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.16.2/webone.0.16.2.linux-amd64.rpm
    ```
-   All dependencies will be installed automatically. Change **`0.16.0`** version and **`amd64`** architecture to which you want.
+   All dependencies will be installed automatically. Change **`0.16.2`** version and **`amd64`** architecture to which you want.
 3. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -101,9 +101,9 @@ If a removal will be need, uninstall the package and remove `/etc/webone.conf` a
 To disable systemd service, run `$ sudo systemctl disable webone`. To enable: `$ sudo systemctl enable webone; sudo systemctl start webone`.
 
 ## Install on ARM devices
-WebOne is compatible with ARMv7 and ARM64 devices. They include Raspberry Pi, Android devices, some modems/routers and even IoT hardware.
+WebOne is compatible with ARMv6, ARMv7 and ARM64 devices. They include Raspberry Pi, Android devices, some modems/routers and even IoT hardware.
 
-Note: ARMv6 devices, such as Raspberry Pi Zero and Raspberry Pi 1st generation, are not supported. You need a newer CPU (like used in Raspberry Pi 2nd or 3rd generation and up).
+Note that old devices with ARMv6 architecture (such as Raspberry Pi Zero and Raspberry Pi 1st generation) are needs `armv6` package instead of `armhf`.
 
 WebOne .deb packages are intended for actual versions of Debian, Ubuntu, Raspbian, Armbian and similar distributions. And .rpm packages are useful for latest Pidoras.
 
@@ -123,8 +123,8 @@ Because Android OS is based on Linux, it's [possible](https://phantom.sannata.or
    ```
    apt update && sudo apt upgrade
    apt install wget nano mc imagemagick
-   wget https://github.com/atauenis/webone/releases/download/v0.16.0/webone.0.16.0.linux-arm64.deb
-   apt install ./webone.0.16.0.linux-arm64.deb
+   wget https://github.com/atauenis/webone/releases/download/v0.16.2/webone.0.16.2.linux-arm64.deb
+   apt install ./webone.0.16.2.linux-arm64.deb
    ```
 1. Start the proxy server:
    ```
@@ -199,6 +199,6 @@ To build WebOne from sources or debug, install `dotnet-sdk-6.0` package. Also yo
 * Linux packages for WebOne 0.10.0 were removed because WebOne used configuration file in installation directory, which is not a good practice in *nix. Version 0.10.1 has fixed this architecture mistake.
 * WebOne 0.10.x used `WebOne` package and executable file name case, and single `/etc/WebOne/webone.conf` configuration file.
 * WebOne <0.10.1 used STDOUT pipe instead of log file. WebOne <0.10.3 hadn't support for systemd service mode.
-* Support for ARM64 was introduced in WebOne 0.11.2.
+* Support for ARM64 was introduced in WebOne 0.11.2. ARMv6 supported since 0.16.2.
 * WebOne 0.10.x and 0.11.x used .NET Core 3.1 runtime instead of .NET 6.0, used since version 0.12.
 * WebOne 0.9.x - 0.15.x used `youtube-dl` instead of `yt-dlp`.
