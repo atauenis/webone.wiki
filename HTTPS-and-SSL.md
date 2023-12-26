@@ -5,7 +5,7 @@ For such software, the proxy server is able to downgrade security level to compa
 ## Common
 The HTTPS downgrade feature (which actually is TLS traffic decrypting and then new SSL/TLS encrypting via WebOne) replaces original server's certificate with WebOne's own certificate. All certificates are signed by proxy server's root certificate, so it must be imported to web browser's certificate authority store to made HTTPS working.
 
-Proxy server's root certificate is unique for each WebOne installation, and gets generated on first run of WebOne. To download it, open proxy's status page (https://localhost:8080/), and download the certificate file.
+Proxy server's root certificate is unique for each WebOne installation, and gets generated on first run of WebOne. To download it, open proxy's status page (http://localhost:8080/) and click the "WebOne CA root certificate" link.
 
 Microsoft Internet Explorer, Apple Safari and Google Chrome (including other Chromium-based browsers such as Opera 15+, Yandex, Atom, Otter) are using operating system root certificate store. Mozilla-based applications and Opera browser are using own store, configurable via browser's preferences.
 
@@ -19,7 +19,7 @@ So, HTTPS through WebOne is working with these apps:
 * Microsoft Internet Explorer: 6.0 and up on Windows XP SP3 or Vista+.
 * Mozilla: 1.7 and up.
 * Netscape: 7.2 and up.
-* Firefox, SeaMonkey: all versions.
+* Firefox, SeaMonkey: 1.0 and up.
 * Opera: 9.0 and up.
 * Safari: 3.0 and up on MacOS X 10.5+ or Windows XP SP3 or Vista+.
 * Windows SSL applications: Windows XP SP3 or Vista+.
@@ -37,6 +37,11 @@ Partial work of HTTPS (with warning messages) is also may be available in:
 * Netscape Navigator 3.0, 4.x (non-export editions).
 * Opera 6.0 and up.
 * Mozilla 1.4 and up.
+
+HTTPS don't work at all with (probably due to strict certificate checking):
+* Microsoft Internet Explorer for Macintosh.
+* Opera 5.x and earlier.
+* Any browsers with 40-bit or 56-bit cipher strength.
 
 ## Client-specific notes
 ### Windows clients
