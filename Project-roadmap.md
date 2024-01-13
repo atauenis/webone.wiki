@@ -25,6 +25,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Few other bugs fixed, see release description.
 
 ## TODO v0.16.3 (?)
+* ✔️ Fixed [#111](https://github.com/atauenis/webone/commit/d5f8d2c080ee625e411296589aff5334dc14155d) .
 * 🕒 Think about flexbox support for some Mozillas. Even Firefox 2 have support for `display: -moz-flex` which is a bit similar to modern flexbox (but have some differences). Gecko 1.7 also have some `-moz-box-flex` CSS options.
 * 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93]. ❔ 
   - May be too difficult to implement. Need community help!
