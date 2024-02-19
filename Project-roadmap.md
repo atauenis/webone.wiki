@@ -16,7 +16,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * 🐞 #103 still present.
 
 ## TODO v0.16.2
-* ✔️ Done. Binary packages are coming soon.
+* ✔️ Released.
 * ✔️ Added ARMv6 builds.
 * ✔️ Fixed SVG converting for Netscape Navigator, MSIE 1-3.
 * ✔️ Security update: allow limit converters to work only via Edit Sets (with `/!convert` URLs been disabled). `EnableManualConverting` option.
@@ -24,26 +24,42 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
   - Added chunked transfer support. At least for downloads.
 * ✔️ Few other bugs fixed, see release description.
 
-## TODO v0.16.3 (?)
-* ✔️ Fixed [#111](https://github.com/atauenis/webone/commit/d5f8d2c080ee625e411296589aff5334dc14155d) .
-* 🕒 Think about flexbox support for some Mozillas. Even Firefox 2 have support for `display: -moz-flex` which is a bit similar to modern flexbox (but have some differences). Gecko 1.7 also have some `-moz-box-flex` CSS options.
-* 🕒 Add configuring hash mode of site certificates: MD5/SHA1/SHA256 [#93]. ❔ 
-  - May be too difficult to implement. Need community help!
-  - `SslSiteCertGenerator` may be replacement for this. But I'm not enough skilled with OpenSSL/NSS apps.
-* 🕒 Add alternate subject names (DNS name) in site certificates. ❔ 
+## TODO v0.16.3
+* ✔️Fixed inability to install package on latest Ubuntu and Debian releases. (https://github.com/atauenis/webone/issues/111)
+* ✔️Fixed incorrect Proxy Auto-Configuration script. Now HTTPS and FTP are working as need with PAC too.
+* ✔️Improved version and system info line in proxy's log file.
+* 🕒Fix incorrect cascaded double-load of local content through proxy. Should be a single load.
+* 🕒Fix broken CA file download if proxy is with password protection.
+  - Almost same root as of the bug above.
+* 🕒 _2nd order._ Think about NINA.chat Yahoo Messenger support?
+* 🕒 _2nd order._ Think about flexbox support for some Mozillas. Even Firefox 2 have support for `display: -moz-flex` which is a bit similar to modern flexbox (but have some differences). Gecko 1.7 also have some `-moz-box-flex` CSS options.
+
+## TODO v0.16.4 (?)
+* All 2nd-order tasks of v0.16.3 ideas, if they became postponed and v0.17 dev don't start at that time. If dev starts, postpone them next to 0.17, 0.18, etc.
+
+## TODO v0.17:
+* Add support for de-SSL-ize traffic via CONNECT.
+* Add support for adding custom status and error HTML pages.
+  - `/var/webone/html/` & `.\html\`?
+  - Also should support CSS, JS, graphics files.
+* New YouTube player with navigation.
+* Add support for HTML code cleanup (remove CSS, JS for some browsers).
+* ❔ May be new certificate generator. Need to implement pre-SHA2 certificate generating [#93].
+  - Maybe BouncyCastle? Or try something else? OpenSSL, NSS, handwritten? - space for discussions.
+* ❔ Add alternate subject names (DNS name) in site certificates.
   - See above.
   - Probably this breaking from work with Firefox 100+ on HSTS-enabled domains.
-* 🕒 Think about NINA.chat Yahoo Messenger support?
+* Single and optimized binary files. Not webone.exe+webone.dll[+nearly full .NET]. Will be a small set of light files only
+  - .NET SDK is able to do such. And executable files will look like a normal Linux/Windows/macOS application, not a dotnet's crap.
+  - `<PublishSingleFile>true</PublishSingleFile>`, `<PublishTrimmed>true</PublishTrimmed>`, etc.
+  - Need to made changes to code (at 0.16.2 it crashes with PublishSingleFile and produces compile-time warnings with PublishTrimmed) and debug again.
+* New OS detection code, may be (use new .NET-Core API calls and not only legacy .NET 4.x APIs as it now). MacOS will be MacOS, not a strange Unix.
+* Will be last release on .NET 6.0 Runtime.
 
-## TODO (v0.17?):
-* Add support for de-SSL-ize traffic via CONNECT.
-* Add setting code page locales by webone.conf or even by User-Agent string.
-* Add support for customize status page.
-* Add support for HTML code cleanup (remove CSS, JS for some browsers).
-* New YouTube player with navigation.
-* Add Microsoft.com/ISAPI link database?
-
-## TODO (v0.18?):
+## TODO v0.18:
+* Switch to .NET 8.0 SDK/Runtime.
+* ❓ Add setting code page locales by webone.conf or even by User-Agent string.
+* ❓ Add Microsoft.com/ISAPI link database?
 * ❓ Expand Edit Set work to internal pages too.
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
 * ❓ Windows Update -> LegacyUpdate.net redirect.
