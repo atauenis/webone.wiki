@@ -29,6 +29,7 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 20.04 LTS.
 * :heavy_check_mark: Windows 11: 21H2, 22H2.
 * :heavy_check_mark: Ubuntu  18.04, 20.04, 21.10, 22.04.
 * :heavy_check_mark: Debian 10, Debian 11, Debian 12.
+* :heavy_check_mark: Raspbian 11, Raspbian 12.
 * :heavy_check_mark: Astra 2.12.46CE.
 * :heavy_check_mark: macOS 10.14.6.
 
@@ -120,7 +121,7 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |Highwire|?|Some|Work only in alternate mode. [:link:](https://www.atari-forum.com/viewtopic.php?p=412752&hilit=WebOne#p412752) |
 |IBM WebExplorer|1.01|Good|No FTP, Gopher; Set proxy options in [such way](https://user-images.githubusercontent.com/4800266/224027181-a07dfb99-2563-494f-9b0d-5b3e4ad59145.png); Set ISO code pages in WebOne configuration for localized content (e.g. `iso-8859-5` for Cyrillic).|
 
-The list does not include well-known limitations of browsers, related to their rendering engines.
+The list does not include well-known limitations of browsers, related to their rendering engines. Also [HTTPS support limitations](https://github.com/atauenis/webone/wiki/HTTPS-and-SSL#client-requirements) are not listed here.
 
 ## HTTP Applications
 |App|Version|Score|Notes
@@ -131,21 +132,21 @@ The list does not include well-known limitations of browsers, related to their r
 |MS IE Setup|5.5 SP2|Good|`ie5setup.exe` can download and install IE|
 |MS IE Setup|6.0 SP1|Good|`ie6setup.exe` can download and install IE|
 |Windows Messenger|4.0|Some|Sometimes work over HTTP gateway to Escargot|
-|Windows Messenger|4.0|Good|[v0.16b3] Work correctly with edit set|
-|MSN Messenger|4.6|Good|[v0.16b3] Work correctly with edit set|
-|MSN Messenger|6.2-escargot|Good|[v0.16b3] Work correctly with edit set over HTTPS|
-|MSN Messenger|7.0|Good|[v0.16] Work correctly with edit set over HTTPS|
-|MSN Messenger|8.1|Good|[v0.16] Work correctly with edit set over HTTPS|
-|Windows Live Messenger|8.5|Good|[v0.16] Work correctly with edit set over HTTPS|
-|Windows Live Messenger|2009|Good|[v0.16] Work correctly with edit set over HTTPS|
-|Windows Messenger|4.7|Good|[v0.16] Work correctly with edit set over HTTPS|
+|Windows Messenger|4.0|Good|Work correctly with edit set|
+|MSN Messenger|4.6|Good|Work correctly with edit set|
+|MSN Messenger|6.2-escargot|Good|Work correctly with edit set over HTTPS|
+|MSN Messenger|7.0|Good|Work correctly with edit set over HTTPS|
+|MSN Messenger|8.1|Good|Work correctly with edit set over HTTPS|
+|Windows Live Messenger|8.5|Good|Work correctly with edit set over HTTPS|
+|Windows Live Messenger|2009|Good|Work correctly with edit set over HTTPS|
+|Windows Messenger|4.7|Good|Work correctly with edit set over HTTPS|
 |Pocket MSN|5.0|Bad|[v0.15.3] Have no support for HTTP gateways?|
 |Windows Update Client|5.4.3790|Bad|Cannot work over proxies|
 |Windows Update Client|7.4.7600|Bad|Cannot work over proxies|
 |Windows Update Client|7.6.7600|~~Bad~~|~~Finds updates, but can't download (0x80200011, see note below)~~|
 |Windows Update Client|7.6.7600|Good|Can update OS via LegacyUpdate.net after run `proxycfg -p 192.168.xxx.yyy` & reboot.|
 |Apple Software Update|2.1.3|Some|Can find updates for self and Apple Safari 5.1, but on download says that digital signature is broken.|
-|Miranda IM|0.96.3|Good|[v0.16b3] "ICQ New" is working correctly with `u.icq.net` in `[ForceHttps]`. On XP SP2 also need to disable certificate check.|
+|Miranda IM|0.96.3|Good|"ICQ New" is working correctly with `u.icq.net` in `[ForceHttps]`. On XP SP2 also need to disable certificate check.|
 |Macstodon|0.2.1|Perfect| [:link:](https://mas.to/@smallsco@oldbytes.space/109333357417529891); See [Macstodon readme](https://github.com/smallsco/macstodon) for notes |
 |Mastodon 3.11 for Workgroups|?|Perfect| [:link:](https://github.com/meyskens/mastodon-for-workgroups); probably Macstodon notes also applicable here |
 
@@ -161,6 +162,7 @@ The list does not include well-known limitations of browsers, related to their r
 |---|---|---|---|
 |Windows Media Player|6-11|Good|Works over WebOne (even Media Guide & Radio Tuner), except WMP auto-update|
 |Pocket Windows Media Player|10|Perfect||
+|.NET Passport Wizard|XP|Bad|Does not work due to limitations of Escargot|
 
 
 # Website compatibility
