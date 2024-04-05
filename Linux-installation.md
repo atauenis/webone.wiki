@@ -103,14 +103,17 @@ To disable systemd service, run `$ sudo systemctl disable webone`. To enable: `$
 ## Install on ARM devices
 WebOne is compatible with ARMv6, ARMv7 and ARM64 devices. They include Raspberry Pi, Android devices, some modems/routers and even IoT hardware.
 
-Note that old devices with ARMv6 architecture (such as Raspberry Pi Zero and Raspberry Pi 1st generation) are needs `armv6` package instead of `armhf`.
+Note that old devices with ARMv6 architecture (such as Raspberry Pi Zero and Raspberry Pi 1st generation) are needs **`armv6`** package instead of **`armhf`**.
 
 WebOne .deb packages are intended for actual versions of Debian, Ubuntu, Raspbian, Armbian and similar distributions. And .rpm packages are useful for latest Pidoras.
 
-## Install on Android
+### Raspbian 10 and up
+As packages of WebOne for ARM architecture contains .NET Runtime inside, the installation steps are identical to [[Ubuntu 22.04+|Linux-installation#ubuntu-2204-and-up]]. Make sure you're choosing right package architecture: `armv6` (older Pies), `armhf` (32-bit) or `arm64` (64-bit).
+
+### Install on Android
 Because Android OS is based on Linux, it's [possible](https://phantom.sannata.org/viewtopic.php?p=712858#p712858) to run WebOne on it. Developer have not tested this, so it's only based on community feedback.
 
-1. Make sure you have a Android 5+ device with at least 400 MB of free space.
+1. Make sure you have a ~~Android 5.0+~~ Android 7.0+ device with at least 400 MB of free space.
 1. Install [Termux](https://f-droid.org/packages/com.termux/).
 1. Install `proot` environment:
    ```
@@ -131,6 +134,8 @@ Because Android OS is based on Linux, it's [possible](https://phantom.sannata.or
    webone
    ```
    - To edit configuration, stop the process by Ctrl+C, then run `nano /etc/webone.conf.d/myfile.conf` (the *.conf file name may be any), and restart WebOne.
+
+If your Android device does not support Termux's `proot`, see this: https://github.com/atauenis/webone/discussions/120 .
 
 ## Install on other distributions
 Steps for installing on other distributions are similar to Ubuntu, but it is better to follow Microsoft recommendations: 
