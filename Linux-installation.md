@@ -20,10 +20,25 @@ WebOne runs with Microsoft .NET Runtime 6.0. On amd64 architecture it is `dotnet
 * YouTube video processing: **yt-dlp** or **youtube-dl** _Optional_
 
 ## Install on Ubuntu, Debian
-There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04 (Xenial/Bionic/Focal/Jammy) and Debian 10/11/12 (Buster/Bullseye/Bookworm). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint, Kali or Astra).
+There are DEB packages for Ubuntu 16.04, 18.04, 20.04, 22.04, 24.04 (Xenial/Bionic/Focal/Jammy/Noble) and Debian 10/11/12 (Buster/Bullseye/Bookworm). They also should work in all actual non-LTS releases of Ubuntu and in forks of these distributions (like Linux Mint, Kali or Astra).
+
+### Ubuntu 24.04 and up
+Ubuntu 24.04 [have](https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu#supported-distributions) all required dependencies in repositories.
+
+1. Connect Ubuntu .NET backports package repository (it contains Microsoft .NET 6.0 Runtime).
+   ```
+   $ sudo add-apt-repository ppa:dotnet/backports
+   ```
+1. Download and install WebOne package.
+   ```
+   $ sudo apt update
+   $ wget https://github.com/atauenis/webone/releases/download/v0.16.3/webone.0.16.3.linux-amd64.deb
+   $ sudo apt install ./webone.0.16.3.linux-amd64.deb
+   ```
+   :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `yt-dlp` packages are need only for video transcoding and YouTube download support.
 
 ### Ubuntu 22.04 and up
-Ubuntu 22.04, 22.10, 23.04 and later versions [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all required dependencies in repositories.
+Ubuntu 22.04, 22.10, 23.04, 23.10 [have](https://ubuntu.com/blog/install-dotnet-on-ubuntu) all required dependencies in repositories.
 
 1. Download and install WebOne package.
    ```
