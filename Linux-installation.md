@@ -32,8 +32,8 @@ Ubuntu 24.04 [have](https://learn.microsoft.com/en-us/dotnet/core/install/linux-
 1. Download and install WebOne package.
    ```
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.16.3/webone.0.16.3.linux-amd64.deb
-   $ sudo apt install ./webone.0.16.3.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.17.0/webone.0.17.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.17.0.linux-amd64.deb
    ```
    :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `yt-dlp` packages are need only for video transcoding and YouTube download support.
 
@@ -43,8 +43,8 @@ Ubuntu 22.04, 22.10, 23.04, 23.10 [have](https://ubuntu.com/blog/install-dotnet-
 1. Download and install WebOne package.
    ```
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.16.3/webone.0.16.3.linux-amd64.deb
-   $ sudo apt install ./webone.0.16.3.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.17.0/webone.0.17.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.17.0.linux-amd64.deb
    ```
    :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `yt-dlp` packages are need only for video transcoding and YouTube download support.
 2. (Optional) Set configuration as you want.
@@ -62,14 +62,14 @@ Ubuntu 22.04, 22.10, 23.04, 23.10 [have](https://ubuntu.com/blog/install-dotnet-
 
 1. Download and install .NET Runtime and WebOne:
    ```
-   $ wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+   $ wget https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.16.3/webone.0.16.3.linux-amd64.deb
-   $ sudo apt install ./webone.0.16.3.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.17.0/webone.0.17.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.17.0.linux-amd64.deb
    ```
    - :bulb: If installation seems to be very huge, install WebOne package with `--no-install-recommends` argument.
-   - For other versions of Ubuntu or Debian, change **`ubuntu/20.04`** to your distribution name and version. WebOne version and architecture (**`0.16.3`**&**`amd64`**) also may be different.
+   - For other versions of Ubuntu or Debian, change **`debian/12`** to your distribution name and version. WebOne version and architecture (**`0.17.0`**&**`amd64`**) also may be different.
 2. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -97,9 +97,9 @@ There are RPM packages for Fedora 33 and newer. They also should work with forks
      ```
 2. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.16.3/webone.0.16.3.linux-amd64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.17.0/webone.0.17.0.linux-amd64.rpm
    ```
-   All dependencies will be installed automatically. Change **`0.16.3`** version and **`amd64`** architecture to which you want.
+   All dependencies will be installed automatically. Change **`0.17.0`** version and **`amd64`** architecture to which you want.
 3. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -141,8 +141,8 @@ Because Android OS is based on Linux, it's [possible](https://phantom.sannata.or
    ```
    apt update && sudo apt upgrade
    apt install wget nano mc imagemagick
-   wget https://github.com/atauenis/webone/releases/download/v0.16.3/webone.0.16.3.linux-arm64.deb
-   apt install ./webone.0.16.3.linux-arm64.deb
+   wget https://github.com/atauenis/webone/releases/download/v0.17.0/webone.0.17.0.linux-arm64.deb
+   apt install ./webone.0.17.0.linux-arm64.deb
    ```
 1. Start the proxy server:
    ```
@@ -212,7 +212,7 @@ Included `webone.service` file can be used as template to start WebOne as system
 If WebOne still doesn't run, install [.NET dependencies](https://github.com/dotnet/core/blob/main/release-notes/6.0/linux-packages.md#linux-package-dependencies).
 
 ## Compiling from sources or debug
-To build WebOne from sources or debug, install `dotnet-sdk-6.0` package. Also you will need `dotnet-zip`, `dotnet-deb`, `dotnet-rpm` tools (installing via .NET SDK CLI or NuGet).
+To build WebOne from sources or debug, install `dotnet-sdk-6.0` package. Also you will need `dotnet-zip`, `dotnet-deb`, `dotnet-rpm` tools (installing via .NET SDK CLI or NuGet). ARMv6 package building requires Docker, as custom .NET 8 SDK with ARMv6 compiler is running in it.
 
 ## Older WebOne versions
 * WebOne 0.9.3 also can be launched on Linux through `mono-complete` (not `mono-runtime`) but Mono have some bugs on HTTPS/TLS processing, so it is not usable. This is a reason why I've moved the project from .NET Framework/Mono to .NET Core.
