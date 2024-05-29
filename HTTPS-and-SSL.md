@@ -26,15 +26,16 @@ At this moment, the minimum level of SSL support is:
 
 The maximum available level is TLS 1.2 with 256-bit AES ciphers. It's compatible with Firefox 3, Internet Explorer 8 (on Windows 7), Chrome 47 and similar "modern" software. And these crypto algorithms are still assuming as secure.
 
-So, HTTPS through WebOne is working with these apps or newer versions of them:
+✔️ So, HTTPS through WebOne is working with these apps or newer versions of them:
 * Microsoft Internet Explorer: 5.0 and up on Windows 95 or NT 4.0 or newer.
 * Mozilla: 1.7 and up.
 * Firefox, SeaMonkey: 1.0 and up.
 * Netscape: 7.2 and up.
 * Opera: 6.0 and up.
+* Microsoft Pocket Internet Explorer: 4.01 and up.
 * _The list will be expanded in future._
 
-In some cases (modern Linux servers) WebOne will use only SHA2 certificates and AES ciphers, so this will enlarge system requirements for client browsers to:
+✔️ In some cases (modern Linux servers) WebOne will use only SHA2 certificates and AES ciphers, so this will enlarge system requirements for client browsers to:
 * Microsoft Internet Explorer: any version on Windows XP SP3 or Vista or newer.
 * Mozilla: 1.7 and up.
 * Netscape: 7.2 and up.
@@ -50,7 +51,7 @@ In some cases (modern Linux servers) WebOne will use only SHA2 certificates and 
 * Google Chrome: 38+ on Windows XP SP2 and all versions on SP3 or Vista+.
 * (There also were a bug in WebOne v0.16.x, fixed in v0.17 and up, which always sets SHA256 for certificates.)
 
-HTTPS don't work at all with (for unknown reasons):
+:x: HTTPS don't work at all with (for unknown reasons):
 * Microsoft Internet Explorer 2.x, 3.x.
 * Microsoft Internet Explorer for Macintosh.
 * Opera 5.x and earlier.
@@ -80,21 +81,32 @@ In some cases, the certificate does not installing properly with automatically d
 
 Browsers like Mozilla or Opera are using their own separate certificate storages, and don't rely on Windows possibilities or configuration. But MSIE and some software like MSN Messenger are using Windows certificate storage.
 
-Windows XP SP2 and earlier versions have no internal support for SHA256 and AES256. So if SHA1 certificates and/or 3DES-128 encryption does not work in WebOne due to server OS limitations, there are bad news. The certificate check can be bypassed by just not installing the CA certificate of WebOne (an warning message will appear on each click). And lack cryptographic algorithm support will result in connection failures.
+If you're experiencing problems, try to install these updates (Windows XP 32-bit only): [SSL Updates XP.zip](https://github.com/atauenis/webone/files/12597105/SSL.Updates.XP.zip). On Server 2003, try to install KB968730 update.
 
-However, if WebOne is running on a properly configured Windows host, it will accept connections from any system, starting from Windows 95/NT4 (with MSIE 5.0 or newer).
+### Windows Mobile clients
+Windows Mobile have very strange way of [installing CA certificates](https://web.archive.org/web/20080115201321/http://www.microsoft.com/technet/solutionaccelerators/mobile/deploy/msfp_d.mspx) to PDA. They're installing from CAB files, not CER/CRT.
 
-On Windows Server 2003 (and XP Professional x64 Edition) the SHA256 support is available after install of KB938397 or KB968730.
+1. Create an XML file, called `_setup.xml`, with the following contents:
+```XML
+<wap-provisioningdoc>
+   <characteristic type="CertificateStore">
+     <characteristic type="ROOT">
+       <characteristic type="certhash">
+          <parm name="EncodedCertificate" value="base64encodedcert"/>
+       </characteristic>
+     </characteristic>
+   </characteristic>
+</wap-provisioningdoc>
+```
+2. Open the WebOne CA certificate file, and look to **Thumbprint in the Field** property (at **Details** tab). Copy the contents.
+3. Replace `certhash` in XML with the certificate thumbprint without spaces.
+4. Open the WebOne CA certificate file using a text editor, and copy its content except `BEGIN CERTIFICATE` and `END CERTIFICATE` lines.
+5. Replace `base64encodedcert` in XML with the root certificate body.
+6. Compile the CAB package using command prompt: `makecab _setup.xml <filename>.cab` (you may specify any name of the CAB file).
+7. Copy the CAB file to PDA, and install it by opening in **Explorer** application.
+8. Result of installation can be checked by looking to **Start>Settings>Security>Certificates>Root** control panel of PDA.
 
-Windows XP SP3 and Vista/Server 2008 have proper support for WebOne certificates. However, if you're experiencing problems, try to install updates: [SSL Updates XP.zip](https://github.com/atauenis/webone/files/12597105/SSL.Updates.XP.zip).
-
-### Miranda NG
-If you're running Miranda NG on systems without SHA256 support (like Windows XP SP2), it's may be need to disable certificate validating. This will solve SSL connection failures.
-
-![MirandaICQ](https://github.com/atauenis/webone/assets/4800266/1d661e21-1376-4d3a-9433-b4b8e91915b8)
-
-### Windows 2000 Extended Kernel
-Support for SHA256 certificates is also available in [Blackwingcat](http://blog.livedoor.jp/blackwingcat/)'s Extended Kernel for Windows 2000 SP4. It is enough to allow applications like Miranda NG work with SSL on Windows 2000 through WebOne. But the Extended Kernel itself may break some applications from correct working, be ready for complete system reinstall.
+The certificate will be used by Pocket Internet Explorer and some other applications that use system certificate storage.
 
 ### OS/2 clients
 The IBM Web Browser included in OS/2 Warp 4.52 is based on a early build of Mozilla Suite (rv:0.9.2 aka Netscape 6.1). It have many bugs in SSL support, so does not work with HTTPS via WebOne. You need to install a newer version of Mozilla or Firefox.
@@ -109,10 +121,3 @@ Options of HTTPS/SSL proxy are configuring via [`[SecureProxy]`](https://github.
 Also you may specify custom root certificate and even an external utility which will produce sites certificates, instead of using built-in certificate generator. With custom certificate generator, it will be possible to work with strange (buggy) clients.
 
 Both the CA and site certificates must be in PEM format, splitted to 2 files: the certificate itself (`.crt`) and its private key (`.key`). The root certificate/key files are expected to be found at specified paths. If these files are absent, they will be generated by WebOne. If they're present, they will be loaded. The sites certificates & keys are looking at paths specified in `SslSiteCerts`, and if not present, `SslSiteCertGenerator`-specified app or built-in generator will be invoked to generate them. The built-in generator is storing the certificates in RAM-cache only.
-
-## Links
-* https://support.globalsign.com/ssl/ssl-certificates-life-cycle/sha-256-compatibility
-* https://www.kinamo.be/en/support/faq/which-browsers-support-sha-256-ssl-certificates
-* https://techcommunity.microsoft.com/t5/core-infrastructure-and-security/sha2-and-windows/ba-p/1128617
-* https://www.emailarchitect.net/easendmail/sdk/html/object_tls12_a.htm
-* https://web.archive.org/web/20131226222853/http://blogs.msdn.com/b/ieinternals/archive/2009/06/19/windows-7-support-for-tls-and-ciphers.aspx
