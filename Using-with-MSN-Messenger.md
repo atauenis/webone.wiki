@@ -58,8 +58,8 @@ Escargot project supports both original Windows Live Messenger client applicatio
 ### Applications that don't work:
 |Version|Status|
 |-------|------|
-|Pocket MSN (Windows Mobile 5.0)|Have no option to work via a HTTP(S) proxy.|
-|Windows Live Messenger 10.6.32|Unknown - SSL don't work properly under Windows Mobile 5.0 at this moment.|
+|Pocket MSN (Windows Mobile 5.0)|Not supported by Escargot.|
+|Windows Live Messenger 10.6 [WM5.0]|Not supported by Escargot.|
 
 ## How to connect to OMessenger
 This section to be written.
