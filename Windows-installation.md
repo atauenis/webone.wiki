@@ -17,12 +17,12 @@ The server host operating system can be:
 
 _Note: SP1 for Windows 7 is a minimum to start WebOne. But to made it correctly working, many standard support period updates are required on Windows 7 and 8.1. Extended Support Updates are recommended for security purposes, but are not required._
 
-Even if the OS version is supported, there is **[Microsoft .NET Runtime 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)** must be installed. It must be a Console or Desktop version, not for ASP.NET Core. The Runtime isn't need for `x86.full.self-contained` build.
+Even if the OS version is supported, there is **[Microsoft .NET Runtime 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)** must be installed. It must be a regular or Desktop version of Runtime, not for ASP.NET Core. The Runtime isn't required for `x86.full.self-contained` build.
 
-At time of writing of this article, the latest version of Runtime is 6.0.23:
-* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.23-windows-x86-installer.
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.23-windows-x64-installer.
-* For **ARM** (Windows IoT Core) the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.23-windows-arm64-installer.
+At time of writing of this article, the latest version of Runtime is 6.0.31:
+* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.31-windows-x86-installer.
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.31-windows-x64-installer.
+* For **ARM** (Windows IoT Core) the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.31-windows-arm64-installer.
 
 ## Installing
 The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **msi** installer, but WebOne can run from any directory where the archive is unpacked.
@@ -42,13 +42,15 @@ To test working of the Proxy Server, you can open http://localhost:8080/ in any 
 
 * If the server is running, but properly-configured clients can't see the proxy (even there are no messages in console log window), open 8080 port in Windows Firewall control panel. Also this can be caused by LAN problems.
 
-* If the server does not starting and saying that `access is denied`, run it with administrator rights.
+* If the server does not starting with **`'webone.exe' The code execution cannot proceed because HOSTFXR.DLL was not found. Reinstalling the program may fix this problem`** error message box, install (or reinstall) correct version of .NET Runtime. The Runtime must have same bitness as WebOne.exe. Sometimes this also can be caused by absence of important OS updates on server machine.
 
-* If the server does not starting because cannot find `hostfxr.dll` library, install (or reinstall) correct version of .NET Runtime. The Runtime must have same bitness as WebOne.exe. Sometimes this also can be caused by absence of important OS updates on server machine.
+* If you see error message box says **`'convert.exe' The code execution cannot proceed because VCOMP140.DLL was not found. Reinstalling the program may fix this problem`**, install [Visual C++ Redistributable 2015-2022](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version) package.
 
-* If the server does not starting and displaying a `Failed to listen on prefix 'http://*:8080' because it conflicts` [message](https://ibb.co/wLdk88Z), unload any software that is using specified port or change the `Port` setting in `webone.conf`. This means that the Port 8080 (default for HTTP Proxies) is busy in local machine, and an other port should be used instead. Note that if the port is changed to a custom, it should be used in all requests. Even the status page will be at custom port (e.g. http://localhost:80/ or http://localhost:1234/)
+* If the server does not starting and saying that **`access is denied`**, run it with administrator rights.
 
-* A `The SSL connection could not be established, see inner exception` error on particular websites are displaying when WebOne cannot connect via Windows TLS stack to the website. Most likely this is caused by absence of Windows Updates related to schannel.dll/rsaenh.dll libraries. This can be checked via IE 11, which using same libraries as WebOne. If IE can open the site, set `SecurityProtocols=4032` in `webone.conf`.
+* If the server does not starting and displaying a **`Failed to listen on prefix 'http://*:8080' because it conflicts`** [message](https://ibb.co/wLdk88Z), unload any software that is using specified port or change the `Port` setting in `webone.conf`. This means that the Port 8080 (default for HTTP Proxies) is busy in local machine, and an other port should be used instead. Note that if the port is changed to a custom, it should be used in all requests. Even the status page will be at custom port (e.g. http://localhost:80/ or http://localhost:1234/)
+
+* A **`The SSL connection could not be established, see inner exception`** error on particular websites are displaying when WebOne cannot connect via Windows TLS stack to the website. Most likely this is caused by absence of Windows Updates related to schannel.dll/rsaenh.dll libraries. This can be checked via IE 11, which using same libraries as WebOne. If IE can open the site, set `SecurityProtocols=4032` in `webone.conf`.
 
 * If there are other problems, make sure that you're using the [latest version](https://github.com/atauenis/webone/releases) of WebOne. If upgrading does not help, find or get help in [VOGONS thread](http://www.vogons.org/viewtopic.php?f=24&t=67165) (English) or in [Polygon Of Ghosts thread](https://phantom.sannata.org/viewtopic.php?f=16&t=33291) (Russian).
 
