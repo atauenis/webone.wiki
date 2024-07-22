@@ -23,6 +23,8 @@ At this moment, the minimum level of SSL support is:
 * Windows 8.1 (tweaked): SSL 2.0, RC4 40-bit, MD5
 * Debian 12: TLS 1.2, AES 256-bit, SHA256
 * Ubuntu 24.04: SSL 3.0, AES 128-bit, MD5
+* macOS 10.14 (default): TLS 1.2, AES 256-bit, MD5
+* macOS 10.14 (default): SSL 3.0, 3DES 56-bit, MD5
 
 The maximum available level is TLS 1.2 with 256-bit AES ciphers. It's compatible with Firefox 3, Internet Explorer 8 (on Windows 7), Chrome 47 and similar "modern" software. And these crypto algorithms are still assuming as secure.
 
@@ -72,6 +74,7 @@ Errors FAQ:
 * _Using SSL certificate failed with OpenSSL error - ca md too weak_: OpenSSL bans MD5 or SHA1 certificate(s) used by WebOne. Set `SslHashAlgorithm` to `SHA256` in WebOne `[SecureProxy]` configuration.
 * _SSL Handshake failed with OpenSSL error - SSL_ERROR_SSL_: There are no common ciphers between retro client and used OpenSSL version. Try to specify some older ciphers in `[SecureProxy]`/`SslCipherSuites` option, but probably all of need cipher suites are banned at OpenSSL compile time.
 * _I'm see these errors under console-run of WebOne, but don't see when run it as systemd service._ Try `export OPENSSL_CONF=/etc/webone.conf.d/openssl_webone.cnf` before starting of WebOne.
+* _I'm using Apple macOS system._ Run `export OPENSSL_CONF=/Users/yourusername/Downloads/WebOne.0.17.2.mac-intel/openssl_webone.cnf` before running WebOne.
 
 ## Client-specific notes
 ### Windows clients
