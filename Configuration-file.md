@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.17.0._
+_The article contains information related to WebOne version 0.17.1._
 
 # Common
 ## Location
@@ -251,6 +251,8 @@ Some files from FTP servers can be previewed in browser instead of full download
 
 The list items are stored in `extension=content/type` format. E.g. `htm=text/html`, `txt=text/plain` or `doc=application/msword`.
 
+This section also is used for content from `ContentDirectory` (so, if you want to put a specific file to it and it should return as something smarter than `application/octet-stream`, enter its MIME Content-Type here).
+
 # Removed sections
 All of them were used in early versions of WebOne. Since v0.10.0 they became obsolete (but support was kept for compatibility purposes), and in v0.11+ their support was removed. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
 
@@ -331,7 +333,7 @@ To include contents from another configuration file or a directory, add `[Includ
 ***
 
 # Change log:
-* [0.17.0](https://github.com/atauenis/webone/compare/v0.17.0...v0.16.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.17.1](https://github.com/atauenis/webone/compare/v0.17.1...v0.17.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.0](https://github.com/atauenis/webone/compare/v0.17.0...v0.16.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.16.3](https://github.com/atauenis/webone/compare/v0.16.3...v0.16.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.2](https://github.com/atauenis/webone/compare/v0.16.2...v0.16.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.1](https://github.com/atauenis/webone/compare/v0.16.1...v0.16.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.0](https://github.com/atauenis/webone/compare/v0.16.0...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.15.3](https://github.com/atauenis/webone/compare/v0.15.2...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.2](https://github.com/atauenis/webone/compare/v0.15.1...v0.15.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 [0.15.0](https://github.com/atauenis/webone/compare/v0.14.0...v0.15.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
