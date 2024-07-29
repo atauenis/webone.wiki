@@ -47,21 +47,57 @@ Escargot project supports both original Windows Live Messenger client applicatio
 
 4. Apps from Windows Live Essentials 2009, such as Photo Gallery, will also successfully log on using Escargot credentials. But none of Internet features, except nice avatar icon at the toolbar, will work. At this moment Escargot does not providing support for photo or video sharing.
 
-5. MSN Messenger for Mac _probably_ would work, but haven't fully tested at this moment.
+5. MSN Messenger for Mac _probably_ will work, but haven't fully tested at this moment.
 
-### Half-working applications:
+#### MSN Messenger for Mac notes
+Some versions of MSN Messenger for Macintosh are compatible with Escargot, but do not support working via HTTP(S) Proxy Servers. They includes at least 1.0, 2.0, 2.1 versions of Messenger for Mac.
 
-|Version|Status|
-|-------|------|
-|MSN Messenger 2.0 for Mac|✅ It have no option to work via a HTTP proxy. But with a `messenger.hotmail.com A 143.198.4.104` HOSTS file for TCP/IP Control Panel (advanced user mode), it's perfectly working with Escargot through a direct connection. Even on MacOS 9.0. [🔗](https://wink.messengergeek.com/t/msn-messenger-2-0-on-macos-9-2/13627) |
+It is possible to connect them to Escargot via direct Internet connection with a some MacOS system tweak:
+- Download the version of MSN Messenger which you want, and run its installer.
+- To make the application use the Escargot servers you have to modify the hosts file, which is not very easy in Classic MacOS. First, open SimpleText and create a text file containing the following:
+  ```
+  messenger.hotmail.com A 143.198.4.104
+  ```
+- Open the TCP/IP control panel. From the menu bar select Edit->User Mode. Select Advanced and press OK. On the control panel press the “Select Hosts File…” button on the top right. Browse and select the text file you just created.
+- Congratulations, you're able to chat with everyone via ![2024-07-29_16-06-14](https://github.com/user-attachments/assets/3450f976-8d3f-4279-9231-37f46a5689e0).
+- [🔗](https://wink.messengergeek.com/t/msn-messenger-2-0-on-macos-9-2/13627)
+
+Note: MSN Messenger 1.0 uses _username@hotmail.com_ log-in names, identical to _username@escargot.chat_ in this case.
+
+On MacOS X use `/etc/hosts` file. The methodic said here is enough for Messenger versions that do not utilize SSL Nexus API to log-in. Such compatible versions include Messenger for Mac v2.1 and earlier (may be some later too - not tested at this moment). Nexus support were introduced near 2003 year. The Nexus emulation requires HTTPS Proxy support.
+
+#### Download the Messenger application:
+* **MSN Messenger** and **Windows Live Messenger** applications, both original (compatible with WebOne & Escargot) and Escargot-patched versions, are available to download from Escargot Web Site:
+  - [Windows versions](https://escargot.chat/download/msn/).
+  - Patched versions are requiring Windows XP SP2 or newer to run. And on Windows 7 and up they can work without proxy.
+* **MSN Messenger for Macintosh** (original, Escargot compatible) is preserved at Internet Archive Wayback Machine:
+  - 1.0: [🇺🇸.bin](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/1.0/macos/en-us/MSN_Messenger_Installer.bin) [🇺🇸.hqx](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/1.0/macos/en-us/MSN_Messenger_Installer.hqx)
+  - 2.0: [2.0](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.0/macos/en-us/macmsgs2.bin) [2.0c](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.0/macos/en-us/macmsgs2c.bin) [2.0r44](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.0/macos/en-us/messmac20r44.bin) (all English)
+  - 2.1: [🇩🇪](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/de/macmsgs.bin) [🇺🇸](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/en-us/macmsgs.bin) [🇪🇸](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/es/macmsgs.bin) [🇫🇷](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/fr/macmsgs.bin) [🇯🇵](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/ja/macmsgs.bin) [🇸🇪](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/sv/macmsgs.bin)
+  - 2.5.1: [🇩🇪 🇺🇸 🇪🇸 🇫🇷 🇯🇵 🇸🇪](https://web.archive.org/web/20080818141500/http://download.microsoft.com/download/c/3/0/c3060e6f-f745-4e21-842c-e1266b5362d8/macmsgs.bin) 
+  - 3.0: [🇺🇸](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/Install/3.0/MacOS/EN-US/macmsgs.bin)
+  - 3.5.1: [🇩🇪 🇺🇸 🇪🇸 🇫🇷 🇯🇵 🇸🇪](https://web.archive.org/web/20081210160044/http://download.microsoft.com/download/4/f/0/4f0432a1-8460-42ef-a667-bd406fc7a843/macmsgs.bin)
+  - Other versions are available elsewhere. [MacTopia archive](https://web.archive.org/web/20060317163701/http://www.microsoft.com/mac/default.aspx?pid=msnmessenger).
+  - Maximum supported: OS 8.6 - v2.1. OS 9.2 - v2.5. OSX 10.1.3 - v3.5. OSX 10.2.8 - v4.0. OSX 10.3 - v5.1. OSX 10.4 - v7.0. OSX 10.5 - v8.0.
 
 ### Applications that don't work:
-|Version|Status|
-|-------|------|
-|Pocket MSN (Windows Mobile 5.0)|Not supported by Escargot.|
-|Windows Live Messenger 10.6 [WM5.0]|Not supported by Escargot.|
+#### Pocket MSN and mobile Windows Live Messenger
+Pocket MSN Messenger (shipping with Microsoft Windows Mobile 5.0) and mobile version of Windows Live Messenger 10.6 are using a different network APIs, which is not currently supported by Escargot. However it is HTTPS based and WebOne is making a redirect of the traffic to Escargot servers, the project does not support API requests from these client applications at this moment.
 
 ## How to connect to OMessenger
 This section to be written.
 
 To allow connecting MSN Messenger clients to OMessenger server, remove or clear `escargot.conf` file in WebOne installation directory or `/etc/webone.conf.d/`. Then reconfigure using latest manuals for OMessenger.
+
+
+
+
+
+
+
+
+
+
+
+
+
