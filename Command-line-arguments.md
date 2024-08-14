@@ -29,3 +29,6 @@ All arguments are optional.
 
 ## Traffic dumping mode
 `webone --dump`, `webone --dump my_dump_of_%Url%.txt` - save dumps of all HTTP traffic through proxy to file. By default the file name is `dump-%Url%.log`, but it may be any. Equivalent of [`AddDumping` edit rule](https://github.com/atauenis/webone/wiki/Sets-of-edits#adddumping).
+
+## Rebuild Root Certificate
+`webone --rebuild-ca` - clear existing `ssl.crt`&`ssl.key` files and create new Certificate Authority Root Certificate files using options from configuration file. No backup will be saved. After successful rebuild, WebOne will exit, then you may start it normally and use SSL Proxy with new Root Certificate.
