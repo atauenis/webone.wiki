@@ -131,16 +131,18 @@ The list does not include well-known limitations of browsers, related to their r
 |MS IE Setup|5.01 SP2|Good|`ie5setup.exe` can download and install IE|
 |MS IE Setup|5.5 SP2|Good|`ie5setup.exe` can download and install IE|
 |MS IE Setup|6.0 SP1|Good|`ie6setup.exe` can download and install IE|
-|Windows Messenger|4.0|Some|Sometimes work over HTTP gateway to Escargot|
 |Windows Messenger|4.0|Good|Work correctly with edit set|
+|Windows Messenger|4.7|Good|Work correctly with edit set over HTTPS|
+|MSN Messenger|3.0|Bad|No support for HTTP proxies in MSN 1.x, 2.x, 3.0|
+|MSN Messenger|3.5|Good|Work correctly with edit set|
 |MSN Messenger|4.6|Good|Work correctly with edit set|
+|MSN Messenger|5.0|Good|Work correctly with edit set over HTTPS|
 |MSN Messenger|6.2-escargot|Good|Work correctly with edit set over HTTPS|
 |MSN Messenger|7.0|Good|Work correctly with edit set over HTTPS|
 |MSN Messenger|8.1|Good|Work correctly with edit set over HTTPS|
 |Windows Live Messenger|8.5|Good|Work correctly with edit set over HTTPS|
 |Windows Live Messenger|2009|Good|Work correctly with edit set over HTTPS|
-|Windows Messenger|4.7|Good|Work correctly with edit set over HTTPS|
-|Pocket MSN|5.0|Bad|[v0.15.3] Have no support for HTTP gateways?|
+|Pocket MSN|5.0|Bad|Not supported by Escargot, but connections are going|
 |Windows Update Client|5.4.3790|Bad|Cannot work over proxies|
 |Windows Update Client|7.4.7600|Bad|Cannot work over proxies|
 |Windows Update Client|7.6.7600|~~Bad~~|~~Finds updates, but can't download (0x80200011, see note below)~~|
