@@ -143,6 +143,7 @@ The list does not include well-known limitations of browsers, related to their r
 |Windows Live Messenger|8.5|Good|Work correctly with edit set over HTTPS|
 |Windows Live Messenger|2009|Good|Work correctly with edit set over HTTPS|
 |Pocket MSN|5.0|Bad|Not supported by Escargot, but connections are going|
+|MSN Messenger for Mac|3.5|Bad|SSL connection to Nexus doesn't work as OSX 10.3 don't properly understand properly certificate|
 |Windows Update Client|5.4.3790|Bad|Cannot work over proxies|
 |Windows Update Client|7.4.7600|Bad|Cannot work over proxies|
 |Windows Update Client|7.6.7600|~~Bad~~|~~Finds updates, but can't download (0x80200011, see note below)~~|
@@ -151,6 +152,7 @@ The list does not include well-known limitations of browsers, related to their r
 |Miranda IM|0.96.3|Good|"ICQ New" is working correctly with `u.icq.net` in `[ForceHttps]`. On XP SP2 also need to disable certificate check.|
 |Macstodon|0.2.1|Perfect| [:link:](https://mas.to/@smallsco@oldbytes.space/109333357417529891); See [Macstodon readme](https://github.com/smallsco/macstodon) for notes |
 |Mastodon 3.11 for Workgroups|?|Perfect| [:link:](https://github.com/meyskens/mastodon-for-workgroups); probably Macstodon notes also applicable here |
+|Apple iChat|2.0|Good|Work correctly with edit set|
 
 ## Non-HTTP(S) Applications
 |App|Version|Score|Notes
