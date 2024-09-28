@@ -9,6 +9,7 @@
 * [[Command line arguments]]
 
 Usage:
+* [[Installing the Root Certificate]]
 * [[YouTube playback]]
 * [[Using with ViewTube]]
 * [[Using with virtual machines]]
