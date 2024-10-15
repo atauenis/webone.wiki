@@ -14,14 +14,16 @@ To use Windows Live Messenger application for chat with other people using Escar
 
 At moment of write of this article, only a valid e-mail address is required to [create](https://escargot.chat/register/) a Escargot account. After register you'll get an equivalent of ".NET Passport" in `user@escargot.chat` username format.
 
-Escargot project supports both original Windows Live Messenger client application and own patched editions. Patched versions are working even without proxy server(s) or any reconfiguration out of box, and original versions are requiring some operations to connect. MSN Messenger and Windows Messenger up to version 4.6 are requiring a registry edit (or a proxy), and unpatched versions 4.7 and up will work only via proxy.
+Escargot project supports both original Windows Live Messenger client application and own patched editions. Patched versions are working even without proxy server(s) or any reconfiguration out of box. Original Microsoft versions are requiring some tricks to connect: Messenger up to version 4.6 are requiring a registry edit (or a proxy), and unpatched versions 4.7 and up will work only via proxy.
 
 ### Supported clients
 |Version|Status|Minimum OS|
 |-------|------|----------|
-|MSN Messenger 1.0|✔️ Supported.¹ For compatibility, `@hotmail.com` is equivalent to `@escargot.chat`. Also you may specify separate password for log-in using MSN 1.0 (due to its insecurityness comparing to 2.0+).|Windows 95|
-|MSN Messenger 2.x|✔️ Supported¹|Windows 95|
-|MSN Messenger 3.x|✔️ Supported¹|Windows 95|
+|MSN Messenger 1.0|🟢 Supported by Escargot, but doesn't support HTTP proxies.⁵ ¹ For compatibility, `@hotmail.com` is equivalent to `@escargot.chat`.|Windows 95|
+|MSN Messenger 2.x|🟢 Supported by Escargot, but doesn't support HTTP proxies.⁵ ¹|Windows 95|
+|MSN Messenger 3.0|🟢 Supported by Escargot, but doesn't support HTTP proxies.⁵ ¹|Windows 95|
+|MSN Messenger 3.5|✔️ Supported¹|Windows 95|
+|MSN Messenger 3.6|✔️ Supported¹|Windows 95|
 |MSN Messenger 4.x|✔️ Supported¹|Windows 95|
 |MSN Messenger 4.7|✔️ Supported|Windows 95|
 |Windows Messenger 4.x|✔️ Supported¹|Windows XP|
@@ -39,7 +41,7 @@ Escargot project supports both original Windows Live Messenger client applicatio
 |Messaging|❌ Not yet|Windows 8|
 |Microsoft Skype|❌ Not yet|Windows|
 
-1. These versions does not use SSL to log-in. They are working even without WebOne CA root certificate been installed.
+1. These versions does not use SSL to log-in. They are working even without WebOne CA Root Certificate been installed. Also you can specify an separate "Legacy Password" in Escargot profile to log-in via these unprotected versions (it does not providing access to Escargot Profile via Web).
 
 2. Messenger versions 4.7 and up requires to be configured to use WebOne Proxy via Windows Internet Properties control panel (MSIE options). Just setting HTTP proxy in Messenger options is not enough due to some bug of the application.
 
@@ -47,10 +49,23 @@ Escargot project supports both original Windows Live Messenger client applicatio
 
 4. Apps from Windows Live Essentials 2009, such as Photo Gallery, will also successfully log on using Escargot credentials. But none of Internet features, except nice avatar icon at the toolbar, will work. At this moment Escargot does not providing support for photo or video sharing.
 
-5. MSN Messenger for Mac _probably_ will work, but haven't fully tested at this moment.
+5. To connect MSN Messenger 1.0-3.0 to Escargot, it's need to edit Windows registry using [Escargot recommendations](https://escargot.chat/connect/guides/) or edit `C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS` file. Also it is need to have a direct Internet connection.
 
-#### MSN Messenger for Mac notes
-Some versions of MSN Messenger for Macintosh are compatible with Escargot, but do not support working via HTTP(S) Proxy Servers. They includes at least 1.0, 2.0, 2.1 versions of Messenger for Mac.
+#### MSN Messenger for Mac
+
+|Version|Status|Minimum OS|
+|-------|------|----------|
+|MSN Messenger 1.0|🟢 Supported by Escargot, but doesn't support HTTP proxies.⁵ ¹ For compatibility, `@hotmail.com` is equivalent to `@escargot.chat`.|MacOS 8.6|
+|MSN Messenger for Mac 2.0|🟢 Supported by Escargot, but doesn't support HTTP proxies.|MacOS 8.6|
+|MSN Messenger for Mac 2.1|🟢 Supported by Escargot, but doesn't support HTTP proxies.|MacOS 8.6|
+|MSN Messenger for Mac 2.5.1|🟢 Supported by Escargot, but doesn't support HTTP proxies.|MacOS 9.2|
+|MSN Messenger for Mac 2.5.1|🟢 Supported by Escargot, but doesn't support HTTP proxies.|MacOS X|
+|MSN Messenger for Mac 3.0|🟢 Supported by Escargot, but doesn't support HTTP proxies.|MacOS X|
+|MSN Messenger for Mac 3.5|Should work, but really have some troubles.|MacOS X|
+|MSN Messenger for Mac 4.0|Should work, but really have some troubles.|MacOS X|
+|Microsoft Messenger Mac 5.1|Should work, but really have some troubles.|MacOS X|
+
+Some versions of MSN Messenger for Macintosh are compatible with Escargot, but do not support working via HTTP(S) Proxy Servers. They includes at least 1.0, 2.0, 2.1, 2.5, and 3.0 versions of Messenger for Mac.
 
 It is possible to connect them to Escargot via direct Internet connection with a some MacOS system tweak:
 - Download the version of MSN Messenger which you want, and run its installer.
@@ -64,7 +79,12 @@ It is possible to connect them to Escargot via direct Internet connection with a
 
 Note: MSN Messenger 1.0 uses _username@hotmail.com_ log-in names, identical to _username@escargot.chat_ in this case.
 
-On MacOS X use `/etc/hosts` file. The methodic said here is enough for Messenger versions that do not utilize SSL Nexus API to log-in. Such compatible versions include Messenger for Mac v2.1 and earlier (may be some later too - not tested at this moment). Nexus support were introduced near 2003 year. The Nexus emulation requires HTTPS Proxy support.
+On MacOS X use `/etc/hosts` file. Hint: use `sudo /Applications/TextEdit.app/Contents/MacOS/TextEdit /etc/hosts` via Terminal to open the file for edit. Add the line to it, and save the file:
+```
+143.198.4.104 messenger.hotmail.com
+```
+
+The methodic said here is enough for Messenger versions that do not utilize SSL Nexus API to log-in. Nexus support were introduced in Messenger:mac 3.5. The Nexus emulation requires HTTPS Proxy support. However, at time of testing, there were found unknown problems with connections from MSN 3.5+ via WebOne. You may test a luck with trying to get it working.
 
 #### Download the Messenger application:
 * **MSN Messenger** and **Windows Live Messenger** applications, both original (compatible with WebOne & Escargot) and Escargot-patched versions, are available to download from Escargot Web Site:
@@ -74,7 +94,7 @@ On MacOS X use `/etc/hosts` file. The methodic said here is enough for Messenger
   - 1.0: [🇺🇸.bin](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/1.0/macos/en-us/MSN_Messenger_Installer.bin) [🇺🇸.hqx](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/1.0/macos/en-us/MSN_Messenger_Installer.hqx)
   - 2.0: [2.0](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.0/macos/en-us/macmsgs2.bin) [2.0c](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.0/macos/en-us/macmsgs2c.bin) [2.0r44](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.0/macos/en-us/messmac20r44.bin) (all English)
   - 2.1: [🇩🇪](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/de/macmsgs.bin) [🇺🇸](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/en-us/macmsgs.bin) [🇪🇸](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/es/macmsgs.bin) [🇫🇷](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/fr/macmsgs.bin) [🇯🇵](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/ja/macmsgs.bin) [🇸🇪](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/install/2.1/macos/sv/macmsgs.bin)
-  - 2.5.1: [🇩🇪 🇺🇸 🇪🇸 🇫🇷 🇯🇵 🇸🇪](https://web.archive.org/web/20080818141500/http://download.microsoft.com/download/c/3/0/c3060e6f-f745-4e21-842c-e1266b5362d8/macmsgs.bin) 
+  - 2.5.1: [🇩🇪 🇺🇸 🇪🇸 🇫🇷 🇯🇵 🇸🇪](https://web.archive.org/web/20080818141500/http://download.microsoft.com/download/c/3/0/c3060e6f-f745-4e21-842c-e1266b5362d8/macmsgs.bin) or in Microsoft Office v.X
   - 3.0: [🇺🇸](http://web.archive.org/web/0/http://download.microsoft.com:80/download/msnmessenger/Install/3.0/MacOS/EN-US/macmsgs.bin)
   - 3.5.1: [🇩🇪 🇺🇸 🇪🇸 🇫🇷 🇯🇵 🇸🇪](https://web.archive.org/web/20081210160044/http://download.microsoft.com/download/4/f/0/4f0432a1-8460-42ef-a667-bd406fc7a843/macmsgs.bin)
   - Other versions are available elsewhere. [MacTopia archive](https://web.archive.org/web/20060317163701/http://www.microsoft.com/mac/default.aspx?pid=msnmessenger).
@@ -83,6 +103,13 @@ On MacOS X use `/etc/hosts` file. The methodic said here is enough for Messenger
 ### Applications that don't work:
 #### Pocket MSN and mobile Windows Live Messenger
 Pocket MSN Messenger (shipping with Microsoft Windows Mobile 5.0) and mobile version of Windows Live Messenger 10.6 are using a different network APIs, which is not currently supported by Escargot. However it is HTTPS based and WebOne is making a redirect of the traffic to Escargot servers, the project does not support API requests from these client applications at this moment.
+
+### NINA.chat notes:
+**[NINA](https://nina.chat/)** is a friendly project which is providing servers for ICQ (or QIP 2005), AIM (Netscape-AOL Instant Messenger or Apple iChat), Yahoo Messenger and classic America-On-Line. It's using Escargot accounts (and Escargot is using NINA accounts too) to log in.
+
+However default WebOne configuration does not contains OSCAR server redirection, known ICQ and AIM clients are supported to work through WebOne. Just specify `login.oscar.nina.chat:5190` as network server (works with both ICQ/QIP and AIM clients), and your WebOne proxy server IP & port as HTTP proxy server. Work of OSCAR-over-SSL is not guaranteed.
+
+Yahoo Messenger have no proper HTTP Proxy servers support, so it does not working with WebOne.
 
 ## How to connect to OMessenger
 This section to be written.
