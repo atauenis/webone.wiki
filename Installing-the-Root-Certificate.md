@@ -1,6 +1,6 @@
 In order to make HTTPS connections working via WebOne proxy, it's need to install the proxy server's **Root Certificate Authority**. Otherwise you'll get SSL connection failure or warning messages (depending on used client software). With root certificate been installed, connections should perform successfully. Also you can bypass the certificate check by opening all web sites by `http://` protocol, and WebOne will enable access via plain HTTP.
 
-See also: [[HTTPS and SSL]].
+This article explains only about the CA Root Certificate. Other SSL-related things are explained in separate article. See also: [[HTTPS and SSL]].
 
 ## Where it is located
 The Root Certificate can be downloaded from proxy server's status page:
@@ -17,7 +17,12 @@ Many MS Windows applications, such as mIRC, Miranda, MSN/Windows Messenger, will
 ## Microsoft Internet Explorer for Macintosh
 Just click the link, and follow Certificate Authority accepting wizard instructions.
 
-Unlike Windows Internet Explorer, IE:Mac does not installing certificate to system database, so other applications will not use it.
+Unlike Windows Internet Explorer, IE:Mac does not installing certificate to system database, so other applications will not use it. For Apple MacOS X, see [Safari steps](#apple-safari-google-chrome-macos-x).
+
+## Microsoft Internet Explorer for Windows 3.11
+Seems that it lacks support for installing CAs from files. But it is still possible to install it directly to registry. Download the root certificate file, and open it in an hexadecimal editor. Then run MSIE Registry Editor, located at `C:\WINDOWS\SYSTEM\REGEDT16.exe`. Open `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\CertificationAuthorities\`, and create a branch for `WebOne Certificate Authority XXX`, where _XXX_ is your CA number. The `CACert` key is place for contents of your `WebOneCA.crt` file (nearly 1000 bytes).
+
+Hint: you can copy `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\CertificationAuthorities\WebOne Certificate Authority XXX` registry branch contents from an machine with Windows 95 or NT 4.0, where the certificate is already installed. REGEDT16 can import REGEDIT 4.0 `.REG` files.
 
 ## Netscape Navigator 4.x
 Just click the link, and Navigator will start Certificate Authority accepting wizard. Follow its instructions.
@@ -27,7 +32,7 @@ Download the certificate, then go **Tools** -> **Options** -> **Advanced** -> **
 
 ![CA-Fx2](https://github.com/user-attachments/assets/b013b2d7-f6fb-4088-b9aa-85f10133b01d)
 
-## Mozilla Suite, Netscape 6.x, 7.x
+## Mozilla Suite, Netscape 6.x, 7.x, SeaMonkey
 The instructions are in the middle between Netscape 4 and Firefox. Some Mozilla versions are displaying import dialog window after click on CA download link, some are needing to import it manually from downloaded file via **Edit** -> **Preferences** -> **Privacy & Security** -> **Certificates** -> **Manage Certificates** -> **Authorities** -> **Import**.
 
 ## Opera
@@ -55,6 +60,31 @@ Many MacOS X applications, such as Microsoft Messenger, will also use this certi
 
 ## Google Android
 Just open download link and follow instructions displayed by Android OS. The certificate will be used by all Android applications to establish secure connections through proxy.
+
+## Windows Mobile
+Windows Mobile have very strange way of [installing CA certificates](https://web.archive.org/web/20080115201321/http://www.microsoft.com/technet/solutionaccelerators/mobile/deploy/msfp_d.mspx) to PDA. They're installing from CAB files, not CER/CRT. You will need PEM-encoded root certificate file. It is `http://proxy:8080/WebOneCA.pem` file or file located at `/etc/webone.conf.d/ssl.crt`, not the default `http://proxy:8080/WebOneCA.crt` or `http://proxy:8080/!ca` (they are in DER format).
+
+1. Create an XML file, called `_setup.xml`, with the following contents:
+```XML
+<wap-provisioningdoc>
+   <characteristic type="CertificateStore">
+     <characteristic type="ROOT">
+       <characteristic type="certhash">
+          <parm name="EncodedCertificate" value="base64encodedcert"/>
+       </characteristic>
+     </characteristic>
+   </characteristic>
+</wap-provisioningdoc>
+```
+2. Open the WebOne CA certificate file, and look to **Thumbprint in the Field** property (at **Details** tab). Copy the contents.
+3. Replace `certhash` in XML with the certificate thumbprint without spaces.
+4. Open the WebOne CA certificate file using a text editor, and copy its content except `BEGIN CERTIFICATE` and `END CERTIFICATE` lines.
+5. Replace `base64encodedcert` in XML with the root certificate body.
+6. Compile the CAB package using command prompt: `makecab _setup.xml <filename>.cab` (you may specify any name of the CAB file).
+7. Copy the CAB file to PDA, and install it by opening in **Explorer** application.
+8. Result of installation can be checked by looking to **Start>Settings>Security>Certificates>Root** control panel of PDA.
+
+The certificate will be used by Pocket Internet Explorer and some other applications that use system certificate storage.
 
 ---
 
