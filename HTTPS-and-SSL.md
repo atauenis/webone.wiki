@@ -3,7 +3,7 @@ WebOne since version 0.16 is supporting working as HTTPS and TLS gateway. You ma
 For such software, the proxy server is able to downgrade security level to compatible.
 
 ## Common
-The HTTPS downgrade feature (which actually is TLS traffic decrypting and then new SSL/TLS encrypting via WebOne) replaces original server's certificate with WebOne's own certificate. All certificates are signed by proxy server's root certificate, so it must be imported to web browser's certificate authority store to made HTTPS working.
+The HTTPS downgrade feature (which actually is TLS traffic decrypting and then new SSL/TLS encrypting via WebOne) replaces original server's certificate with WebOne's own certificate. All certificates are signed by proxy server's root certificate, so it must be imported to web browser's certificate authority store to made HTTPS working. The detailed guide: **[[Installing the Root Certificate]]**.
 
 Proxy server's root certificate is unique for each WebOne installation, and gets generated on first run of WebOne. To download it, open Proxy's status page (http://localhost:8080/) and click the "WebOne CA root certificate" link.
 
@@ -14,38 +14,40 @@ All internal pages like status page are available only via plain HTTP.
 ## SSL and TLS versions supported
 At this moment, the level of SSL support depends on server OS configuration and its possibilities. In best case, the minimum and the maximum levels of SSL support in WebOne are:
 * Protocol: SSL 2.0/3.0, TLS 1.0/1.1/1.2/1.3
-* Cipher strength: 40/56-bit RC4/3DES, 128/168-bit RC4/3DES/AES, 256-bit AES
-* X.509 V3 certificate signature: MD5, SHA1, SHA256, SHA384, SHA512
+* Cipher strength: 40/56/128/168/256-bit RC4/3DES/AES
+* X.509 V3 certificate signature: MD5, SHA1, SHA256, SHA384, SHA512 (all are RSA)
 
 The top available security level is compatible with Firefox 3, Internet Explorer 8 (on Windows 7), Chrome 47 and similar "modern" software. And these crypto algorithms are still assuming as secure. The lowest available security level is compatible with Windows 95 Internet Explorer.
 
-## Known limitations (server):
-* Windows 10, Windows 11 requires a registry tweak to work (manual enable all encryption suites). See below.
-* SSL 2.0 is supported only on Windows 7/8 servers. No support in Linux, macOS, Windows 10+/2016+.
-* 40-bit & NULL ciphers are working only on Windows (even 11) only with a registry tweak. No support on Linux, macOS.
-* 56-bit ciphers are working on Windows only with a registry tweak, and macOS only with a tweak. No support on Linux.
-* macOS: needs apply of OpenSSL configuration to enable SSL 3.0/3DES-56 (the default configuration bans everything weaker than TLS 1.2, AES-256). [10.14]
-* Linux: needs apply of OpenSSL configuration to enable non-SHA2 certificate support.
+## Known limitations (server side):
+* **Windows 10, Windows 11** requires a registry tweak to work (manual enable all encryption suites). See below.
+* **SSL 2.0** is supported only on Windows 7/8 servers. No support in Linux, macOS, Windows 10+/2016+.
+* **40-bit & NULL ciphers** are working only on Windows (even 11) only with a registry tweak. No support on Linux, macOS.
+* **56-bit ciphers** are working on Windows only with a registry tweak, and on macOS only with a tweak. No support on Linux.
+* **macOS**: needs apply of OpenSSL configuration to enable SSL 3.0/3DES-56 (the default configuration bans everything weaker than TLS 1.2, AES-256). [10.14]
+* **Linux**: needs apply of OpenSSL configuration to enable non-SHA2 certificate support.
   - No support for 40-bit ciphers in most of distributions.
   - No support for 56-bit ciphers in most of distributions.
-  - Ubuntu 22.04: no support for RC4/3DES ciphers, AES only.
-  - Debian 12: no support for custom OpenSSL configuration, so TLS 1.2+, AES-256, SHA2 (root and sites) are minimum supported.
+  - **Ubuntu 22.04**: no support for RC4/3DES ciphers, AES only.
+  - **Debian 12**: no support for custom OpenSSL configuration, so TLS 1.2+, AES-256, SHA2 (root and sites) are minimum supported.
   - All: you may try to recompile OpenSSL libraries to get more ciphers and protocols supported.
 
-So, Windows (not matter, 7/11 or Server 2008R2/2022) is preferred server OS to host WebOne to use with old browsers by "true" HTTPS.
+ℹ️ **Hint**: Windows (not matter, 7/11 or Server 2008R2/2025) is the preferred server OS to host WebOne to use with old browsers by "true" HTTPS.
 
 ## Supported clients
 ✔️ HTTPS through WebOne is working with these apps or newer versions of them:
-* Microsoft Internet Explorer: 5.0 and up on Windows 95 or newer.
-* Microsoft Internet Explorer: 3.0 and up on Windows NT 4.0 SP4 or newer.
-* Mozilla: 1.7 and up.
-* Firefox, SeaMonkey: 1.0 and up.
-* Netscape: 7.2 and up.
-* Opera: 6.0 and up.
+* Microsoft Internet Explorer: 3.0 and up.
+* Microsoft Internet Explorer Macintosh Edition: 5.0 and up (partially 4.5 is supported).
 * Microsoft Pocket Internet Explorer: 4.01 and up.
+* Mozilla: any.
+* Firefox, SeaMonkey: any.
+* Netscape: 4.0 and up.
+* Opera: 5.0 and up.
+* Safari: any.
+* Chrome: any.
 * _The list will be expanded in future._
 
-✔️ In some cases (modern Linux servers) WebOne will use only SHA2 certificates and AES ciphers, so this will enlarge system requirements for client browsers to:
+✔️ In some cases (modern Linux servers) WebOne will use only SHA2 certificates and AES ciphers, so this will limit system requirements for client browsers to:
 * Microsoft Internet Explorer: any version on Windows XP SP3 or Vista or newer.
 * Mozilla: 1.7 and up.
 * Netscape: 7.2 and up.
@@ -61,12 +63,6 @@ So, Windows (not matter, 7/11 or Server 2008R2/2022) is preferred server OS to h
 * Google Chrome: 38+ on Windows XP SP2 and all versions on SP3 or Vista+.
 * (There also were a bug in WebOne v0.16.x, fixed in v0.17 and up, which always sets SHA256 for certificates.)
 
-:x: HTTPS don't work at all with (for unknown reasons):
-* Microsoft Internet Explorer 2.0, 16-bit 3.x.
-* Microsoft Internet Explorer for Macintosh.
-* Opera 5.x and earlier.
-* Netscape Navigator.
-
 ## Server OS-specific notes
 WebOne is looking to system-wide configuration to enable or disable cryptography technologies used to communicate with clients (and this cannot be fully overridden by WebOne developers). By default, on modern systems most of retro technologies such as SSL3 40-bit are disabled or even removed. This prevents work of some older browsers via HTTPS with the proxy without server reconfiguration.
 
@@ -81,33 +77,27 @@ On UNIX-like systems, WebOne is using OpenSSL libraries and their configuration 
 Errors FAQ:
 * _Using SSL certificate failed with OpenSSL error - ca md too weak_: OpenSSL bans MD5 or SHA1 certificate(s) used by WebOne. Set `SslHashAlgorithm` to `SHA256` in WebOne `[SecureProxy]` configuration.
 * _SSL Handshake failed with OpenSSL error - SSL_ERROR_SSL_: There are no common ciphers between retro client and used OpenSSL version. Try to specify some older ciphers in `[SecureProxy]`/`SslCipherSuites` option, but probably all of need cipher suites are banned at OpenSSL compile time.
-* _I'm see these errors under console-run of WebOne, but don't see when run it as systemd service._ Try `export OPENSSL_CONF=/etc/webone.conf.d/openssl_webone.cnf` before starting of WebOne.
-* _I'm using Apple macOS system._ Run `export OPENSSL_CONF=/Users/yourusername/Downloads/WebOne.0.17.2.mac-intel/openssl_webone.cnf` before running WebOne.
+* _I'm see these errors under console-run of WebOne, but don't see when run it as systemd service._ Try `export OPENSSL_CONF=/etc/webone.conf.d/openssl_webone.cnf` before starting WebOne.
+* _I'm using Apple macOS system._ Run `export OPENSSL_CONF=/Users/yourusername/Downloads/WebOne.0.17.3.mac-intel/openssl_webone.cnf` before running WebOne.
 
 ## Client-specific notes
 ### Windows clients
-In some cases, the certificate does not installing properly with automatically detected settings. So it's need to specify store location:
-
-![Root Certificate](https://github.com/atauenis/webone/assets/4800266/9caa1e0e-5920-46eb-ba43-21c92aefa36d)
-
-Browsers like Mozilla or Opera are using their own separate certificate storages, and don't rely on Windows possibilities or configuration. But MSIE and some software like Miranda NG, MSN Messenger are using Windows certificate storage.
-
+#### Microsoft Windows XP
 If you're experiencing problems, try to install these updates (Windows XP 32-bit only): [SSL Updates XP.zip](https://github.com/atauenis/webone/files/12597105/SSL.Updates.XP.zip). On Server 2003, try to install KB968730 update.
 
-#### Microsoft Internet Explorer 3.0, 4.0
-It's need to install High Encryption Update for MSIE 5.01 `ie501dom.exe` (or North American 128-bit version of NT Service Pack 4 or newer `msnt128.exe`). This will update Windows SSL certificate support component to the one used in MSIE 5+. The X.509 reader component in MSIE 2.x, 3.x, 4.x is not able to read and import WebOne root certificate.
+#### Microsoft Internet Explorer 4.0, 4.01, 5.0
+The `ie4dom.exe` and `ie5dom.exe` updates for Microsoft Internet Explorer 4.0/5.0 does not working on Windows NT 4.0 systems. You need to install an NT Service Pack with High Encryption Support (`MSNT128.EXE`) or `ie501dom.exe` update, which is suitable for MSIE 4.0 too. However, the update is fully compatible with Windows 95 and 98.
 
-Note: if you install the `ie501dom` update on a system without MSIE 5.01, this won't properly enable real support for TLS 1.0 with 128/168 ciphers.
+#### Microsoft Internet Explorer 3
+The `msie302_128bit.exe` version of Microsoft Internet Explorer 3.02 does not applying 128-bit encryption support on Windows NT 4.0 systems. You need to install an NT Service Pack with High Encryption Support (`MSNT128.EXE`) or `ie501dom.exe` update, which is suitable for MSIE 3.0 too. However, the version is fully compatible with Windows 95 and Windows 95 OSR2.
 
-Note 2: installing `MSIE302_128.EXE` on Windows NT 4.0 does not updates SChannel library to support 128-bit ciphers.
-
-#### Microsoft Internet Explorer 2.0
+#### Microsoft Internet Explorer 2
 This browser does not supports any HTTPS proxies. Upgrade to at least MSIE 3.0.
 
 #### Used ciphers:
 There is list of supported ciphers based on Wireshark diagnosics. In case of connection problems, check that your proxy server OS supports at least one of cipher suite.
-* `*` - means use of "export" SChannel.dll library. It's included in MSIE 5.5+, Windows 2000 SP2+, High Encryption Pack for MSIE, and "North American" NT Service Packs with 128-bit security.
-* `SPx IEy`, `XP KB` - some ciphers were introduced in SChannel version supplied with a specific version of MSIE or Windows updates.
+* `*` - means use of "U.S. Only" SChannel.dll library. It's included in MSIE 5.5+, Windows 2000 SP2+, Windows ME, High Encryption Pack for MSIE, and "North American" NT Service Packs with 128-bit security.
+* `SPx`, `IEx`, `XP KBxxxxxxx` - some ciphers were introduced in SChannel version supplied with a specific version of MSIE or Windows updates.
   - TLS_RSA_WITH_RC4_128_MD5 - *
   - TLS_RSA_WITH_RC4_128_SHA - *
   - TLS_RSA_EXPORT_WITH_RC4_40_MD5
@@ -140,40 +130,14 @@ There is list of supported ciphers based on Wireshark diagnosics. In case of con
 
 Note: OpenSSL and SChannel are using a bit different cipher suite name set. "TLS" may mean SSL 3.0 in some cases, not TLS 1.x. PCT-based suites are removed from the list, as Wireshark doesn't understand them in Client Hello messages.
 
+### Macintosh clients
+#### Microsoft Internet Explorer 4.5
+This version of MSIE does not fully supports X.509 V3 certificates, so it is not suitable for HTTPS browsing via WebOne. However, you may install MSIE 5 in a separate folder, import WebOne CA certificate, then it will be accessible by MSIE 4.5. Both MSIE versions are using same preferences folder.
 
-### Windows Mobile clients
-Windows Mobile have very strange way of [installing CA certificates](https://web.archive.org/web/20080115201321/http://www.microsoft.com/technet/solutionaccelerators/mobile/deploy/msfp_d.mspx) to PDA. They're installing from CAB files, not CER/CRT.
+### Non-HTTPS SSL-based protocols support
+WebOne supports software that uses HTTP CONNECT method to connect to non-HTTPS servers with SSL. So you may connect, say, mIRC on Windows XP to a modern IRCS server via WebOne.
 
-1. Create an XML file, called `_setup.xml`, with the following contents:
-```XML
-<wap-provisioningdoc>
-   <characteristic type="CertificateStore">
-     <characteristic type="ROOT">
-       <characteristic type="certhash">
-          <parm name="EncodedCertificate" value="base64encodedcert"/>
-       </characteristic>
-     </characteristic>
-   </characteristic>
-</wap-provisioningdoc>
-```
-2. Open the WebOne CA certificate file, and look to **Thumbprint in the Field** property (at **Details** tab). Copy the contents.
-3. Replace `certhash` in XML with the certificate thumbprint without spaces.
-4. Open the WebOne CA certificate file using a text editor, and copy its content except `BEGIN CERTIFICATE` and `END CERTIFICATE` lines.
-5. Replace `base64encodedcert` in XML with the root certificate body.
-6. Compile the CAB package using command prompt: `makecab _setup.xml <filename>.cab` (you may specify any name of the CAB file).
-7. Copy the CAB file to PDA, and install it by opening in **Explorer** application.
-8. Result of installation can be checked by looking to **Start>Settings>Security>Certificates>Root** control panel of PDA.
-
-The certificate will be used by Pocket Internet Explorer and some other applications that use system certificate storage.
-
-### OS/2 clients
-The IBM Web Browser included in OS/2 Warp 4.52 is based on a early build of Mozilla Suite (rv:0.9.2 aka Netscape 6.1). It have many bugs in SSL support, so does not work with HTTPS via WebOne. You need to install a newer version of Mozilla or Firefox 1.0+.
-
-### Mozilla clients
-At this moment the minimum version of Mozilla which is working with WebOne is Mozilla Suite 1.7. And also all that's based on its code: Mozilla Firefox 1.0, Netscape 7.2. Previous releases of Mozilla/Netscape have some problems. **If you can help with investigating, any information are welcome.**
-
-### Opera clients
-At this moment the minimum version of Opera which is working with WebOne is Opera 6. And if you're using SHA2 certificates - Opera 9.
+The port or host name must me listed in `[NonHttpSslServers]` configuration file section, otherwise WebOne will not downgrade TLS traffic encryption level. This is intended to allow non SSL-based protocols work via WebOne (e.g. 5190th port is ICQ, and ICQ uses HTTP CONNECT but does not uses SSL/TLS).
 
 ### E-Mail SSL support
 WebOne currently does not have support for processing [STARTTLS](https://en.wikipedia.org/wiki/Opportunistic_TLS) method for E-Mail protocols (POP3, IMAP, SMTP, etc).
@@ -182,6 +146,8 @@ WebOne currently does not have support for processing [STARTTLS](https://en.wiki
 Options of HTTPS/SSL proxy are configuring via [`[SecureProxy]`](https://github.com/atauenis/webone/wiki/Configuration-file#secureproxy-section) section of configuration file(s). Note that the `SslProtocols` option still rely on OS configuration. It will not accept SSL 2.0 unless it (and the corresponding cipher suites) is enabled by OS configuration and is supported by OpenSSL/SChannel on proxy server OS.
 
 After changes related to CA root certificate, it is need to rebuild it from scratch. Just run WebOne with `--rebuild-ca` command line argument (or clear `ssl.key` file contents), then relaunch the proxy server normally. After this it's need to import new CA file to client system(s).
+
+ℹ️ **Notice**: if you have upgraded from WebOne 0.17.2 or earlier to 0.17.3 or newer, consider rebuild your CA certificate. The older certificates are not quite valid, and sometimes rejecting by older software.
 
 ### Custom certificate generator
 Also you may specify custom root certificate and even an external utility which will produce sites certificates, instead of using built-in certificate generator. With custom certificate generator, it will be possible to work with strange (buggy) clients.
