@@ -1,42 +1,45 @@
-WebOne is able to convert YouTube videos for play back them on older PCs.
+WebOne proxy can help with playing videos from online video sharing platforms on old computers. The feature is initially designed for YouTube.com compatibility, but at this time many other services are supported too.
 
 # Prerequisites
-YouTube video processing feature requires Yt-dlp (Youtube-dl) and FFmpeg programs.
+YouTube video processing feature requires Yt-dlp (Youtube-dl) and FFmpeg programs on the server system.
 
 * On Linux when installing WebOne from **deb** package, `ffmpeg` and `yt-dlp` are recommended packages, and are installing automatically except if WebOne is installed with `--no-install-recommends` argument.
 * On Linux when installing WebOne from **rpm** package, install `ffmpeg` and `yt-dlp` packages manually.
-* On Windows, get them here: [yt-dlp.exe](https://github.com/yt-dlp/yt-dlp#release-files), [ffmpeg.exe](https://www.ffmpeg.org/download.html#build-windows). Or use `Full` and `Full Self-Contained` builds of WebOne, as they're containing all this.
+* On Windows, get them here: [yt-dlp.exe](https://github.com/yt-dlp/yt-dlp#release-files), [ffmpeg.exe](https://www.ffmpeg.org/download.html#build-windows). Or use `Full`/`Full Self-Contained` builds of WebOne, as they're containing all this.
 * On macOS, get them here: [Yt-dlp](https://github.com/yt-dlp/yt-dlp#release-files), [FFmpeg](https://www.ffmpeg.org/download.html#build-mac).
 
 # Playback via Retro Online Video Player
-You can open http://proxy:port/!player/ page and watch videos through a web browser. This allows playing YouTube videos (but not live streams) even on slow PCs which accepts only MPEG or similar codecs. The toolbar on the page operates video options.
+You can open http://proxy:port/!player/ page and watch videos through a web browser. This allows playing YouTube videos even on slow PCs which accepts only MPEG or similar codecs. The toolbar on the page operates video options.
 
 ![YouTubeWO015](https://user-images.githubusercontent.com/4800266/216696802-eadd831a-5f4e-4b1c-824a-7d9a3ba12091.png)
 
-- **Video**: URL of the video. YouTube is not only service supported, you may try some other popular sites too.
+- **Video**: URL of the video. YouTube is not only service supported, you may try some [other popular sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) too.
 - **Format**: Container for the video. It must be supported by media player, used to play the video. In "Embed" mode the player is selecting automatically depending on video format.
 - **Video options**: Codec and resolution for video track. See notes below. The optimal choose rely on system performance and installed set of codecs.
 - **Audio options**: Codec and stereo/mono switch for sound track(s). Monophonic videos plays on weaker systems smoothly.
-- **Mode**: Select here the player used to display the video.
+- **Player**: Select here the player software used to display the video.
   - **Embed**
-    - Let's Web browser select how to display the content.
-    - Supported by almost all browsers for **AVI, ASF, MPEG TS, Flash** content types.
-    - Best for **Flash Player**.
+    - Best for **Flash Player**, but sometimes also suitable for **AVI, ASF, MPEG TS**.
+    - Can utilize any installed plug-ins. Browser will self perform the choice how to display the content.
   - **WMP**
-    - Use Windows Media Player 6.4-12.0 plug-in for playback. Compatible with either Microsoft Internet Explorer and Mozilla (with WMP NPAPI plug-in installed).
+    - Use Windows Media Player plug-in for playback.
+    - Microsoft Internet Explorer: requires Microsoft Windows Media Player 6.4 or newer, MSIE 3+.
+    - Mozilla, Firefox, Netscape, Opera: requires also WMP Netscape/Mozilla plug-in.
     - It's a good idea to have K-Lite Codec Pack been installed, as it installs full support for almost all codecs even with video card acceleration (DXVA).
   - **VLC**
     - Use VLC Media Player plug-in for playback. The plug-in supports many formats and containers, but is slow and have no playback controls at all. Last is limitation of VLC.
-    - Works on all systems with VLC Media Player.
+    - Works on all systems with VLC Media Player installed.
   - **WinMedia**
-    - Internet Explorer only. Use Windows Media Player Control to play the video. Requires Windows Media Player 8/9/10/11/12 and MSIE.
+    - Internet Explorer only. Use Windows Media Player Control to play the video.
+    - Supported: Windows Media Player 8/9/10/11/12 and MSIE 6+.
   - **NetShow**
-    - Internet Explorer only. This is same as WinMedia, but intended for older versions of the ActiveX control. It works with NetShow 2.x and Windows Media Player 6.0-6.4. However, WMP 9 and newer are not supported.
+    - Internet Explorer only. This is same as WinMedia, but intended for older versions of the ActiveX control.
+    - Supported: NetShow Player 2.0/3.0, Windows Media Player 5.2/6.0/6.1/6.4 (not newer), and MSIE 3+.
     - Limitations: consider use **ASF** format.
-    - Limitations: Old versions of Microsoft NetShow Player don't display controls by default (this can be changed by right click on player box).
+    - Best for Windows 95/98/NT systems with Internet Explorer.
   - **DynImg**
-    - Internet Explorer only. Experimental support for MSIE's [Dynamic Images](https://web.archive.org/web/19990117015933/http://www.microsoft.com/devonly/tech/amov1doc/amsdk008.htm). Requires at least Internet Explorer 2.0 up to 6.0. Seems that requires some MCI ActiveMovie codecs installed on the system (not newer DirectShow ones).
-    - Limitations: video format must be **AVI**. Which codecs are supported is unknown. Untested well.
+    - Internet Explorer 2/3/4/5/6 only. Experimental support for MSIE's [Dynamic Images](https://web.archive.org/web/19990117015933/http://www.microsoft.com/devonly/tech/amov1doc/amsdk008.htm).
+    - Limitations: only **MPEG1** is supported. Videos won't play until full download complete, so you may need to wait for a long time.
   - **HTML5**
     - Best for browsers from 2010 and newer. Use the built-in video player of your web browser (Firefox 3.5+, Opera 11.5+, Safari 4.0+, Chrome 4+, Internet Explorer 9+).
     - Limitations: only **Ogg** and, sometimes, **WebM** formats are supported.
@@ -51,10 +54,10 @@ You can open http://proxy:port/!player/ page and watch videos through a web brow
 
 Format |Support(default)      |Support(available)  |Notes|Best for
 -------|----------------------|--------------------|-----|--------
-AVI    |Embed/WMP/NS/VLC/Img  | ?                  |     |Download
-MPEG1  |VLC                   |WMP 6+              |     |
-MPEG2  |VLC                   |WMP 6+              |     |
-MPEGTS |VLC/WMP 12            |WMP 9+              |     |Windows Media Player 12
+AVI    |Embed/WMP/NS/VLC/Img  | ?                  |     |Offline playback
+MPEG1  |VLC, DynImg, (WMP - offline play only)|all |Only **MPEG1** video supported|DynImg, WMP offline playback
+MPEG2  |VLC                   |WMP 6+              |Only **MPEG2** video supported|
+MPEGTS |VLC/WMP 12            |WMP 9+              |Only **MPEG1/2/4/AVC** video supported|Windows Media Player 12
 ASF    |Embed/WMP/NS/VLC      |all                 |     |Windows Media Player 6.x and NetShow Player
 Ogg    |HTML5                 |VLC                 |Supports only **Theora** video and **Vorbis (stereo)** audio codecs|HTML5 playback in Firefox
 WebM   |HTML5                 |VLC                 |Supports only **VP8**, **VP9** video and **Vorbis (stereo)**, **Opus** audio codecs|HTML5 playback in Chrome
@@ -62,12 +65,15 @@ Flash  |IE, Netscape, Mozilla, Opera | ?                  |Supports only **MJPEG
 
 Codec  |Support(default)      |Support(available)  |Notes|Best for
 -------|----------------------|--------------------|-----|--------
-MPEGs  |VLC                   |WMP                 |Good on slow machines|Retro PCs up to Pentium-4/AMD K8
-H264   |WMP 12, VLC           |WMP                 |Good on slow machines|Retro PCs from Core2/Athlon64 and up
-H263   |NetShow, WMP, VLC     | ?                  |Support only 128x96, 176x144, 352x288, 704x576 sizes|Pre-installed on Windows 9x, NT
+MPEG1  |DynImg                |WMP                 |Good on slow machines|Retro PCs up to Pentium-II
+MPEG2  |VLC                   |WMP                 |Good on slow machines|Retro PCs from Pentium-II/K6 and up
+MPEG4  |VLC                   |WMP                 ||Retro PCs from Pentium-III/Athlon and up
+H264   |WMP 12, VLC           |WMP                 ||Retro PCs from Core2/Athlon64 and up
+H263   |NetShow, WMP, VLC     | ?                  |Support only CIF (128x96, 176x144, 352x288, 704x576) resolutions|Pre-installed on Windows 9x, NT
 Video 1|NetShow, WMP, VLC     | ?                  |Support only 4:3 video format|Pre-installed on Windows 9x, NT
-WMV v7 |WMP 7+, VLС           |WMP 6.x             ||Great for Windows Media Player 6
-MJPEG  |VLС                   |may be WMP          ||Great for Macromedia Flash-based player
+WMV v7 |WMP 7.0+, VLС         |WMP 6.x             ||Great for Windows Media Player 6
+WMV v8 |WMP 7.1+, VLС         |WMP 6.x             ||
+MJPEG  |VLС, Flash            |                    ||Great for Macromedia Flash-based player
 
 Codec  |Support(default)      |Support(available)  |Notes|Best for
 -------|----------------------|--------------------|-----|--------
