@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.17.1._
+_The article contains information related to WebOne version 0.17.3._
 
 # Common
 ## Location
@@ -40,7 +40,7 @@ The section configures common proxy server settings.
 * **ArchiveUrlSuffix** - may be `fw_` to hide archive.org toolbar, `id_` to keep original links or empty to return default archive.org pages. Default: **empty** (no suffix).
 * **ShortenArchiveErrors** - because very old browser can't correctly display Archive.org error pages, WebOne can show internal error pages that are friendly to retro browsers. They can be enabled by this parameter. Default: **no**.
 * **ArchiveDateLimit** - upper date limit for Archive.org page snapshots (YYYYMMDD). Default: **0** (no limit/current date).
-* **SecurityProtocols** - enables or disables particular security protocols for retrieving content. Set one or few types from, [SecurityProtocolType Enum](https://docs.microsoft.com/en-us/dotnet/api/system.net.securityprotocoltype?view=net-6.0). Can be used as workaround for SSL/TLS errors. Default: **SystemDefault** or `Tls, Tls11, Tls12, Tls13`, depending on OS version and MSIE/OpenSSL settings.
+* **SecurityProtocols** - enables or disables particular security protocols for retrieving content. Set one or few types from, [SecurityProtocolType Enum](https://docs.microsoft.com/en-us/dotnet/api/system.net.securityprotocoltype?view=net-6.0). Can be used as workaround for SSL/TLS errors. Default: **SystemDefault** or `Tls, Tls11, Tls12, Tls13`, depending on OS version and SChannel/OpenSSL settings.
 * **ValidateCertificates** - enable or disable TLS certificate validation. May be useful if the server have incorrect date and time or if you need to browse websites with incorrect certificates. Default: **enable**.
 * **RemoteHttpVersion** - set version of HTTP(S) protocol, used to communicate with web servers. Format of the option is `xY.Z` where `Y.Z` is HTTP version, and `x` is version policy. The policy can be `=` (use only the specified version), `<` (use the version or earlier) or `>` (use the version or newer). Also `auto` value can be used, which meaning use of HTTP/1.x and prefer HTTP/2 on systems with HTTP/2 support (so no Win7/8 support here). Set to `<3.0` or `=3.0` to enable experimental HTTP/3 QUIC support. Default: **auto**.
 * **MultipleHttp2Connections** - make HTTP/2 communication faster by enabling multiple TCP/IP connections to HTTP servers. This violates the protocol, can overload some networks, but speeds up the communication. Default: **disable**.
@@ -56,7 +56,7 @@ The section configures common proxy server settings.
 * **PageStyleHtml** - style of internal pages (HTML 3.2, not CSS). This allows set custom colors for internal pages (text/bgcolor/link/vlink/alink="#RRGGBB") even in browsers without CSS support. Default: **empty**.
 * **EnableWebFtp** - enable built-in [FTP client](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers). Default: **enable**.
 * **UseMsHttpApi** - enable legacy traffic processing code. Useful to solve problems with communicating with the proxy if any (but this option will also disable SSL&FTP support) Default: **no**.
-* **EnableManualConverting** - enable or disable the http://proxy:port/!convert/ utility page. This option does not affects work of converters run from Edit Sets. Default: **enable**.
+* **EnableManualConverting** - enable or disable the http://proxy:port/!convert/ utility page. This option does not affects work of converters run from Edit Sets. Consider disable it for security purposes. Default: **enable**.
 
 ## [HostNames] list
 List of alternate server host names. If WebOne is running on a public VPS, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`. By default, this list contains only `DefaultHostName`, all local IPs, `127.0.0.1`, `[::1]` and `localhost`.
@@ -185,8 +185,8 @@ This section configures work of HTTPS/SSL Proxy Server.
 * **SslPrivateKey** - path to CA certificate private key file. Default: **`ssl.key`**.
 * **SslRootValidAfter** - begin of life period of CA Certificate. Default: **1970-01-01 00:00:00+0**.
 * **SslRootValidBefore** - end of life period of CA Certificate. Default: **2070-12-31 23:59:00+0**.
-* **SslHashAlgorithm** - signature algorithm for CA certificate (MD5, SHA1 are ok for old browsers; SHA256, SHA384, SHA512 for modern). Default: **`SHA1`**.
-* **SslRootSubject** - subject string of CA certificate. Default: **`C=SU, O=MITM Proxy, OU=This is not really secure connection, CN=WebOne Certificate Authority`**.
+* **SslHashAlgorithm** - signature algorithm for CA certificate (MD5, SHA1 are ok for old browsers; SHA256, SHA384, SHA512 for modern). Default: **`SHA1`**. (⭐ Your host OS should support used algorithm. Some systems supporting only SHA2-based only.)
+* **SslRootSubject** - subject string of CA certificate. Default: **`CN=WebOne Certificate Authority %number%,OU=This is not really secure connection,O=MITM Proxy,C=SU`**.
 * **SslCertVaildBeforeNow** - begin of life period of sites certificates (relative to today). Default: **-7 days**.
 * **SslCertVaildAfterNow** - end of life period of sites certificates (relative to today): **+7 days**.
 * **SslSiteCerts** - path to site certificate files (if use external generator). Default: **blank, unused**.
@@ -195,7 +195,7 @@ This section configures work of HTTPS/SSL Proxy Server.
 * **SslCipherSuites** - full list of SSL/TLS cipher suites used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.tlsciphersuite?view=net-6.0)). Available [only](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.ciphersuitespolicy.-ctor?view=net-6.0#exceptions) if you're using Linux systems with OpenSSL 1.1.1 or higher or macOS, and rely on OpenSSL library compile-time configuration. Default: **empty (use OpenSSL run-time configuration)**.
 * **AllowNonHttpsCONNECT** - allow use HTTPS proxy tunnel (`CONNECT` method) with non-HTTPS protocols. Default: **yes**.
 
-All CA certificate generator options are used only when `.crt` and `.key` files are not exist, and WebOne is attempting to build them from scratch. It's not possible to update existing CA certificate without its delete and then re-creation.
+All CA certificate generator options are used only when `.crt` and `.key` files are not exist, and WebOne is attempting to build them from scratch. It's not possible to update existing CA certificate without its delete and then re-creation. [How to rebuild them](https://github.com/atauenis/webone/wiki/Command-line-arguments#rebuild-root-certificate).
 
 ## [NonHttpSslServers] section
 By default, WebOne is working with all remote servers on Port 443 as with HTTPS servers, and with all other as insecure plain-text servers (like Telnet, IRC, etc). To enable SSL processing with servers running on other ports (like IRCS running on port 6697), add them onto the list.
@@ -239,9 +239,9 @@ Any warnings and info messages produced by YT-DLP or FFmpeg are displaying only 
 
 **ℹ️ Short set of cheat sheets below:**
 * [yt-dlp.txt](https://github.com/atauenis/webone/blob/master/Win32-full/yt-dlp.txt) - YouTube downloader parameters.
-* [fformats.txt](https://github.com/atauenis/webone/blob/master/Win32-full/fformats.txt) - containers.
-* [ffencoders.txt](https://github.com/atauenis/webone/blob/master/Win32-full/ffencoders.txt) - audio/video codecs with encoding support.
 * [ffhelp.txt](https://github.com/atauenis/webone/blob/master/Win32-full/ffhelp.txt) - common FFmpeg help.
+* [ffformats.txt](https://github.com/atauenis/webone/blob/master/Win32-full/ffformats.txt) - containers.
+* [ffencoders.txt](https://github.com/atauenis/webone/blob/master/Win32-full/ffencoders.txt) - audio/video codecs with encoding support.
 
 # Web-FTP client
 Some options of [built-in FTP client](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers) can be configured. How to disable or re-enable it, see [above](https://github.com/atauenis/webone/wiki/Configuration-file/#server-options).
@@ -333,7 +333,7 @@ To include contents from another configuration file or a directory, add `[Includ
 ***
 
 # Change log:
-* [0.17.1](https://github.com/atauenis/webone/compare/v0.17.1...v0.17.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.0](https://github.com/atauenis/webone/compare/v0.17.0...v0.16.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.17.3](https://github.com/atauenis/webone/compare/v0.17.3...v0.17.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.2](https://github.com/atauenis/webone/compare/v0.17.2...v0.17.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.1](https://github.com/atauenis/webone/compare/v0.17.1...v0.17.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.0](https://github.com/atauenis/webone/compare/v0.17.0...v0.16.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.16.3](https://github.com/atauenis/webone/compare/v0.16.3...v0.16.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.2](https://github.com/atauenis/webone/compare/v0.16.2...v0.16.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.1](https://github.com/atauenis/webone/compare/v0.16.1...v0.16.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.0](https://github.com/atauenis/webone/compare/v0.16.0...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.15.3](https://github.com/atauenis/webone/compare/v0.15.2...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.2](https://github.com/atauenis/webone/compare/v0.15.1...v0.15.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 [0.15.0](https://github.com/atauenis/webone/compare/v0.14.0...v0.15.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
