@@ -4,13 +4,14 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 
 The list is initially made by main project contributor (@atauenis) as a "To Do" list and note storage. However the project accepts interesting ideas through [GitHub Discussions](https://github.com/atauenis/webone/discussions), and even any code support (via [pull requests](https://github.com/atauenis/webone/pulls) or [patch discussions](https://github.com/atauenis/webone/discussions/categories/website-patches)). If you want to help development, it is great. :+1:
 
-## TODO v0.17.0:
+## TODO v0.17.x:
 * ✔️ Released.
 * Will be last release on .NET 6.0 Runtime.
 
-## TODO v0.17.x:
-* ✔️ Released (0.17.0 - 0.17.3).
-* ⏳ New YouTube player based on `rovp.htm`. [0.17.4 or 0.18.x]
+## TODO v0.17.4 or v0.18.0:
+* ✔️ Added support for Microsoft Deluxe CD Player 98/2000, WMP 7.x CD-Audio metadata lookup, such as artist, title, and track names. #151
+  - ⏳ Inspect [other](http://cddb.retrobridge.org/) known old media players for this feature.
+* ✔️ Added support for WMP 9 cover art and music metadata download. #150
 
 ## TODO v0.18:
 * Switch to .NET 8.0 SDK/Runtime. [Why?](https://github.com/atauenis/webone/wiki/Project-roadmap#net-sdkruntime-upgrade-timeline)
@@ -25,6 +26,7 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 
 ## TODO - future:
 * ❓ Add Microsoft.com/ISAPI link database?
+* ❓ Add Internet Archive DB (JSON API) parser to more fine lookup.
 * ❓ Expand Edit Set work to internal pages too.
 * ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
 * ❓ Windows Update -> LegacyUpdate.net redirect.
@@ -42,9 +44,9 @@ According to [.NET Release Lifetime](https://dotnet.microsoft.com/en-us/platform
 
 The good side of .NET 6 is that it's compatible with Windows 7, Debian 10, Ubuntu 16.04 hosts for both running and developing (as well as with latest Windows 11, Debian 12, Ubuntu 24.04). Short-living .NET 7 introduces [partial support of ARMv6 in SDK](https://stackoverflow.com/questions/74561337/can-i-publish-targeting-linux-armv6-runtime-in-net-core-7), but drops support of pre-Win10 systems. And .NET 8 LTS won't work on earlier Linux systems than Ubuntu 20.04 or Debian 11.
 
-A lot of users are still running Windows 7 or 8.1, and I'm don't want to lose support for Win7 SP1 machines as long as it will be possible. For RPi 1A/1B/Zero there is a separate NET 8-based build is available. However, nothing prevents from developing custom tweaked builds of WebOne using .NET 8 or .NET 9 SDK.
+A lot of users are still running Windows 7 or 8.1, and I'm don't want to lose support for Win7 SP1 machines as long as it will be possible. For RPi 1A/1B/Zero there is a separate .NET 8-based build is available. However, nothing prevents from developing custom tweaked builds of WebOne using .NET 8 or .NET 9 SDK.
 
-Note: .NET SDK v6.0.135 have a bug preventing correct build under Windows 8.1 + Visual Studio 2019. I'm using SDK v6.0.133 as it is latest working for me.
+Note: .NET SDK v6.0.135 have a bug preventing correct build under Windows 8.1 + Visual Studio 2019. I'm using SDK v6.0.133 as it is latest working for me. Self-Contained builds also using this version.
 
 ## TODO (v??.??):
 * Bypass CORS for modern browsers
