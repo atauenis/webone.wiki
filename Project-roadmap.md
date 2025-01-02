@@ -1,6 +1,6 @@
 Ideas and plans for future versions.
 
-Implementation status shown here may be outdated. See Git [commit log](https://github.com/atauenis/webone/commits/dev) in **dev** branch since last tag (stable release) for actual information.
+Implementation status shown here may be outdated. See Git [commit log](https://github.com/atauenis/webone/commits/dev) in **dev** branch since last **master** tag (stable release) for actual information.
 
 The list is initially made by main project contributor (@atauenis) as a "To Do" list and note storage. However the project accepts interesting ideas through [GitHub Discussions](https://github.com/atauenis/webone/discussions), and even any code support (via [pull requests](https://github.com/atauenis/webone/pulls) or [patch discussions](https://github.com/atauenis/webone/discussions/categories/website-patches)). If you want to help development, it is great. :+1:
 
@@ -15,6 +15,8 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Fixed `WebOne cannot process the request to "/!player" because The given key 'Enable' was not present in the dictionary.` error. And similar errors too.
 * ✔️ Fixed mistake, allowing run FFmpeg & Yt-Dlp even when they're not strictly enabled in WebOne configuration.
 * ⏳ Fix bad work of `HideClientErrors` option (sometimes exception is still present in log) - regression since v0.16.x.
+* ✔️ Fixed incorrect dependency list in Fedora/CentOS package.
+* ✔️ Fixed ```Problem: nothing provides `openssl-libs >= ` needed by WebOne``` on openSUSE Linux (x86_64).
 
 ## TODO v0.18:
 * Switch to .NET 8.0 SDK/Runtime. [Why?](https://github.com/atauenis/webone/wiki/Project-roadmap#net-sdkruntime-upgrade-timeline)
