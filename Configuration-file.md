@@ -1,15 +1,18 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.17.3._
+_The article contains information related to WebOne version 0.17.4._
 
 # Common
 ## Location
 * Windows and macOS: by default it is `webone.conf` in program installation directory, and all `*.conf` files in it.
 * Linux: by default it is `/etc/webone.conf` and all `*.conf` files in `/etc/webone.conf.d` directory.
+* Also you can launch the proxy server as `webone path\filename.ext` to load an other configuration file instead of regular set.
 
-:star: It is better to store your configuration in `/etc/webone.conf.d` directory on Linux or program installation directory on Windows & macOS. Your custom configuration files will override everything from `webone.conf`, while have small size and are easier to maintain. Also these files will not be overwritten by software updates.
+> [!TIP]
+> It is better to store your configuration in `/etc/webone.conf.d` directory on Linux or program installation directory on Windows & macOS. Your custom `*.conf` configuration files will override everything from `webone.conf`, while have small size and are easier to maintain. Also these files will not be overwritten by software updates.
 
-To load an other configuration file(s) instead of default, launch the proxy server as `webone path\filename.ext`.
+> [!IMPORTANT]
+> Don't forget to restart WebOne after making any changes to configuration.
 
 ## Syntax
 The configuration file format is similar to well-known INI format. It is splitted to many sections, which can contain options or lists of values.
@@ -59,9 +62,10 @@ The section configures common proxy server settings.
 * **EnableManualConverting** - enable or disable the http://proxy:port/!convert/ utility page. This option does not affects work of converters run from Edit Sets. Consider disable it for security purposes. Default: **enable**.
 
 ## [HostNames] list
-List of alternate server host names. If WebOne is running on a public VPS, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`. By default, this list contains only `DefaultHostName`, all local IPs, `127.0.0.1`, `[::1]` and `localhost`.
+List of alternate server host names. If WebOne is running on a public VPS or via NAT, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`. By default, this list contains only `DefaultHostName`, all local IPs, `127.0.0.1`, `[::1]` and `localhost`.
 
-:star: If you're running WebOne on non-public server or have no compatibility/performance issues, you don't need to use this section.
+> [!NOTE]
+> If you're running WebOne on non-public server or have no compatibility/performance issues, you don't need to use this section.
 
 ## [PAC] section
 The [[Proxy Automatic Configuration]] script, used by clients to set proxy configuration. This is the file, which can be requested by http://proxyhost:port/auto.pac URL.
@@ -156,9 +160,11 @@ stevejobs:54321
 adabyron:mysuperstrongpassword
 ```
 
-**Note:** some browsers don't well support password-protected proxies.
+> [!WARNING]
+> If your log file contains a large amount of unknown user connections, adding password protection will prevent banning of your IP on popular sites and unwanted talks with Internet Service Provider support.
 
-:star: If your log file contains a large amount of unknown user connections, adding password protection will prevent banning of your IP on popular sites and unwanted talks with Internet Service Provider support.
+> [!NOTE]
+> Some browsers don't well support password-protected proxies.
 
 ## [IpBanList] section
 To deny some clients access to the proxy server, enter their IPs in `[IpBanList]` section. This might be useful against hacker attacks to your proxy.
@@ -175,7 +181,10 @@ To limit access to the proxy only for clients with particular IP addresses, ente
 # HTTPS/SSL proxy and non-HTTP protocols support
 According to [RFC9110, §9.3.6](https://httpwg.org/specs/rfc9110.html#rfc.section.9.3.6), HTTPS proxies are using HTTP 1.1 protocol only for initial connection establishing (the `CONNECT` method). Then the proxy is working as agent which is keeping a low-level TCP tunnel between the client and the server. As result any HTTPS proxy, such as WebOne, can transfer any TCP/IP based protocol, not limiting to HTTP/HTTPS. The traffic encryption used in HTTPS and other SSL/TLS-based protocols are identical. And some other protocols, compatible with HTTPS proxies, are not using encryption at all.
 
-:information_source: **See full article about the [[HTTPS and SSL]].**
+> [!IMPORTANT]
+> You may set SSL options in this section, but some of they are rely on your server OS and its tweaks.
+> 
+> :information_source: **See full article about the [[HTTPS and SSL]].**
 
 ## [SecureProxy] section
 This section configures work of HTTPS/SSL Proxy Server.
@@ -185,14 +194,14 @@ This section configures work of HTTPS/SSL Proxy Server.
 * **SslPrivateKey** - path to CA certificate private key file. Default: **`ssl.key`**.
 * **SslRootValidAfter** - begin of life period of CA Certificate. Default: **1970-01-01 00:00:00+0**.
 * **SslRootValidBefore** - end of life period of CA Certificate. Default: **2070-12-31 23:59:00+0**.
-* **SslHashAlgorithm** - signature algorithm for CA certificate (MD5, SHA1 are ok for old browsers; SHA256, SHA384, SHA512 for modern). Default: **`SHA1`**. (⭐ Your host OS should support used algorithm. Some systems supporting only SHA2-based only.)
+* **SslHashAlgorithm** - signature algorithm for CA certificate (MD5, SHA1 are ok for old browsers; SHA256, SHA384, SHA512 for modern). Default: **`SHA1`**. Your server OS must support specified algorithm. Some systems supporting only SHA2-based only.
 * **SslRootSubject** - subject string of CA certificate. Default: **`CN=WebOne Certificate Authority %number%,OU=This is not really secure connection,O=MITM Proxy,C=SU`**.
 * **SslCertVaildBeforeNow** - begin of life period of sites certificates (relative to today). Default: **-7 days**.
 * **SslCertVaildAfterNow** - end of life period of sites certificates (relative to today): **+7 days**.
 * **SslSiteCerts** - path to site certificate files (if use external generator). Default: **blank, unused**.
 * **SslSiteCertGenerator** - external utility which will generate site certificates and private keys. Default: **blank, unused**.
 * **SslProtocols** - versions of SSL/TLS protocols used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.security.authentication.sslprotocols?view=net-6.0)). Default: **`0` (let OS choice)**.
-* **SslCipherSuites** - full list of SSL/TLS cipher suites used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.tlsciphersuite?view=net-6.0)). Available [only](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.ciphersuitespolicy.-ctor?view=net-6.0#exceptions) if you're using Linux systems with OpenSSL 1.1.1 or higher or macOS, and rely on OpenSSL library compile-time configuration. Default: **empty (use OpenSSL run-time configuration)**.
+* **SslCipherSuites** - full list of SSL/TLS cipher suites used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.tlsciphersuite?view=net-6.0)). Available [only](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.ciphersuitespolicy.-ctor?view=net-6.0#exceptions) if you're using Linux systems with OpenSSL 1.1.1 or higher or macOS, and rely on OpenSSL library compile-time configuration. Default: **empty (use OpenSSL run-time configuration)**. On Windows, the proxy is using system configuration only.
 * **AllowNonHttpsCONNECT** - allow use HTTPS proxy tunnel (`CONNECT` method) with non-HTTPS protocols. Default: **yes**.
 
 All CA certificate generator options are used only when `.crt` and `.key` files are not exist, and WebOne is attempting to build them from scratch. It's not possible to update existing CA certificate without its delete and then re-creation. [How to rebuild them](https://github.com/atauenis/webone/wiki/Command-line-arguments#rebuild-root-certificate).
@@ -214,6 +223,9 @@ This section configures online video downloading feature of WebOne. Some options
 
 ### Enable
 Set `Enable=yes` to enable video player, downloader and converter. Or set to `Enable=no` to disable this. May be useful on slow systems to reduce CPU/RAM/LAN load.
+
+> [!IMPORTANT]
+> If the option is not defined in configuration, converting will be disabled. However, the default `webone.conf` is set up to enable video converting.
 
 ### YouTubeDlApp, FFmpegApp
 Paths to the specified programs. You may use `youtube-dl` instead of `yt-dlp`, and `avconv` instead of `ffmpeg`.
@@ -324,16 +336,19 @@ AddResponseHeader=Content-Type: image/gif
 
 # Cascaded file loading
 ## [Include:] pseudo-section
-To include contents from another configuration file or a directory, add `[Include:somepath/*.conf]` or `[Include:mysuperconfig.txt]` directive to the configuration file. By default this is used by WebOne to load all *.conf files from special directories (listed above).
+To include contents from another configuration file or a directory, add `[Include:somepath/*.conf]`, `[Include:%CUSTOMCONFIGDIR%\*.conf]`, or `[Include:mysuperconfig.txt]` directive to the configuration file. By default this is used by WebOne to load all *.conf files from special directories (listed above).
+
+You may use environment variables as part of path.
 
 ***
 
-:bulb: See comments in default configuration file for notes about bugs in the current version and recent changes.
+> [!TIP]
+> See comments in default configuration file for notes about bugs in the current version and recent changes.
 
 ***
 
 # Change log:
-* [0.17.3](https://github.com/atauenis/webone/compare/v0.17.3...v0.17.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.2](https://github.com/atauenis/webone/compare/v0.17.2...v0.17.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.1](https://github.com/atauenis/webone/compare/v0.17.1...v0.17.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.0](https://github.com/atauenis/webone/compare/v0.17.0...v0.16.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.17.4](https://github.com/atauenis/webone/compare/v0.17.4...v0.17.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.3](https://github.com/atauenis/webone/compare/v0.17.3...v0.17.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.2](https://github.com/atauenis/webone/compare/v0.17.2...v0.17.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.1](https://github.com/atauenis/webone/compare/v0.17.1...v0.17.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.0](https://github.com/atauenis/webone/compare/v0.17.0...v0.16.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.16.3](https://github.com/atauenis/webone/compare/v0.16.3...v0.16.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.2](https://github.com/atauenis/webone/compare/v0.16.2...v0.16.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.1](https://github.com/atauenis/webone/compare/v0.16.1...v0.16.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.0](https://github.com/atauenis/webone/compare/v0.16.0...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.15.3](https://github.com/atauenis/webone/compare/v0.15.2...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.2](https://github.com/atauenis/webone/compare/v0.15.1...v0.15.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 [0.15.0](https://github.com/atauenis/webone/compare/v0.14.0...v0.15.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
