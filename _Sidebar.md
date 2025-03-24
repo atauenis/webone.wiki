@@ -21,6 +21,7 @@ Web standards timeline:
 * [[CSS support|Changes-in-CSS]]
 * [[HTTPS and SSL]]
 * [[HSTS]]
+* [[MS ICD|Microsoft Internet Component Download]]
 
 Troubleshooting guides:
 * [[Troubleshooting language support]]
