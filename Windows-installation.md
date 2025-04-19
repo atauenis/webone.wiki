@@ -1,4 +1,4 @@
-Official builds of WebOne for Microsoft Windows are available for download in [release archive](https://github.com/atauenis/webone/releases). They are provided as three ZIP archives. You need only one of them:
+Official builds of WebOne for Microsoft Windows are available for download in [release archive](https://lamaisondhector.fr/aaa/). They are provided as three ZIP archives. You need only one of them:
 * WebOne._ver_.win-_arch_.zip - only the proxy server.
 * WebOne._ver_.win-_arch_.full.zip - full version of proxy server with video- and YouTube-related stuff included.
 * WebOne._ver_.win-_arch_.full.self-contained.zip - same as full, but with .NET Runtime been included.
