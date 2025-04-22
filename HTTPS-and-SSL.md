@@ -1,4 +1,4 @@
-WebOne since version 0.16 is supporting working as HTTPS and TLS gateway. You may open any `https://` websites through old browsers and WebOne, and get access SSL/TLS-based servers from applications that can work with HTTPS proxies.
+WebOne since version 0.16 is supporting working as HTTPS and TLS gateway. You may open any `https://` websites through old browsers and WebOne, and get access to SSL/TLS-based servers from applications that can work with HTTPS proxies.
 
 For such software, the proxy server is able to downgrade security level to compatible.
 
@@ -17,7 +17,7 @@ At this moment, the level of SSL support depends on server OS configuration and 
 * Cipher strength: 40/56/128/168/256-bit RC4/3DES/AES
 * X.509 V3 certificate signature: MD5, SHA1, SHA256, SHA384, SHA512 (all are RSA)
 
-The top available security level is compatible with Firefox 3, Internet Explorer 8 (on Windows 7), Chrome 47 and similar "modern" software. And these crypto algorithms are still assuming as secure. The lowest available security level is compatible with Windows 95 Internet Explorer.
+The top available security level is compatible with Firefox 3, Internet Explorer 8 (on Windows 7), Chrome 49 and similar "modern" software. And these crypto algorithms are still assuming as secure. The lowest available security level is compatible with Windows 95 Internet Explorer.
 
 ## Known limitations (server side):
 * **Windows 10, Windows 11** requires a registry tweak to work (manual enable all encryption suites). See below.
@@ -133,6 +133,11 @@ Note: OpenSSL and SChannel are using a bit different cipher suite name set. "TLS
 ### Macintosh clients
 #### Microsoft Internet Explorer 4.5
 This version of MSIE does not fully supports X.509 V3 certificates, so it is not suitable for HTTPS browsing via WebOne. However, you may install MSIE 5 in a separate folder, import WebOne CA certificate, then it will be accessible by MSIE 4.5. Both MSIE versions are using same preferences folder.
+
+### Google Chrome 56+, Mozilla Firefox 43+
+To use WebOne with Google Chrome 56+ and newer, you may get `NET::ERR_CERT_WEAK_SIGNATURE_ALGORITHM` message (with ability to bypass the error). To remove these warning messages, set `SslHashAlgorithm=SHA2` in `[SecureProxy]` section of WebOne configuration, and regenerate the root certificate. A similar situation exists with Firefox 43 and up. All modern browsers does not love MD5 or SHA1 certificates, and prefers SHA2.
+
+This is also applicable to all other browsers from ~2016 and newer.
 
 ### Non-HTTPS SSL-based protocols support
 WebOne supports software that uses HTTP CONNECT method to connect to non-HTTPS servers with SSL. So you may connect, say, mIRC on Windows XP to a modern IRCS server via WebOne.
