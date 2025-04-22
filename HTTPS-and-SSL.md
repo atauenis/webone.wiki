@@ -135,7 +135,7 @@ Note: OpenSSL and SChannel are using a bit different cipher suite name set. "TLS
 This version of MSIE does not fully supports X.509 V3 certificates, so it is not suitable for HTTPS browsing via WebOne. However, you may install MSIE 5 in a separate folder, import WebOne CA certificate, then it will be accessible by MSIE 4.5. Both MSIE versions are using same preferences folder.
 
 ### Google Chrome 56+, Mozilla Firefox 43+
-To use WebOne with Google Chrome 56+ and newer, you may get `NET::ERR_CERT_WEAK_SIGNATURE_ALGORITHM` message (with ability to bypass the error). To remove these warning messages, set `SslHashAlgorithm=SHA2` in `[SecureProxy]` section of WebOne configuration, and regenerate the root certificate. A similar situation exists with Firefox 43 and up. All modern browsers does not love MD5 or SHA1 certificates, and prefers SHA2.
+When use WebOne with Google Chrome 56+ and newer, you may get `NET::ERR_CERT_WEAK_SIGNATURE_ALGORITHM` message (with ability to bypass the error). To remove these warning messages, set `SslHashAlgorithm=SHA2` in `[SecureProxy]` section of WebOne configuration, and regenerate the root certificate. A some similar situation exists with Firefox 43 and up. All modern browsers does not love MD5 or SHA1 certificates, and prefers SHA2 instead.
 
 This is also applicable to all other browsers from ~2016 and newer.
 
