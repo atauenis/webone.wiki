@@ -108,11 +108,13 @@ All browsers that support HTTP Proxy servers can be used with WebOne. Known prob
 |NCSA Mosaic|0.6b|Bad|Problems on TCP packet exchange (may be WinXP NTVDM bug?)|
 |NCSA Mosaic|0.7b|Good|Sometimes crashing (because under NTVDM?), but working|
 |Safari|5.1.5|Good|Sometimes crashes on Windows XP, but working perfectly|
+|Google Chrome|49|Perfect||
 |Google Chrome|79|Tested|~Can play videos via HTML5 + Viewtube-Webone userscript~|
+|Google Chrome|109|Good|Requires all SHA2 certificates|
 |Android Browser|2.3.5|Good|Acid3 95/100 without proxy, 93/100 through proxy|
 |Android OS|2.3.5|Good|If proxy is password-protected, first enter login&password in Internet app, then all software will work over WebOne|
 |Telnet|Any|Good||
-|DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content. Use transliteration or a custom build of DOSLynx.|
+|DOSLynx|0.43b|Good|Have troubles with displaying CP866 and CP1251 content. Use transliteration or a custom build of DOSLynx|
 |Amiga IBrowse|2.4|Bad|Cannot work with image converting: [bug #13 :link:](https://github.com/atauenis/webone/issues/13)|
 |palmOne Web Pro|3.5|Perfect| [:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77) |
 |Blazer|4.3|Perfect|[:link:](https://phantom.sannata.org/viewtopic.php?f=16&t=33291&start=77)|
