@@ -70,7 +70,7 @@ Active Channels with OSD data inside CDF files are working as Software Update Ch
 
 When exact codebase location is unknown or unspecified, MSIE (or other software that uses ICD) is [calling](https://web.archive.org/web/20070622233548/http://msdn2.microsoft.com/en-us/library/Aa741211.aspx) to Microsoft's special search engines. They also known as "URL-to-object index server", "object store" or "Internet Explorer Component Gallery". Path to the search servers and access order are [specified](https://web.archive.org/web/20051215070627/http://support.microsoft.com/kb/323207/) via `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\CodeBaseSearchPath` registry key. Its default value is `CODEBASE;<http://activex.microsoft.com/objects/ocget.dll>;<http://codecs.microsoft.com/isapi/ocget.dll>`, meaning first try CODEBASE path specified by creator, and only in case of lack of success look via registry-specified search engines in sequential order. There also `http://codecs.microsoft.com:80/isapi/mpupgrade.dll` server, doing similar thing, but only for Windows Media Player 6.x (`HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\MediaPlayer\PlayerUpgrade\UpgradeServer`).
 
-**WebOne since v0.17.5 can emulate the codebase search engine. Information about the emulation will update during WebOne development.**
+WebOne since v0.17.5 can emulate the codebase search engine.
 
 An request to codebase search engine looks as a `POST` HTTP request with `GUID` or `mimetype` parameter, and sometimes `version` parameter.
 
@@ -90,8 +90,8 @@ As of April, 2025, the real `http://activex.microsoft.com/objects/ocget.dll` ser
 
 ## WebOne implementation of Internet Components Download service
 
-> [!WARNING]
-> This feature is currently under development. You need to build **WebOne 0.17.5** from sources from `dev` branch of Git to get it working. It is absent in **0.17.4** and earlier versions of WebOne.
+> [!IMPORTANT]
+> This feature exists since **WebOne 0.17.5**. It is absent in **0.17.4** and earlier versions of WebOne.
 
 WebOne proxy server can catch requests to Microsoft object index server, and return right URLs of components. This is configured using WebOne configuration file(s), section `[ActiveXGallery]`.
 
