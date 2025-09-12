@@ -17,7 +17,7 @@ The server host operating system can be:
 
 _Note: SP1 for Windows 7 is a minimum to start WebOne. But to made it correctly working, many standard support period updates are required on Windows 7 and 8.1. Extended Support Updates are recommended for security purposes, but are not required._
 
-Even if the OS version is supported, there is **[Microsoft .NET Runtime 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)** must be installed. It must be a regular or Desktop version of Runtime, not for ASP.NET Core. The Runtime isn't required for `x86.full.self-contained` build.
+Even if the OS version is supported, **[Microsoft .NET Runtime 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)** must be installed. It must be a regular or Desktop version of Runtime, not for ASP.NET Core. The Runtime isn't required for `x86.full.self-contained` build.
 
 At time of writing of this article, the latest version of Runtime is 6.0.33:
 * For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.33-windows-x86-installer.
