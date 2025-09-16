@@ -104,13 +104,6 @@ The methodic said here is enough for Messenger versions that do not utilize SSL 
 #### Pocket MSN and mobile Windows Live Messenger
 Pocket MSN Messenger (shipping with Microsoft Windows Mobile 5.0) and mobile version of Windows Live Messenger 10.6 are using a different network APIs, which is not currently supported by Escargot. However it is HTTPS based and WebOne is making a redirect of the traffic to Escargot servers, the project does not support API requests from these client applications at this moment.
 
-### NINA.chat notes:
-**[NINA](https://nina.chat/)** is (was) a project, providing servers for ICQ (QIP 2005), AIM (Netscape-AOL Instant Messenger or Apple iChat), Yahoo Messenger and classic America-On-Line. It's using Escargot accounts (and Escargot is using NINA accounts too) to log in. That's the only that common between projects.
-
-To connect ICQ or AIM clients to it, just specify `login.oscar.nina.chat:5190` as network server (works with both ICQ and AIM clients), and your WebOne proxy server IP & port as HTTP proxy server. Work of OSCAR-over-SSL is not guaranteed. YM and AOL are not supporting HTTP proxies, so them won't work via WebOne.
-
-The project currently experiencing troubles due to some enemies, so may be shut down in any time.
-
 ## How to connect to OMessenger
 This section to be written.
 
