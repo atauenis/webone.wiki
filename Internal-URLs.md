@@ -84,15 +84,29 @@ To allow automatic configuration in browsers, WebOne hosts a [[PAC|Proxy Automat
 ## Robots.txt
 * http://localhost:8080/robots.txt
 
-Because the proxy also can act in "local mode" (used to browse the Web via browsers that don't support proxies), it is need to hide it from Web Spiders. So Google will not index your proxy if it have a public-accessible IP and someone linked it on its website.
+Because the proxy also can act in "alternate mode" (used to browse the Web via browsers that don't support proxies), it is need to hide it from Web Spiders. So Google will not index your proxy if it have a public-accessible IP and someone linked it on its website.
+
+## Redirection processor
+* http://localhost:8080/!redirect/
+
+Some web sites are handling external links via own redirection pages. These pages are designed to track user clicks, and on modern browsers are working properly (user don't easily see them). But older browsers are displaying them as blank pages or as "Redirection warning" message. WebOne can give correct redirection, and bypass such deep tracking by redirecting client via own special internal page.
+
+Parameters:
+* **OriginalString** - part of URL of original redirection page.
+* **RegExMask** - regular expressions mask that detects target URL.
+* **RegExGroup** - number of regular expressions mask group that contains target URL.
+
+Available since v0.17.6.
 
 # Deprecated pages
 ## WebOne.conf display
 * http://localhost:8080/!webone.conf/
 
-Initially there was an idea to open a public accessible proxy server. But some people don't like this idea as they don't know server's configuration. They think that it can be configured to sniff passwords&cookies. I'm deiced to make the configuration file public accessible. This can be enabled/disabled via `AllowConfigFileDisplay` option in the webone.conf. However, since v0.11.0 WebOne got support for multiple configuration files, which required full rewrite of code for this page, and the page wasn't became popular. So I had removed it at all.
+Initially there was an idea to open a public accessible proxy server. But some people don't like this idea as they don't know server's configuration. They think that it can be configured to sniff passwords&cookies. I'm deiced to make the configuration file public accessible. This can be enabled/disabled via `AllowConfigFileDisplay` option in the webone.conf. Later, since v0.11.0 WebOne got support for multiple configuration files, which required full rewrite of code for this page, and also the page wasn't became popular. So I had removed it at all.
 
 ## Local file server
 * http://localhost:8080/!file/
 
 WebOne before v0.10.3 contained an simple file server, which allowed users to download files from the server PC. It was a security hole, and I'm deiced to remove the feature at all.
+
+WebOne v0.17.0 and up is again serving local files from content directory (and limited to it), now like a regular HTTP/1.1 server.
