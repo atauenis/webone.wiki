@@ -51,6 +51,9 @@ Escargot project supports both original Windows Live Messenger client applicatio
 
 5. To connect MSN Messenger 1.0-3.0 to Escargot, it's need to edit Windows registry using [Escargot recommendations](https://escargot.chat/connect/guides/) or edit `C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS` file. Also it is need to have a direct Internet connection.
 
+##### Troubleshooting log-in failure with 80072f0d error
+If you see this message (it can appear only on Messenger 4.7 and up), it means that SSL connection to log-in server cannot be established. First, try to [install the Root Certificate](https://github.com/atauenis/webone/wiki/Installing-the-Root-Certificate). If this doesn't helps, see full article about the [HTTPS and SSL](https://github.com/atauenis/webone/wiki/HTTPS-and-SSL). The main thing is that Microsoft Internet Explorer must correctly open `https://escargot.chat` link via HTTPS. Then Messenger probably should work too. If you're seeing "Internet Explorer cannot display the page" error or a certificate warning, Messenger will not work via your proxy server, it's need to reconfigure client or server (or both).
+
 #### MSN Messenger for Mac
 
 |Version|Status|Minimum OS|
