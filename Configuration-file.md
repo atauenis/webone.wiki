@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.17.6._
+_The article contains information related to WebOne version 0.18.0._
 
 # Common
 ## Location
@@ -223,10 +223,18 @@ By default, WebOne is working with all remote servers on Port 443 as with HTTPS 
 
 This section is working only if `AllowNonHttpsCONNECT` SecureProxy option is set to `true`.
 
+## [NonHttpSslDecrypt] section
+Some client software, such as mIRC 6.x, can use HTTP proxies for their own protocols (using `CONNECT` method). In most cases these protocols are exists in plain-text and TLS-encrypted versions, for example: IRC and IRCS. To allow decrypting, say, IRCS to IRC when connecting through WebOne, register such servers in this section. Example: `irc.libera.chat:6667=irc.libera.chat:6697` will accept connections to `irc.libera.chat:6667` (plain IRC) and establish a tunnel to `irc.libera.chat:6697` (IRC+TLS) with total remove of encryption. So legacy mIRC 6.x will appear as "secure" client for IRCS server.
+
+This section is working only if `AllowNonHttpsCONNECT` SecureProxy option is set to `true`.
+
 ## [NonHttpConnectRedirect] sections
 This is a single Edit set which is working with non-HTTP protocols. WebOne can redirect connection from a one non-HTTP server to other.
 
 This section is working only if `AllowNonHttpsCONNECT` SecureProxy option is set to `true`.
+
+## [ConnectPassThrough] section
+To bypass any traffic altering when using `CONNECT` HTTP method (enable true proxying for it), add such servers in the list. See [Issue #183](https://github.com/atauenis/webone/issues/183) for details.
 
 # Online video converting
 
@@ -360,6 +368,7 @@ You may use environment variables as part of path.
 ***
 
 # Change log:
+* [0.18.0](https://github.com/atauenis/webone/compare/v0.18.0...v0.17.6#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.17.6](https://github.com/atauenis/webone/compare/v0.17.6...v0.17.5#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.5](https://github.com/atauenis/webone/compare/v0.17.5...v0.17.4#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.4](https://github.com/atauenis/webone/compare/v0.17.4...v0.17.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.3](https://github.com/atauenis/webone/compare/v0.17.3...v0.17.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.2](https://github.com/atauenis/webone/compare/v0.17.2...v0.17.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.1](https://github.com/atauenis/webone/compare/v0.17.1...v0.17.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.0](https://github.com/atauenis/webone/compare/v0.17.0...v0.16.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.16.3](https://github.com/atauenis/webone/compare/v0.16.3...v0.16.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.2](https://github.com/atauenis/webone/compare/v0.16.2...v0.16.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.1](https://github.com/atauenis/webone/compare/v0.16.1...v0.16.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.0](https://github.com/atauenis/webone/compare/v0.16.0...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.15.3](https://github.com/atauenis/webone/compare/v0.15.2...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.2](https://github.com/atauenis/webone/compare/v0.15.1...v0.15.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
