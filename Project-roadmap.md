@@ -4,36 +4,26 @@ Implementation status shown here may be outdated. See Git [commit log](https://g
 
 The list is initially made by main project contributor (@atauenis) as a "To Do" list and note storage. However the project accepts interesting ideas through [GitHub Discussions](https://github.com/atauenis/webone/discussions), and even any code support (via [pull requests](https://github.com/atauenis/webone/pulls) or [patch discussions](https://github.com/atauenis/webone/discussions/categories/website-patches)). If you want to help development, it is great. :+1:
 
-## TODO v0.17.x:
+## TODO v0.18.0:
 * ✔️ Released.
-* Will be last release on .NET 6.0 Runtime.
-
-## TODO v0.17.4:
-* ✔️ Added support for Microsoft Deluxe CD Player 98/2000, WMP 7.x CD-Audio metadata lookup, such as artist, title, and track names. #151
-  - ⏳ Inspect [other](http://cddb.retrobridge.org/) known old media players for this feature.
-* ✔️ Added support for WMP 9 cover art and music metadata download. #150
-* ✔️ Fixed `WebOne cannot process the request to "/!player" because The given key 'Enable' was not present in the dictionary.` error. And similar errors too.
-* ✔️ Fixed mistake, allowing run FFmpeg & Yt-Dlp even when they're not strictly enabled in WebOne configuration.
-* ⏳ Fix bad work of `HideClientErrors` option (sometimes exception is still present in log) - regression since v0.16.x.
-* ✔️ Fixed incorrect dependency list in Fedora/CentOS package.
-* ✔️ Fixed ```Problem: nothing provides `openssl-libs >= ` needed by WebOne``` on openSUSE Linux (x86_64).
-
-## TODO v0.18:
 * Switch to .NET 8.0 SDK/Runtime. [Why?](https://github.com/atauenis/webone/wiki/Project-roadmap#net-sdkruntime-upgrade-timeline)
 * Add support for de-SSL-ize traffic via CONNECT (for example, to enable access to IRCS servers by IRC-only clients).
 * Add support for SSL traffic redirecting through CONNECT with proper certificate spoof.
-* Add setting code page locales by webone.conf or even by User-Agent string.
-* Add Access Control Lists for user accounts.
-* Add ability to change case of header names/values (https://github.com/atauenis/webone/discussions/40#discussioncomment-9579642).
-* Think about flexbox support for some Mozillas. Even Firefox 2 have support for `display: -moz-flex` which is a bit similar to modern flexbox (but have some differences). Gecko 1.7 also have some `-moz-box-flex` CSS options.❓
-* Update ROVP to add a video meta data display, and improve look.
-* Continue enabling ability to apply skins to ROVP.
 
-## TODO - future:
+## TODO - vNext:
+* ⏳ Add ImageMagick inside WebOne. ([Magick.NET](https://github.com/dlemstra/Magick.NET)?)
+* ⏳ Add setting code page locales by webone.conf or even by User-Agent string.
+* ⏳ Add Access Control Lists for user accounts.
+* ⏳ Think about flexbox support for some Mozillas. Even Firefox 2 have support for `display: -moz-flex` which is a bit similar to modern flexbox (but have some differences). Gecko 1.7 also have some `-moz-box-flex` CSS options.❓
+* ⏳ Update ROVP to add a video meta data display, and improve look.
+* ⏳ Continue enabling ability to apply skins to ROVP.
+* ⏳ Modernize Converter support on analogy with WebVideoConverter.cs.
+
+## TODO - far future:
+* Move to .NET 10.
 * ❓ Add Microsoft.com/ISAPI link database?
 * ❓ Add Internet Archive DB (JSON API) parser to more fine lookup.
 * ❓ Expand Edit Set work to internal pages too.
-* ❓ Modernize Converter support on analogy with WebVideoConverter.cs.
 * ❓ Windows Update -> LegacyUpdate.net redirect.
   - Add~~ed~~ redirect of broken Windows Update v6 web pages to LegacyUpdate.net ones.
   - Add catching WU Agent HTTP requests.
