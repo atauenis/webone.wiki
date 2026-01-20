@@ -1,4 +1,4 @@
-WebOne Proxy Server also includes a small HTTP Server (running on same port as the proxy) which enables access to in-proxy internal pages. They are useful help for the Proxy.
+WebOne Proxy Server also includes a small HTTP Server (running on same port as the proxy) which enables access to built-in internal pages. They are useful help for the Proxy.
 
 This is a list of them. Some pages have multiple URLs for easier access.
 
@@ -7,7 +7,19 @@ This is a list of them. Some pages have multiple URLs for easier access.
 * http://localhost:8080/!
 * http://localhost:8080/!/
 
-This page contains information about the server, its current load and debug information. The page look can be configured via `DisplayStatusPage` setting in webone.conf. It can be `short` (the default value, meaning that the page will contain only some status information), `full` (with all IP addresses of the machine and information about which is set as default in `DefaultHostName` setting) and `no` (the status page containing only WebOne version and nothing more).
+This page contains information about the server, its current load and debug information. The page look can be configured via `DisplayStatusPage` setting in webone.conf:
+
+### `short`
+A short status page, displaying only basic information. The default value for fresh installation.
+
+### `full`
+A full status page, useful for debugging and configuring purposes. It is displaying TLS client options, server aliases (all IP addresses of the machine and domain names on which WebOne should respond, including `DefaultHostName` option value), and nearly full list of all internal pages.
+
+### `no`
+Just the placeholder status page containing only WebOne version and nothing more. For those who don't want to show any other information.
+
+###  Custom start page
+It is also possible to specify any HTML file from WebOne [content directory](https://github.com/atauenis/webone/wiki/Internal-URLs/#other-content).
 
 ## FTP client
 * http://localhost:8080/!ftp/
@@ -86,6 +98,19 @@ To allow automatic configuration in browsers, WebOne hosts a [[PAC|Proxy Automat
 
 Because the proxy also can act in "alternate mode" (used to browse the Web via browsers that don't support proxies), it is need to hide it from Web Spiders. So Google will not index your proxy if it have a public-accessible IP and someone linked it on its website.
 
+## Root Certificate
+* http://localhost:8080/!ca - default format
+* http://localhost:8080/!ca/ - default format
+* http://localhost:8080/weboneca.crt - default format
+* http://localhost:8080/weboneca.cer - default format
+* http://localhost:8080/weboneca.der - DER format (binary)
+* http://localhost:8080/weboneca.pem - PEM format (BASE64-encoded)
+* http://localhost:8080/weboneca.txt - PEM format (BASE64-encoded)
+
+Main article: [[Installing the Root Certificate]].
+
+Available since v0.16.0 (at least the `/!ca` URL; other are added in later versions).
+
 ## Redirection processor
 * http://localhost:8080/!redirect/
 
@@ -97,6 +122,13 @@ Parameters:
 * **RegExGroup** - number of regular expressions mask group that contains target URL.
 
 Available since v0.17.6.
+
+## Other content
+WebOne v0.17.0 and up is serving local files from content directory (and limited to it), like a regular HTTP/1.1 server. The directory is specified in `ContentDirectory` server configuration option, and MIME content-types are set up via `[MimeTypes]` section of configuration.
+
+By default, the content directory is `/etc/webone.conf.d/html/` on Linux and `.\html\` on Windows.
+
+Available since v0.17.0.
 
 # Deprecated pages
 ## WebOne.conf display
