@@ -18,12 +18,14 @@ _Note: Windows 8/8.1 or Server 2012/2012R2 is a minimum to start WebOne. But to 
 
 Even if the OS version is supported, **[Microsoft .NET Runtime 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)** must be installed. It must be a regular or Desktop version of Runtime, not for ASP.NET Core. The Runtime isn't required for `x86.full.self-contained` build.
 
-At time of writing of this article, the latest version of Runtime is 8.0.21:
-* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.21-windows-x86-installer.
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.21-windows-x64-installer.
-* For **ARM64** the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.21-windows-arm64-installer.
+At time of writing of this article, the latest version of Runtime is 8.0.23:
+* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.23-windows-x86-installer.
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.23-windows-x64-installer.
+* For **ARM64** versions of WebOne, the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.23-windows-arm64-installer.
 
 Windows 7 (even with SP1 and ESU) have known problems on running .NET 8.0 applications, but sometimes may be suitable too. If you're using Windows 7, consider upgrade it to at least Windows 8.1 or newer version.
+
+Additional components, such as Yt-Dlp, may require extra system updates or libraries to work correctly.
 
 ## Installing
 The Proxy Server comes as a **zip** archive. Currently there is no **exe** or **msi** installer, but WebOne can run from any directory where the archive is unpacked.
@@ -81,7 +83,28 @@ netsh advfirewall firewall delete rule name=HTTP
 Note: adding HTTP URL ACL rule is necessary only if using WebOne with `UseMsHttpApi` option enabled. If the option is disabled (default value), WebOne will work without the rule.
 
 ## Building from sources
-To build WebOne from source code, it's need to have Microsoft .NET SDK v6.0 or Microsoft Visual Studio installed. With such environment, just run included `build.bat` file. It will produce release builds. To made debug builds, use `dotnet publish -c Debug` command or Visual Studio GUI.
+Source code of WebOne is available in Release Archive. Also you may clone git repository to get latest code. `Master` branch is containing latest released version, and `dev` is the vanguard of development.
+
+To build WebOne from source code, it's need to have Microsoft .NET SDK v8.0 or Microsoft Visual Studio installed. With such environment, just run included `build.bat` file. It will produce release builds. To made debug builds, use `dotnet publish -c Debug` command or Visual Studio GUI.
+
+"Full" builds are building manually by adding necessary files to zips (see `Win32-full` directory).
+
+### Debugging
+You may use Microsoft Visual Studio 2026 Community Edition or Microsoft Visual Studio Code to debug WebOne. All its features are suitable for you. Note: WebOne won't run under online Visual Studio Code inside GitHub because it does not support running .NET applications in cloud. But you may explore and edit WebOne source code via cloud editor.
+
+### Generating help files
+To create help files for multimedia utilities, run these commands:
+```CMD
+cd Win32-full
+yt-dlp --version > yt-dlp.txt
+yt-dlp --help >> yt-dlp.txt
+ffmpeg -decoders > ffdecoders.txt
+ffmpeg -encoders > ffencoders.txt
+ffmpeg -formats > ffformats.txt
+ffmpeg -help > ffhelp.txt
+notepad ffhelp.txt
+```
+Then copy `ffmpeg.exe` output from command prompt (version info) to beginning of the `ffhelp.txt` file.
 
 ## WebOne Legacy (0.9.3 and earlier)
 Older versions of WebOne (0.1.0 - 0.9.3) used Microsoft .NET Framework 4 instead of modern .NET Runtime. They worked on Windows XP SP3 (POSReady) and Windows Server 2003 SP2 as well as on Windows Vista.
