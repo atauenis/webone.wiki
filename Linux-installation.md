@@ -27,8 +27,8 @@ Ubuntu 22.04, 24.04, 25.04, 25.10 [have](https://learn.microsoft.com/en-us/dotne
 
 1. Download and install WebOne package.
    ```
-   $ wget https://github.com/atauenis/webone/releases/download/v0.18.0/webone.0.18.0.linux-amd64.deb
-   $ sudo apt install ./webone.0.18.0.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.18.1/webone.0.18.1.linux-amd64.deb
+   $ sudo apt install ./webone.0.18.1.linux-amd64.deb
    ```
    :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `yt-dlp` packages are need only for video transcoding and YouTube download support.
 
@@ -40,11 +40,11 @@ Also use these steps for Ubuntu 20.04 LTS.
    $ wget https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.18.0/webone.0.18.0.linux-amd64.deb
-   $ sudo apt install ./webone.0.18.0.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.18.1/webone.0.18.1.linux-amd64.deb
+   $ sudo apt install ./webone.0.18.1.linux-amd64.deb
    ```
    - :bulb: If installation seems to be very huge, install WebOne package with `--no-install-recommends` argument.
-   - For other versions of Ubuntu or Debian, change **`debian/12`** to your distribution name and version. WebOne version and architecture (**`0.18.0`**&**`amd64`**) also may be different.
+   - For other versions of Ubuntu or Debian, change **`debian/12`** to your distribution name and version. WebOne version and architecture (**`0.18.1`**&**`amd64`**) also may be different.
    - If you have troubles with installing on Debian 13, purge `packages-microsoft-prod` package and install Debian 12 version of that package. It's working in Debian 13 too.
 
 ### Configuring
@@ -65,9 +65,9 @@ There are RPM packages for Fedora 37 and newer. They also should work with forks
 
 1. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.18.0/webone.0.18.0.linux-amd64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.18.1/webone.0.18.1.linux-amd64.rpm
    ```
-   All dependencies will be installed automatically. Change **`0.18.0`** version and **`amd64`** architecture to which you want.
+   All dependencies will be installed automatically. Change **`0.18.1`** version and **`amd64`** architecture to which you want.
 1. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -109,8 +109,8 @@ Because Android OS is based on Linux, it's [possible](https://phantom.sannata.or
    ```
    apt update && sudo apt upgrade
    apt install wget nano mc imagemagick
-   wget https://github.com/atauenis/webone/releases/download/v0.18.0/webone.0.18.0.linux-arm64.deb
-   apt install ./webone.0.18.0.linux-arm64.deb
+   wget https://github.com/atauenis/webone/releases/download/v0.18.1/webone.0.18.1.linux-arm64.deb
+   apt install ./webone.0.18.1.linux-arm64.deb
    ```
 1. Start the proxy server:
    ```
