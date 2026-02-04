@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.18.0._
+_The article contains information related to WebOne version 0.18.1._
 
 # Common
 ## Location
@@ -216,7 +216,11 @@ This section configures work of HTTPS/SSL Proxy Server.
 * **SslCipherSuites** - full list of SSL/TLS cipher suites used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.tlsciphersuite?view=net-6.0)). Available [only](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.ciphersuitespolicy.-ctor?view=net-6.0#exceptions) if you're using Linux systems with OpenSSL 1.1.1 or higher or macOS, and rely on OpenSSL library compile-time configuration. Default: **empty (use OpenSSL run-time configuration)**. On Windows, the proxy is using system configuration only.
 * **AllowNonHttpsCONNECT** - allow use HTTPS proxy tunnel (`CONNECT` method) with non-HTTPS protocols. Default: **yes**.
 
-All CA certificate generator options are used only when `.crt` and `.key` files are not exist, and WebOne is attempting to build them from scratch. It's not possible to update existing CA certificate without its delete and then re-creation. [How to rebuild them](https://github.com/atauenis/webone/wiki/Command-line-arguments#rebuild-root-certificate).
+All CA Certificate options from the section are used only when generating new `.crt` and `.key` files. It's not possible to alter/update existing CA certificate without its delete and then re-creation. [How to rebuild them](https://github.com/atauenis/webone/wiki/Command-line-arguments#rebuild-root-certificate).
+
+> [!TIP]
+> If you want to use HTTPS on clients with incorrect date and time, set `SslRootValidAfter` to the earlier than client's system date, and ensure that `SslCertVaildBeforeNow` is enough (say, 10000 days or more). Note that some Web browsers are not Y2K38 compliant.
+> Default `webone.conf` is configured for valid dates and times.
 
 ## [NonHttpSslServers] section
 By default, WebOne is working with all remote servers on Port 443 as with HTTPS servers, and with all other as insecure plain-text servers (like Telnet, IRC, etc). To enable SSL processing with servers running on other ports (like IRCS running on port 6697), add them onto the list.
@@ -368,7 +372,7 @@ You may use environment variables as part of path.
 ***
 
 # Change log:
-* [0.18.0](https://github.com/atauenis/webone/compare/v0.18.0...v0.17.6#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.18.1](https://github.com/atauenis/webone/compare/v0.18.1...v0.18.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.0](https://github.com/atauenis/webone/compare/v0.18.0...v0.17.6#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.17.6](https://github.com/atauenis/webone/compare/v0.17.6...v0.17.5#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.5](https://github.com/atauenis/webone/compare/v0.17.5...v0.17.4#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.4](https://github.com/atauenis/webone/compare/v0.17.4...v0.17.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.3](https://github.com/atauenis/webone/compare/v0.17.3...v0.17.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.2](https://github.com/atauenis/webone/compare/v0.17.2...v0.17.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.1](https://github.com/atauenis/webone/compare/v0.17.1...v0.17.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.0](https://github.com/atauenis/webone/compare/v0.17.0...v0.16.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.16.3](https://github.com/atauenis/webone/compare/v0.16.3...v0.16.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.2](https://github.com/atauenis/webone/compare/v0.16.2...v0.16.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.1](https://github.com/atauenis/webone/compare/v0.16.1...v0.16.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.0](https://github.com/atauenis/webone/compare/v0.16.0...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.15.3](https://github.com/atauenis/webone/compare/v0.15.2...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.2](https://github.com/atauenis/webone/compare/v0.15.1...v0.15.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
