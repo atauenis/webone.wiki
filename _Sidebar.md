@@ -22,6 +22,7 @@ Web standards timeline:
 * [[HTTPS and SSL]]
 * [[HSTS]]
 * [[MS ICD|Microsoft Internet Component Download]]
+* [[WinXP stuff|Windows HTML‐based wizards]]
 
 Troubleshooting guides:
 * [[Troubleshooting language support]]
