@@ -18,10 +18,10 @@ _Note: Windows 8/8.1 or Server 2012/2012R2 is a minimum to start WebOne. But to 
 
 Even if the OS version is supported, **[Microsoft .NET Runtime 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)** must be installed. It must be a regular or Desktop version of Runtime, not for ASP.NET Core. The Runtime isn't required for `x86.full.self-contained` build.
 
-At time of writing of this article, the latest version of Runtime is 8.0.23:
-* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.23-windows-x86-installer.
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.23-windows-x64-installer.
-* For **ARM64** versions of WebOne, the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.23-windows-arm64-installer.
+At time of writing of this article, the latest version of Runtime is 8.0.27:
+* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.27-windows-x86-installer.
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.27-windows-x64-installer.
+* For **ARM64** versions of WebOne, the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.27-windows-arm64-installer.
 
 Windows 7 (even with SP1 and ESU) have known problems on running .NET 8.0 applications, but sometimes may be suitable too. If you're using Windows 7, consider upgrade it to at least Windows 8.1 or newer version.
 
@@ -38,6 +38,7 @@ The configuration file is `webone.conf` (and all `*.conf` files in program's dir
 
 The operation log file is `C:\Users\ username \AppData\Roaming\webone.log`.
 
+## Converting "basic" build to "full"
 Basic build (WebOne._ver_.win-_arch_.zip) can be converted to Full by copying [FFmpeg](https://ffmpeg.org/download.html#build-windows) [[32](https://github.com/defisym/FFmpeg-Builds-Win32/releases)/[64](https://github.com/BtbN/FFmpeg-Builds/releases)] & [Yt-dlp](https://github.com/yt-dlp/yt-dlp#release-files) binaries from their authors. But if you don't want to convert video streams on fly, they are don't need and will only waste disk space. Internal image file converter, [ImageMagick](https://imagemagick.org/script/download.php#windows), is included in all builds of WebOne.
 
 ## Troubleshooting
@@ -101,10 +102,9 @@ yt-dlp --help >> yt-dlp.txt
 ffmpeg -decoders > ffdecoders.txt
 ffmpeg -encoders > ffencoders.txt
 ffmpeg -formats > ffformats.txt
-ffmpeg -help > ffhelp.txt
-notepad ffhelp.txt
+ffmpeg -version 1> ffhelp.txt
+ffmpeg -help >> ffhelp.txt
 ```
-Then copy `ffmpeg.exe` output from command prompt (version info) to beginning of the `ffhelp.txt` file.
 
 ## WebOne Legacy (0.9.3 and earlier)
 Older versions of WebOne (0.1.0 - 0.9.3) used Microsoft .NET Framework 4 instead of modern .NET Runtime. They worked on Windows XP SP3 (POSReady) and Windows Server 2003 SP2 as well as on Windows Vista.
