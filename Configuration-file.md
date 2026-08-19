@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.18.1._
+_The article contains information related to WebOne version 0.18.2._
 
 # Common
 ## Location
@@ -63,6 +63,7 @@ The section configures common proxy server settings.
 * **EnableWebFtp** - enable built-in [FTP client](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers). Default: **enable**.
 * **UseMsHttpApi** - enable legacy traffic processing code. Useful to solve problems with communicating with the proxy if any (but this option will also disable SSL&FTP support) Default: **no**.
 * **EnableManualConverting** - enable or disable the http://proxy:port/!convert/ utility page. This option does not affects work of converters run from Edit Sets. Consider disable it for security purposes. Default: **enable**.
+* **ConnectionTimeout** - specify timeout for connections to remote servers. Default: **100** sec.
 
 ## [HostNames] list
 List of alternate server host names. If WebOne is running on a public VPS or via NAT with port forwarding, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`. By default, this list contains only `DefaultHostName`, all local IPs, `127.0.0.1`, `[::1]` and `localhost`.
@@ -372,7 +373,7 @@ You may use environment variables as part of path.
 ***
 
 # Change log:
-* [0.18.1](https://github.com/atauenis/webone/compare/v0.18.1...v0.18.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.0](https://github.com/atauenis/webone/compare/v0.18.0...v0.17.6#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.18.2](https://github.com/atauenis/webone/compare/v0.18.2...v0.18.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.1](https://github.com/atauenis/webone/compare/v0.18.1...v0.18.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.0](https://github.com/atauenis/webone/compare/v0.18.0...v0.17.6#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.17.6](https://github.com/atauenis/webone/compare/v0.17.6...v0.17.5#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.5](https://github.com/atauenis/webone/compare/v0.17.5...v0.17.4#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.4](https://github.com/atauenis/webone/compare/v0.17.4...v0.17.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.3](https://github.com/atauenis/webone/compare/v0.17.3...v0.17.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.2](https://github.com/atauenis/webone/compare/v0.17.2...v0.17.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.1](https://github.com/atauenis/webone/compare/v0.17.1...v0.17.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.0](https://github.com/atauenis/webone/compare/v0.17.0...v0.16.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.16.3](https://github.com/atauenis/webone/compare/v0.16.3...v0.16.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.2](https://github.com/atauenis/webone/compare/v0.16.2...v0.16.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.1](https://github.com/atauenis/webone/compare/v0.16.1...v0.16.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.0](https://github.com/atauenis/webone/compare/v0.16.0...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.15.3](https://github.com/atauenis/webone/compare/v0.15.2...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.2](https://github.com/atauenis/webone/compare/v0.15.1...v0.15.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
