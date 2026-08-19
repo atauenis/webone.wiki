@@ -4,10 +4,11 @@ Nowadays there are a few alternate servers for Windows Live Messenger, allowing 
 
 ## Alternate servers
 
-* The most well-done alternate server is **[Escargot](https://escargot.chat/)**. It is made by a group of developers, and supporting most of MSN Messenger features via almost all versions of client application. The daily contingent of users is near 1000 persons connected. WebOne 0.16.1 and up by default will connect Messenger client applications to Escargot servers.
-* Another alternate server is **[OMessenger](https://www.omsgr.com/)**. It have less support for client application versions, and is less popular.
+* **[Escargot](https://escargot.chat/)** is the most well-done alternate server. It is made by a group of developers, and supporting most of MSN Messenger features via almost all versions of client application. The daily contingent of users is near 1000 persons connected. WebOne 0.16.1 and up by default will connect Messenger client applications to Escargot servers.
+* **[OMessenger](https://www.omsgr.com/)** is another alternate server. It have less support for client application versions, and is less popular.
+* **[CrossTalk](https://crosstalk.im/)** is also an alternate server for WLM/YIM/AIM, which also supports cross-application chatting. A user on MSN Messenger can speak to someone using Yahoo! Messenger, and that same person can also be speaking to someone that's using AOL Instant Messenger. It is used by nearly 100 persons connected daily.
 
-WebOne is not affiliated with owners of any of these services in any kind.
+⚠️ WebOne is not affiliated with owners of any of these services in any kind.
 
 ## How to connect to Escargot
 To use Windows Live Messenger application for chat with other people using Escargot server, all is included in WebOne. Just set your WebOne proxy server IP address in Windows Internet Properties control panel. Or set it in MSN Messenger settings window (pre-4.7 versions only).
@@ -49,7 +50,7 @@ Escargot project supports both original Windows Live Messenger client applicatio
 
 4. Apps from Windows Live Essentials 2009, such as Photo Gallery, will also successfully log on using Escargot credentials. But none of Internet features, except nice avatar icon at the toolbar, will work. At this moment Escargot does not providing support for photo or video sharing.
 
-5. To connect MSN Messenger 1.0-3.0 to Escargot, it's need to edit Windows registry using [Escargot recommendations](https://escargot.chat/connect/guides/) or edit `C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS` file. Also it is need to have a direct Internet connection.
+5. To connect MSN Messenger 1.0-3.0 to Escargot, it's need to edit Windows registry using [Escargot recommendations](https://escargot.chat/connect/guides/) or edit `C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS` file. Also it is need to have a direct Internet connection. They don't support proxies.
 
 ##### Troubleshooting log-in failure with 80072f0d error
 If you see this message (it can appear only on Messenger 4.7 and up), it means that SSL connection to log-in server cannot be established. First, try to [install the Root Certificate](https://github.com/atauenis/webone/wiki/Installing-the-Root-Certificate). If this doesn't helps, see full article about the [HTTPS and SSL](https://github.com/atauenis/webone/wiki/HTTPS-and-SSL). The main thing is that Microsoft Internet Explorer must correctly open `https://escargot.chat` link via HTTPS. Then Messenger probably should work too. If you're seeing "Internet Explorer cannot display the page" error or a certificate warning, Messenger will not work via your proxy server, it's need to reconfigure client or server (or both).
@@ -107,20 +108,7 @@ The methodic said here is enough for Messenger versions that do not utilize SSL 
 #### Pocket MSN and mobile Windows Live Messenger
 Pocket MSN Messenger (shipping with Microsoft Windows Mobile 5.0) and mobile version of Windows Live Messenger 10.6 are using a different network APIs, which is not currently supported by Escargot. However it is HTTPS based and WebOne is making a redirect of the traffic to Escargot servers, the project does not support API requests from these client applications at this moment.
 
-## How to connect to OMessenger
-This section to be written.
+## How to connect to OMessenger or CrossTalk
+To allow connecting MSN Messenger clients to OMessenger or CrossTalk server, remove or clear `escargot.conf` file in WebOne installation directory or `/etc/webone.conf.d/`. Then reconfigure using latest manuals for the service.
 
-To allow connecting MSN Messenger clients to OMessenger server, remove or clear `escargot.conf` file in WebOne installation directory or `/etc/webone.conf.d/`. Then reconfigure using latest manuals for OMessenger.
-
-
-
-
-
-
-
-
-
-
-
-
-
+CrossTalk project is also providing a WebOne configuration file [`crosstalk.conf`](http://storage.ugnet.gay/crosstalk-dist/client/all/patching/webone/crosstalk.conf), which is a replacement for `escargot.conf` in case of using CrossTalk.
