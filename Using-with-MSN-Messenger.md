@@ -15,42 +15,47 @@ To use Windows Live Messenger application for chat with other people using Escar
 
 At moment of write of this article, only a valid e-mail address is required to [create](https://escargot.chat/register/) a Escargot account. After register you'll get an equivalent of ".NET Passport" in `user@escargot.chat` username format.
 
+### Supported clients
+|Version          |Status|Protocol|Minimum OS|
+|-----------------|------|--------|----------|
+|MSN Messenger 1.0|🟢¹    |TCP only²|Windows 95|
+|MSN Messenger 2.0|🟢     |TCP only²|Windows 95|
+|MSN Messenger 3.0|🟢     |TCP only²|Windows 95 (ME)|
+|MSN Messenger 3.5|✔️     |TCP,HTTP|Windows 95|
+|MSN Messenger 3.6|✔️     |TCP,HTTP|Windows 95|
+|MSN Messenger 4.x|✔️     |TCP,HTTP|Windows 95|
+|MSN Messenger 4.7|✔️     |TCP,HTTPS³|Windows 95|
+|Windows Messenger 4.0|✔️     |TCP,HTTP|Windows 95 (XP RTM)|
+|Windows Messenger 4.6|✔️     |TCP,HTTP|Windows 95 (XP SP1)|
+|Windows Messenger 4.7|✔️     |TCP,HTTPS³|Windows XP (XP SP2)|
+|Windows Messenger 5.x|✔️     |TCP,HTTPS³|Windows XP|
+|MSN Messenger 5.x|✔️     |TCP,HTTPS³|Windows 95|
+|MSN Messenger 6.x|✔️     |TCP,HTTPS³|Windows 98|
+|MSN Messenger 7.x|✔️     |TCP,HTTPS³|Windows 98⁴|
+|MSN Messenger 7.5|✔️     |TCP,HTTPS³|Windows XP⁴|
+|Windows Live Messenger 8.1|✔️     |TCP,HTTPS³|Windows XP|
+|Windows Live Messenger 8.5/2008|✔️     |TCP,HTTPS³|Windows XP SP2 or Windows Vista|
+|Windows Live Messenger 2009|✔️⁵     |TCP,HTTPS³|Windows XP SP3 or Windows Vista|
+|Windows Live Messenger 2011|❌     |TCP,HTTPS|Windows Vista SP2 or Windows 7|
+|Windows Live Messenger 2012|❌     |TCP,HTTPS|Windows 7|
+|Messaging|❌     |?|Windows 8|
+|Microsoft Skype 8.x|❌     |?|Windows 7 SP1|
+
+🟢 - Supported by Escargot, but does not work via WebOne.\
+✔️ - Supported by both Escargot and WebOne.\
+❌ - Not supported by services.\
+\
+¹ - For compatibility purposes, `@hotmail.com` in usernames is equivalent to `@escargot.chat`.\
+² - Early versions of MSN Messenger have no support for HTTP gateways, so they won't work via WebOne. Use [connection guide](https://escargot.chat/connect/guides/) to configure them to use Escargot via direct connection.\
+³ - These versions require configuring WebOne as proxy server in Internet Properties control panel of Windows. Also they requires [[WebOne CA Root Certificate|Installing the Root Certificate]] in Windows and correct work of HTTPS protocol in MS IE browser via the proxy.\
+⁴ - Have limited support for offline messages. MSN Messenger 7.5 can be started on Windows 2000 by copying the application folder from an installed copy.\
+⁵ - Apps from Windows Live Essentials 2009, such as Photo Gallery, will also successfully log on using Escargot credentials. But none of Internet features, except nice avatar icon at the toolbar, will work. At this moment Escargot does not providing support for photo or video sharing.
+
+
+##### Escargot Patcher and patched builds notes
 Escargot project supports both original Windows Live Messenger client application and own patched editions. Patched versions are working even without proxy server(s) or any reconfiguration out of box. Original Microsoft versions are requiring some tricks to connect: Messenger up to version 4.6 are requiring a registry edit (or a proxy), and unpatched versions 4.7 and up will work only via proxy.
 
-### Supported clients
-|Version|Status|Minimum OS|
-|-------|------|----------|
-|MSN Messenger 1.0|🟢 Supported by Escargot, but doesn't support HTTP proxies.⁵ ¹ For compatibility, `@hotmail.com` is equivalent to `@escargot.chat`.|Windows 95|
-|MSN Messenger 2.x|🟢 Supported by Escargot, but doesn't support HTTP proxies.⁵ ¹|Windows 95|
-|MSN Messenger 3.0|🟢 Supported by Escargot, but doesn't support HTTP proxies.⁵ ¹|Windows 95|
-|MSN Messenger 3.5|✔️ Supported¹|Windows 95|
-|MSN Messenger 3.6|✔️ Supported¹|Windows 95|
-|MSN Messenger 4.x|✔️ Supported¹|Windows 95|
-|MSN Messenger 4.7|✔️ Supported|Windows 95|
-|Windows Messenger 4.x|✔️ Supported¹|Windows XP|
-|Windows Messenger 4.7|✔️ Supported|Windows XP|
-|Windows Messenger 5.x|✔️ Supported|Windows XP|
-|MSN Messenger 5.x|✔️ Supported|Windows 95|
-|MSN Messenger 6.x|✔️ Supported|Windows 98|
-|MSN Messenger 7.x|✔️ Supported. MSN 7 supports receiving offline messages (OIMs), but can't send them to others. |Windows 98|
-|MSN Messenger 7.5|✔️ Supported|Windows XP³|
-|Windows Live Messenger 8.1|✔️ Supported|Windows XP|
-|Windows Live Messenger 8.5/2008|✔️ Supported|Windows XP SP2 or Windows Vista|
-|Windows Live Messenger 2009|✔️ Supported.⁴ Recommended version. 👍 |Windows XP SP3 or Windows Vista|
-|Windows Live Messenger 2011|❌  Not yet|Windows Vista SP2 or Windows 7|
-|Windows Live Messenger 2012|❌ Not yet|Windows 7|
-|Messaging|❌ Not yet|Windows 8|
-|Microsoft Skype|❌ Not yet|Windows|
-
-1. These versions does not use SSL to log-in. They are working even without WebOne CA Root Certificate been installed. Also you can specify an separate "Legacy Password" in Escargot profile to log-in via these unprotected versions (it does not providing access to Escargot Profile via Web).
-
-2. Messenger versions 4.7 and up requires to be configured to use WebOne Proxy via Windows Internet Properties control panel (MSIE options). Just setting HTTP proxy in Messenger options is not enough due to some bug of the application.
-
-3. MSN Messenger 7.5 can be run under Windows 2000 SP4 by copying `C:\Program Files\MSN Messenger\` directory from an machine where it's installed.
-
-4. Apps from Windows Live Essentials 2009, such as Photo Gallery, will also successfully log on using Escargot credentials. But none of Internet features, except nice avatar icon at the toolbar, will work. At this moment Escargot does not providing support for photo or video sharing.
-
-5. To connect MSN Messenger 1.0-3.0 to Escargot, it's need to edit Windows registry using [Escargot recommendations](https://escargot.chat/connect/guides/) or edit `C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS` file. Also it is need to have a direct Internet connection. They don't support proxies.
+Patched builds are requiring at least Windows XP SP2 to launch, and at least Windows 7 SP1 to connect. WebOne can solve connection problems on XP/Vista.
 
 ##### Troubleshooting log-in failure with 80072f0d error
 If you see this message (it can appear only on Messenger 4.7 and up), it means that SSL connection to log-in server cannot be established. First, try to [install the Root Certificate](https://github.com/atauenis/webone/wiki/Installing-the-Root-Certificate). If this doesn't helps, see full article about the [HTTPS and SSL](https://github.com/atauenis/webone/wiki/HTTPS-and-SSL). The main thing is that Microsoft Internet Explorer must correctly open `https://escargot.chat` link via HTTPS. Then Messenger probably should work too. If you're seeing "Internet Explorer cannot display the page" error or a certificate warning, Messenger will not work via your proxy server, it's need to reconfigure client or server (or both).
