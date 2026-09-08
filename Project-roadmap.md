@@ -10,6 +10,15 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * Add support for de-SSL-ize traffic via CONNECT (for example, to enable access to IRCS servers by IRC-only clients).
 * Add support for SSL traffic redirecting through CONNECT with proper certificate spoof.
 
+## TODO v0.19.0:
+* Add track of status of busy sockets.
+* Add code page selection via config, not via system settings.
+* Add some kind of user management.
+* Upgrade SDK to .NET 10.0.
+* May be some other.
+
+The content below is outdated. 👇
+
 ## TODO - vNext:
 * ⏳ Add ImageMagick inside WebOne. ([Magick.NET](https://github.com/dlemstra/Magick.NET)?)
 * ⏳ Add setting code page locales by webone.conf or even by User-Agent string.
