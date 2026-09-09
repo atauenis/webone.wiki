@@ -1,6 +1,6 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.18.2._
+_The article contains information related to WebOne version 0.18.3._
 
 # Common
 ## Location
@@ -27,43 +27,52 @@ The file is case sensitive, so be aware on all parameter names and values.
 
 If any parameter is not written in real configuration file or if the file cannot be loaded, default values are used. All lists are empty by default.
 
-Default pre-installed configuration file is containing optimal settings for most of users. Note that some options in it is not strictly default (that's if they would't typed in configuration file at all).
+Default pre-installed configuration file is containing optimal settings for most of users. Note that some options in it is not strictly default (that's if they wouldn't typed in configuration file at all).
 
 # Proxy server configuration
 
 ## [Server] options
 The section configures common proxy server settings.
 
+### Local server options
 * **Port** - TCP port where the server should be run. Default: **80**. Port can be overriden by starting server as `webone PORT` or `webone PORT CONFIGFILE`.
-* **OutputEncoding** - encoding (code page) of output content. WebOne can convert text-based content from source encoding to any set in this parameter. This may allow browsing non-English sites on MS-DOS/Unix machines or via non-Unicode-aware browser. Here you may set any code page number, `Windows` (to auto-detect `ANSI` code page for server's locale), `DOS` (to auto-detect `OEM` code page), `EBCDIC` (to auto-detect `IBM` code page) or `Mac` (to auto-detect `Apple` code page for server's locale). Or to do not touch the code page set it to `AsIs`. Default: **AsIs**.
-  - ℹ️ [FAQ](https://github.com/atauenis/webone/wiki/Troubleshooting-language-support) about content encodings.
 * **Authenticate** - HTTP Proxy authentication credentials. See [below](https://github.com/atauenis/webone/wiki/Configuration-file/#authenticate-options) for details. Default: **empty** (no authentication).
-* **HideClientErrors** - hide any client's errors in WebOne log. If browser rejects packages from proxy (if user has clicked "Stop" button, closed the tab, the browser doesn't like format of the file, etc) WebOne begins to be sad. Because empty tears are not need to be logged, they may be ignored by this parameter. Default: **no** (errors will be shown).
-* **SearchInArchive** - allow searching of archived copies of unavailable content via Internet Archive [[Wayback Machine]]. Default: **no**.
-* **HideArchiveRedirect** - return archived pages just as they are still live. Default: **no**.
-* **ArchiveUrlSuffix** - may be `fw_` to hide archive.org toolbar, `id_` to keep original links or empty to return default archive.org pages. Default: **empty** (no suffix).
-* **ShortenArchiveErrors** - because very old browser can't correctly display Archive.org error pages, WebOne can show internal error pages that are friendly to retro browsers. They can be enabled by this parameter. Default: **no**.
-* **ArchiveDateLimit** - upper date limit for Archive.org page snapshots (YYYYMMDD). Default: **0** (no limit/current date).
+* **DefaultHostName** - proxy host's name. It may be either `%HostName%` placeholder (will be set to system host name), a DNS name of the server, a real server IP, or a Microsoft Network computer name. This is used in client autoconfig scripts (PAC/WPAD) and for local mode. If the option is not set over default value, WebOne will use server's IP for autoconfig script and system host name for other things. Default: **`%HostName%`**.
+* **UseMsHttpApi** - enable legacy traffic processing code. Useful to solve problems with communicating with the proxy if any (but this option will also disable SSL&FTP support) Default: **no**.
+
+### Remote connections options
 * **SecurityProtocols** - enables or disables particular security protocols for retrieving content. Set one or few types from [SecurityProtocolType Enum](https://docs.microsoft.com/en-us/dotnet/api/system.net.securityprotocoltype?view=net-6.0). Sometimes can be used as workaround for TLS errors if WebOne can communicate with client, but can't with Internet. Default: **SystemDefault** or `Tls, Tls11, Tls12, Tls13`, depending on OS version and SChannel/OpenSSL settings.
   - ℹ️ For client-to-proxy SSL/TLS connection options, see [SecureProxy](#secureproxy-section) section.
 * **ValidateCertificates** - enable or disable TLS certificate validation. May be useful if the server have incorrect date and time or if you need to browse websites with incorrect certificates. Default: **enable**.
 * **RemoteHttpVersion** - set version of HTTP(S) protocol, used to communicate with web servers. Format of the option is `xY.Z` where `Y.Z` is HTTP version, and `x` is version policy. The policy can be `=` (use only the specified version), `<` (use the version or earlier) or `>` (use the version or newer). Also `auto` value can be used, which meaning use of HTTP/1.x and prefer HTTP/2 on systems with HTTP/2 support (so no Win7/8 support here). Set to `<3.0` or `=3.0` to enable experimental HTTP/3 QUIC support. Default: **auto**.
 * **MultipleHttp2Connections** - make HTTP/2 communication faster by enabling multiple TCP/IP connections to HTTP servers. This violates the protocol, can overload some networks, but speeds up the communication. Default: **disable**.
 * **AllowHttpCompression** - allow or disallow compression of HTTP(S) traffic with remote servers. This is a regular part of HTTP protocol in modern days, but sometimes may cause errors. For troubleshooting, you may disallow the HTTP compression. Default: **yes**.
-* **DefaultHostName** - proxy host's name. It may be either `%HostName%` placeholder (will be set to system host name), a DNS name of the server, a real server IP, or a Microsoft Network computer name. This is used in client autoconfig scripts (PAC/WPAD) and for local mode. If the option is not set over default value, WebOne will use server's IP for autoconfig script and system host name for other things. Default: **`%HostName%`**.
 * **UserAgent** - user-agent string which servers will see on attempts to get something via this proxy. Default: **`%Original% WebOne/%WOVer%`**.
+* **UpperProxy** - another upper proxy server (if any) or `no` to don't use any upper proxies. If value is not set, system-wide proxy settings will be used. Default: **use system proxy settings**.
+  - ℹ️ Setting `UpperProxy=no` may be useful to prevent connection loop in case of running WebOne as local proxy for MSIE 11 (or Chrome, Edge, etc on Windows) and specifying `localhost:8080` proxy in Internet Properties control panel.
+* **ConnectionTimeout** - specify timeout for connections to remote servers. Default: **100** sec.
+
+### Internet Archive options
+* **SearchInArchive** - allow searching of archived copies of unavailable content via Internet Archive [[Wayback Machine]]. Default: **no**.
+* **HideArchiveRedirect** - return archived pages just as they are still live. Default: **no**.
+* **ArchiveUrlSuffix** - may be `fw_` to hide archive.org toolbar, `id_` to keep original links or empty to return default archive.org pages. Default: **empty** (no suffix).
+* **ShortenArchiveErrors** - because very old browser can't correctly display Archive.org error pages, WebOne can show internal error pages that are friendly to retro browsers. They can be enabled by this parameter. Default: **no**.
+* **ArchiveDateLimit** - upper date limit for Archive.org page snapshots (YYYYMMDD). Default: **0** (no limit/current date).
+
+### Traffic editing options
+* **OutputEncoding** - encoding (code page) of output content. WebOne can convert text-based content from source encoding to any set in this parameter. This may allow browsing non-English sites on MS-DOS/Unix machines or via non-Unicode-aware browser. Here you may set any code page number, `Windows` (to auto-detect `ANSI` code page for server's locale), `DOS` (to auto-detect `OEM` code page), `EBCDIC` (to auto-detect `IBM` code page) or `Mac` (to auto-detect `Apple` code page for server's locale). Or to do not touch the code page set it to `AsIs`. Default: **AsIs**.
+  - ℹ️ [FAQ](https://github.com/atauenis/webone/wiki/Troubleshooting-language-support) about content encodings.
+
+### Program options
 * **TemporaryDirectory** - folder where WebOne should store temporary files (e.g. used by format converters, etc). It may be set to default system temporary directory by using `%TEMP%` or `$TEMP` mask. Default: **current directory**.
 * **LogFile** - path to file which should contain log of operations through the proxy. Default: **no log file**. LogFile can be overriden by starting server as `webone --log LOGFILENAME` or `webone --log no`.
 * **AppendLogFile** - similar to LogFile, but the log file will be appended rather than erased on start time. Default: **no log file**.
+* **HideClientErrors** - hide any client's errors in WebOne log. If browser rejects packages from proxy (if user has clicked "Stop" button, closed the tab, the browser doesn't like format of the file, etc) WebOne begins to be sad. Because empty tears are not need to be logged, they may be ignored by this parameter. Default: **no** (errors will be shown).
 * **ContentDirectory** - path to directory where all internal pages (error, status, ROVP) are stored, as well as CSS/JS/GIF/PNG content. Default: **`/html`**.
 * **DisplayStatusPage** - configures content of proxy server status page (http://localhost:port/). It can be a `short` status page, `full` (with some debug information), or the page should `no` have content (to disable the status page). Also you may specify any other HTML file from Content Directory. Default: **full**.
-* **UpperProxy** - another upper proxy server (if any) or `no` to don't use any upper proxies. If value is not set, system-wide proxy settings will be used. Default: **use system proxy settings**.
-  - ℹ️ Setting `UpperProxy=no` may be useful to prevent connection loop in case of running WebOne as local proxy for MSIE 11 (or Chrome, Edge, etc on Windows) and specifying `localhost:8080` proxy in Internet Properties control panel.
-* **PageStyleHtml** - style of internal pages (HTML 3.2, not CSS). This allows set custom colors for internal pages (text/bgcolor/link/vlink/alink="#RRGGBB") even in browsers without CSS support. Default: **empty**.
+* **PageStyleHtml** - style of internal pages (HTML 3.2, not CSS). This allows set custom colors for internal pages (text/bgcolor/link/vlink/alink="#RRGGBB") even in browsers without CSS support. Default: **empty**. See [[note|Configuration file#removed-sections]].
 * **EnableWebFtp** - enable built-in [FTP client](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers). Default: **enable**.
-* **UseMsHttpApi** - enable legacy traffic processing code. Useful to solve problems with communicating with the proxy if any (but this option will also disable SSL&FTP support) Default: **no**.
 * **EnableManualConverting** - enable or disable the http://proxy:port/!convert/ utility page. This option does not affects work of converters run from Edit Sets. Consider disable it for security purposes. Default: **enable**.
-* **ConnectionTimeout** - specify timeout for connections to remote servers. Default: **100** sec.
 
 ## [HostNames] list
 List of alternate server host names. If WebOne is running on a public VPS or via NAT with port forwarding, enter here all its public names, like `mydomain.com`, `140.82.121.4`, `vps-140821214.panel.hosting.net.za`. By default, this list contains only `DefaultHostName`, all local IPs, `127.0.0.1`, `[::1]` and `localhost`.
@@ -81,6 +90,8 @@ Some antique browsers does not support HTTP 1.1 replies, and thus incorrectly in
 
 ## [PageStyleCss] section
 This section defines style sheet for all internal pages. This is similar to `PageStyleHtml` option, but intended for browsers with CSS support. These styles are not applied to Internet pages, and only used on WebOne internal error, status and information pages. By default it is empty (no CSS styles at all), but webone.conf contains some light style.
+
+See [[note|Configuration file#removed-sections]].
 
 # HTTP traffic processing configuration
 
@@ -202,22 +213,27 @@ According to [RFC9110, §9.3.6](https://httpwg.org/specs/rfc9110.html#rfc.sectio
 ## [SecureProxy] section
 This section configures work of HTTPS/SSL Proxy Server.
 
-* **SslEnable** - enable HTTPS proxy. Default: **yes**.
+### Root Certificate options
 * **SslCertificate** - path to CA certificate file. Default: **`ssl.crt`**.
 * **SslPrivateKey** - path to CA certificate private key file. Default: **`ssl.key`**.
 * **SslRootValidAfter** - begin of life period of CA Certificate. Default: **1970-01-01 00:00:00+0**.
 * **SslRootValidBefore** - end of life period of CA Certificate. Default: **2070-12-31 23:59:00+0**.
-* **SslHashAlgorithm** - signature algorithm for CA certificate (MD5, SHA1 are ok for old browsers; SHA256, SHA384, SHA512 for modern). Default: **`SHA1`**. Your server OS must support specified algorithm. Some systems supporting only SHA2-based only.
 * **SslRootSubject** - subject string of CA certificate. Default: **`CN=WebOne Certificate Authority %number%,OU=This is not really secure connection,O=MITM Proxy,C=SU`**.
+
+All CA Certificate options from the section are used only when generating new `.crt` and `.key` files. It's not possible to alter/update existing CA certificate without its delete and then re-creation. [How to rebuild them](https://github.com/atauenis/webone/wiki/Command-line-arguments#rebuild-root-certificate).
+
+### Site certificates options
 * **SslCertVaildBeforeNow** - begin of life period of sites certificates (relative to today). Default: **-7 days**.
 * **SslCertVaildAfterNow** - end of life period of sites certificates (relative to today): **+7 days**.
 * **SslSiteCerts** - path to site certificate files (if use external generator). Default: **blank, unused**.
 * **SslSiteCertGenerator** - external utility which will generate site certificates and private keys. Default: **blank, unused**.
+
+### HTTPS & SSL proxy options
+* **SslEnable** - enable HTTPS proxy. Default: **yes**.
+* **SslHashAlgorithm** - signature algorithm for CA certificate (MD5, SHA1 are ok for old browsers; SHA256, SHA384, SHA512 for modern). Default: **`SHA1`**. Your server OS must support specified algorithm. Some systems supporting only SHA2-based only.
 * **SslProtocols** - versions of SSL/TLS protocols used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.security.authentication.sslprotocols?view=net-6.0)). Default: **`0` (let OS choice)**.
 * **SslCipherSuites** - full list of SSL/TLS cipher suites used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.tlsciphersuite?view=net-6.0)). Available [only](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.ciphersuitespolicy.-ctor?view=net-6.0#exceptions) if you're using Linux systems with OpenSSL 1.1.1 or higher or macOS, and rely on OpenSSL library compile-time configuration. Default: **empty (use OpenSSL run-time configuration)**. On Windows, the proxy is using system configuration only.
 * **AllowNonHttpsCONNECT** - allow use HTTPS proxy tunnel (`CONNECT` method) with non-HTTPS protocols. Default: **yes**.
-
-All CA Certificate options from the section are used only when generating new `.crt` and `.key` files. It's not possible to alter/update existing CA certificate without its delete and then re-creation. [How to rebuild them](https://github.com/atauenis/webone/wiki/Command-line-arguments#rebuild-root-certificate).
 
 > [!TIP]
 > If you want to use HTTPS on clients with incorrect date and time, set `SslRootValidAfter` to the earlier than client's system date, and ensure that `SslCertVaildBeforeNow` is enough (say, 10000 days or more). Note that some Web browsers are not Y2K38 compliant.
@@ -292,6 +308,9 @@ This section also is used for content from `ContentDirectory` (so, if you want t
 
 # Removed sections
 All of them were used in early versions of WebOne. Since v0.10.0 they became obsolete (but support was kept for compatibility purposes), and in v0.11+ their support was removed. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
+
+> [!IMPORTANT]
+> WebOne 0.18.3 is last version to have partial support for `PageStyleHtml` and `PageStyleCss`. These options are overridden by HTML files in content directory, and really not used by WebOne. The next version, 0.19, will not support these options. To apply own style in both v0.18.x and v0.19.x, edit HTML and CSS files in `/etc/webone.conf.d/html/`.
 
 ### [FixableURL:] sections
 :x: **Support removed.** To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections ~are~ was included in default webone.conf file.
@@ -373,7 +392,7 @@ You may use environment variables as part of path.
 ***
 
 # Change log:
-* [0.18.2](https://github.com/atauenis/webone/compare/v0.18.2...v0.18.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.1](https://github.com/atauenis/webone/compare/v0.18.1...v0.18.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.0](https://github.com/atauenis/webone/compare/v0.18.0...v0.17.6#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
+* [0.18.3](https://github.com/atauenis/webone/compare/v0.18.3...v0.18.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.2](https://github.com/atauenis/webone/compare/v0.18.2...v0.18.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.1](https://github.com/atauenis/webone/compare/v0.18.1...v0.18.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.0](https://github.com/atauenis/webone/compare/v0.18.0...v0.17.6#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.17.6](https://github.com/atauenis/webone/compare/v0.17.6...v0.17.5#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.5](https://github.com/atauenis/webone/compare/v0.17.5...v0.17.4#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.4](https://github.com/atauenis/webone/compare/v0.17.4...v0.17.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.3](https://github.com/atauenis/webone/compare/v0.17.3...v0.17.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.2](https://github.com/atauenis/webone/compare/v0.17.2...v0.17.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.1](https://github.com/atauenis/webone/compare/v0.17.1...v0.17.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.0](https://github.com/atauenis/webone/compare/v0.17.0...v0.16.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.16.3](https://github.com/atauenis/webone/compare/v0.16.3...v0.16.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.2](https://github.com/atauenis/webone/compare/v0.16.2...v0.16.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.1](https://github.com/atauenis/webone/compare/v0.16.1...v0.16.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.0](https://github.com/atauenis/webone/compare/v0.16.0...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.15.3](https://github.com/atauenis/webone/compare/v0.15.2...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.2](https://github.com/atauenis/webone/compare/v0.15.1...v0.15.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.15.1](https://github.com/atauenis/webone/compare/v0.15.0...v0.15.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
