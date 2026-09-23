@@ -1,6 +1,6 @@
 Ideas and plans for future versions.
 
-Implementation status shown here may be outdated. See Git [commit log](https://github.com/atauenis/webone/commits/dev) in **dev** branch since last **master** tag (stable release) for actual information.
+Implementation status shown here may be outdated. See Git [commit log](https://github.com/atauenis/webone/compare/master...dev) in **dev** branch since last **master** tag (stable release) for actual information.
 
 The list is initially made by main project contributor (@atauenis) as a "To Do" list and note storage. However the project accepts interesting ideas through [GitHub Discussions](https://github.com/atauenis/webone/discussions), and even any code support (via [pull requests](https://github.com/atauenis/webone/pulls) or [patch discussions](https://github.com/atauenis/webone/discussions/categories/website-patches)). If you want to help development, it is great. :+1:
 
@@ -11,9 +11,9 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * Add support for SSL traffic redirecting through CONNECT with proper certificate spoof.
 
 ## TODO v0.19.0:
-* Add track of status of busy sockets.
-* Add code page selection via config, not via system settings.
-* Add some kind of user management.
+* ✔️ Add track of status of busy sockets.
+* ✔️ Add code page selection via config, not via system settings.
+* ✔️ Add some kind of access control lists.
 * Upgrade SDK to .NET 10.0.
 * May be some other.
 
@@ -21,8 +21,6 @@ The content below is outdated. 👇
 
 ## TODO - vNext:
 * ⏳ Add ImageMagick inside WebOne. ([Magick.NET](https://github.com/dlemstra/Magick.NET)?)
-* ⏳ Add setting code page locales by webone.conf or even by User-Agent string.
-* ⏳ Add Access Control Lists for user accounts.
 * ⏳ Think about flexbox support for some Mozillas. Even Firefox 2 have support for `display: -moz-flex` which is a bit similar to modern flexbox (but have some differences). Gecko 1.7 also have some `-moz-box-flex` CSS options.❓
 * ⏳ Update ROVP to add a video meta data display, and improve look.
 * ⏳ Continue enabling ability to apply skins to ROVP.
