@@ -14,8 +14,9 @@ The list is initially made by main project contributor (@atauenis) as a "To Do" 
 * ✔️ Add track of status of busy sockets.
 * ✔️ Add code page selection via config, not via system settings.
 * ✔️ Add some kind of access control lists.
-* Upgrade SDK to .NET 10.0.
+* Upgrade SDK to .NET 10.0. - Current 8.0 will EOL at November 10, 2026.
 * May be some other.
+* Probably enlarge system requirements to Windows 10, Ubuntu 26.xx and up. DotNet 10 is win2012+. Last Yt-dlp is Win10+ 1607 (win2016+).
 
 The content below is outdated. 👇
 
