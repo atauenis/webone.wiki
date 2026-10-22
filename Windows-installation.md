@@ -6,7 +6,7 @@ Official builds of WebOne for Microsoft Windows are available for download in [r
 See also: [[Linux installation]] | [[MacOS X installation]].
 
 ## Prerequisites
-WebOne Proxy Server requires an supported version of Windows (32-bit or 64-bit or ARM64) and .NET Runtime 8.0.
+WebOne Proxy Server requires an supported version of Windows (32-bit or 64-bit or ARM64) and .NET Runtime 10.0.
 
 The server host operating system can be:
 * Windows 11, Windows 10 1903, Server 2019 or newer. (_recommended_)
@@ -16,12 +16,12 @@ The server host operating system can be:
 
 _Note: Windows 8/8.1 or Server 2012/2012R2 is a minimum to start WebOne. But to made it correctly working, many standard support period updates are required on them. Windows Server 2012R2 Extended Support Updates are recommended for security purposes, but are not required._
 
-Even if the OS version is supported, **[Microsoft .NET Runtime 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)** must be installed. It must be a regular or Desktop version of Runtime, not for ASP.NET Core. The Runtime isn't required for `x86.full.self-contained` build.
+Even if the OS version is supported, **[Microsoft .NET Runtime 10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)** must be installed. It must be a regular or Desktop version of Runtime, not for ASP.NET Core. The Runtime isn't required for `x86.full.self-contained` build.
 
-At time of writing of this article, the latest version of Runtime is 8.0.27:
-* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.27-windows-x86-installer.
-* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.27-windows-x64-installer.
-* For **ARM64** versions of WebOne, the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-8.0.27-windows-arm64-installer.
+At time of writing of this article, the latest version of Runtime is 10.0.13:
+* For **32-bit** (x86) versions of WebOne, the Runtime should be 32-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-10.0.13-windows-x86-installer.
+* For **64-bit** (x64) versions of WebOne, the Runtime should be 64-bit: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-10.0.13-windows-x64-installer.
+* For **ARM64** versions of WebOne, the Runtime should have ARM64 architecture: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-10.0.13-windows-arm64-installer.
 
 Windows 7 (even with SP1 and ESU) have known problems on running .NET 8.0 applications, but sometimes may be suitable too. If you're using Windows 7, consider upgrade it to at least Windows 8.1 or newer version.
 
@@ -86,7 +86,7 @@ Note: adding HTTP URL ACL rule is necessary only if using WebOne with `UseMsHttp
 ## Building from sources
 Source code of WebOne is available in Release Archive. Also you may clone git repository to get latest code. `Master` branch is containing latest released version, and `dev` is the vanguard of development.
 
-To build WebOne from source code, it's need to have Microsoft .NET SDK v8.0 or Microsoft Visual Studio installed. With such environment, just run included `build.bat` file. It will produce release builds. To made debug builds, use `dotnet publish -c Debug` command or Visual Studio GUI.
+To build WebOne from source code, it's need to have Microsoft .NET SDK v10.0 or Microsoft Visual Studio installed. With such environment, just run included `build.bat` file. It will produce release builds. To made debug builds, use `dotnet publish -c Debug` command or Visual Studio GUI.
 
 "Full" builds are building manually by adding necessary files to zips (see `Win32-full` directory).
 
@@ -106,13 +106,21 @@ ffmpeg -version 1> ffhelp.txt
 ffmpeg -help >> ffhelp.txt
 ```
 
-## WebOne Legacy (0.9.3 and earlier)
-Older versions of WebOne (0.1.0 - 0.9.3) used Microsoft .NET Framework 4 instead of modern .NET Runtime. They worked on Windows XP SP3 (POSReady) and Windows Server 2003 SP2 as well as on Windows Vista.
+### Building for Windows 7
+You may change `TargetFramework` in the `WebOne.csproj` file to `net6.0`, and compile WebOne for Windows 7 using `build.bat`. Note that such builds are not officially supported, but are working. You must have all updates for Windows 7 (Server 2008 R2) been installed, including ESU ones.
 
-These versions of proxy are not usable now because Windows NT 5.x SChannel stack does not support ciphers which are using by modern HTTPS servers. Also these versions don't ran correctly in Linux and macOS systems due to bugs in Mono Runtime. So I've deiced to migrate the project from .NET Framework 4 to .NET Core on release 0.10, and all previous releases now aren't supported.
+### Building for armv6
+You may change `TargetFramework` in the `WebOne.csproj` file to `net8.0`, and compile WebOne for ARMv6 Linux using WSL with Docker.
 
-## WebOne 0.10.x, 0.11.x
-These versions were running on .NET Core 3.1 Runtime instead of 6.0. Now they are not supported too, and v0.12+ have no disadvantages compared to v0.11.
+## WebOne Legacy
+Older versions of WebOne are built via other Microsoft .NET versions, so they require separate Runtime versions to run:
+|WebOne         |.NET|
+|---------------|----|
+|0.1.0 - 0.9.3  |Framework 4.0|
+|0.10.0 - 0.11.3|.NET Core 3.1|
+|0.12.0 - 0.17.6|.NET 6|
+|0.18.0 - 0.18.3|.NET 8|
+|_latest_|.NET 10|
 
-## WebOne 0.12.0-0.17.6
-These versions were running on .NET 6.0 Runtime instead of 8.0. Now they are not supported too. WebOne 0.17.6 is latest version for Windows 7 and Windows Server 2008 R2, as well as Debian 9, Ubuntu 16.04/18.04, Fedora 33.
+* WebOne 0.9.3 worked on Windows XP SP3 (POSReady) and Windows Server 2003 SP2, as well as on Windows Vista (and via Mono on 32-bit Linux). But NT5's SChannel.dll have no enough TLS support, making these systems unsuitable for WebOne, so I have decided to migrate the project to .NET Core on release 0.10.0.
+* WebOne 0.17.6 is last version to support Windows 7 (SP1+ESU), Windows Server 2008 R2, as well as Debian 9, Ubuntu 16.04/18.04, Fedora 33.
