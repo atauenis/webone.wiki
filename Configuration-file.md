@@ -1,8 +1,8 @@
 Settings of the program are stored in configuration file(s). This article explains how to configure WebOne.
 
-_The article contains information related to WebOne version 0.18.3._
+_The article contains information related to WebOne version 0.19.0._
 
-# Common
+# Introduction
 ## Location
 * Windows and macOS: by default it is `webone.conf` in program installation directory, and all `*.conf` files in it.
 * Linux: by default it is `/etc/webone.conf` and all `*.conf` files in `/etc/webone.conf.d` directory.
@@ -19,7 +19,7 @@ The configuration file format is similar to well-known INI format. It is splitte
 
 Sections are starting with their names (titles), enclosed in square brackets. E.g. `[Server]` or `[Edit:jquery.min.js]`. The configuration may have multiple sections with same name. Last written section have higher priority.
 
-Parameters are looking as `parameter=value`. The values of parameters (or options) can be a text, numbers or Boolean values. Boolean (binary) parameters can be set to 1/0, y/n, yes/no, on/off, enable/disable or true/false.
+Parameters are looking as `parameter=value`. The values of parameters (or options) can be a text, numbers or Boolean values. Boolean (binary) parameters can be set to 1/0, y/n, yes/no, on/off, enable/disable or true/false. Some parameters are accepting multiple values in quotes: `parameter="value1","value2"`.
 
 Lines starting with semicolon (`;`) are ignored, so may be used to store comments.
 
@@ -36,14 +36,12 @@ The section configures common proxy server settings.
 
 ### Local server options
 * **Port** - TCP port where the server should be run. Default: **80**. Port can be overriden by starting server as `webone PORT` or `webone PORT CONFIGFILE`.
+* **IP** - limit running this proxy only to particular network interface with fixed IP address. Default: **`0.0.0.0`** , meaning all IPs.
 * **Authenticate** - HTTP Proxy authentication credentials. See [below](https://github.com/atauenis/webone/wiki/Configuration-file/#authenticate-options) for details. Default: **empty** (no authentication).
-* **DefaultHostName** - proxy host's name. It may be either `%HostName%` placeholder (will be set to system host name), a DNS name of the server, a real server IP, or a Microsoft Network computer name. This is used in client autoconfig scripts (PAC/WPAD) and for local mode. If the option is not set over default value, WebOne will use server's IP for autoconfig script and system host name for other things. Default: **`%HostName%`**.
+* **DefaultHostName** - proxy host's name. It may be either `%HostName%` placeholder (will be set to system host name), a DNS name of the server, a real server IP, or a Microsoft Network computer name. This is used in client autoconfig scripts (PAC/WPAD) and for local mode. If the option is not set over default value, WebOne will use server's IP for autoconfig script and system host name for other things. See also [full host names list](https://github.com/atauenis/webone/wiki/Configuration-file/#hostnames-list). Default: **`%HostName%`**.
 * **UseMsHttpApi** - enable legacy traffic processing code. Useful to solve problems with communicating with the proxy if any (but this option will also disable SSL&FTP support) Default: **no**.
 
 ### Remote connections options
-* **SecurityProtocols** - enables or disables particular security protocols for retrieving content. Set one or few types from [SecurityProtocolType Enum](https://docs.microsoft.com/en-us/dotnet/api/system.net.securityprotocoltype?view=net-6.0). Sometimes can be used as workaround for TLS errors if WebOne can communicate with client, but can't with Internet. Default: **SystemDefault** or `Tls, Tls11, Tls12, Tls13`, depending on OS version and SChannel/OpenSSL settings.
-  - ℹ️ For client-to-proxy SSL/TLS connection options, see [SecureProxy](#secureproxy-section) section.
-* **ValidateCertificates** - enable or disable TLS certificate validation. May be useful if the server have incorrect date and time or if you need to browse websites with incorrect certificates. Default: **enable**.
 * **RemoteHttpVersion** - set version of HTTP(S) protocol, used to communicate with web servers. Format of the option is `xY.Z` where `Y.Z` is HTTP version, and `x` is version policy. The policy can be `=` (use only the specified version), `<` (use the version or earlier) or `>` (use the version or newer). Also `auto` value can be used, which meaning use of HTTP/1.x and prefer HTTP/2 on systems with HTTP/2 support (so no Win7/8 support here). Set to `<3.0` or `=3.0` to enable experimental HTTP/3 QUIC support. Default: **auto**.
 * **MultipleHttp2Connections** - make HTTP/2 communication faster by enabling multiple TCP/IP connections to HTTP servers. This violates the protocol, can overload some networks, but speeds up the communication. Default: **disable**.
 * **AllowHttpCompression** - allow or disallow compression of HTTP(S) traffic with remote servers. This is a regular part of HTTP protocol in modern days, but sometimes may cause errors. For troubleshooting, you may disallow the HTTP compression. Default: **yes**.
@@ -62,6 +60,8 @@ The section configures common proxy server settings.
 ### Traffic editing options
 * **OutputEncoding** - encoding (code page) of output content. WebOne can convert text-based content from source encoding to any set in this parameter. This may allow browsing non-English sites on MS-DOS/Unix machines or via non-Unicode-aware browser. Here you may set any code page number, `Windows` (to auto-detect `ANSI` code page for server's locale), `DOS` (to auto-detect `OEM` code page), `EBCDIC` (to auto-detect `IBM` code page) or `Mac` (to auto-detect `Apple` code page for server's locale). Or to do not touch the code page set it to `AsIs`. Default: **AsIs**.
   - ℹ️ [FAQ](https://github.com/atauenis/webone/wiki/Troubleshooting-language-support) about content encodings.
+* **CodepageCulture** - override code page set, used by WebOne. By default WebOne looks to operating system locale to automatically detect ANSI/ASCII/MacOS code page numbers. If clients are using different language, specify the language here. Default: **empty**, using system locale.
+* **CodepageANSI**/**CodepageASCII**/**CodepageMac**/**CodepageEBCDIC** - override automatically detected code pages manually. Default: **empty**, using automatically detected CPs for system locale or manually-specified locale.
 
 ### Program options
 * **TemporaryDirectory** - folder where WebOne should store temporary files (e.g. used by format converters, etc). It may be set to default system temporary directory by using `%TEMP%` or `$TEMP` mask. Default: **current directory**.
@@ -70,7 +70,6 @@ The section configures common proxy server settings.
 * **HideClientErrors** - hide any client's errors in WebOne log. If browser rejects packages from proxy (if user has clicked "Stop" button, closed the tab, the browser doesn't like format of the file, etc) WebOne begins to be sad. Because empty tears are not need to be logged, they may be ignored by this parameter. Default: **no** (errors will be shown).
 * **ContentDirectory** - path to directory where all internal pages (error, status, ROVP) are stored, as well as CSS/JS/GIF/PNG content. Default: **`/html`**.
 * **DisplayStatusPage** - configures content of proxy server status page (http://localhost:port/). It can be a `short` status page, `full` (with some debug information), or the page should `no` have content (to disable the status page). Also you may specify any other HTML file from Content Directory. Default: **full**.
-* **PageStyleHtml** - style of internal pages (HTML 3.2, not CSS). This allows set custom colors for internal pages (text/bgcolor/link/vlink/alink="#RRGGBB") even in browsers without CSS support. Default: **empty**. See [[note|Configuration file#removed-sections]].
 * **EnableWebFtp** - enable built-in [FTP client](https://github.com/atauenis/webone/wiki/Using-with-FTP-servers). Default: **enable**.
 * **EnableManualConverting** - enable or disable the http://proxy:port/!convert/ utility page. This option does not affects work of converters run from Edit Sets. Consider disable it for security purposes. Default: **enable**.
 
@@ -88,10 +87,6 @@ The [[Proxy Automatic Configuration]] script, used by clients to set proxy confi
 ## [Http10Only] section
 Some antique browsers does not support HTTP 1.1 replies, and thus incorrectly interpreting complex content type information (`text/html; charset=windows-1252`), sent by modern servers. Add parts of User Agent strings of such browsers in the list. Browsers listed in this section will receive HTTP 0.9/1.0-style content type strings (e.g. `text/html`). By default the list is empty, and default webone.conf contains IBM WebExplorer (part of IBM Internet Connection for OS/2 Warp) User Agent string.
 
-## [PageStyleCss] section
-This section defines style sheet for all internal pages. This is similar to `PageStyleHtml` option, but intended for browsers with CSS support. These styles are not applied to Internet pages, and only used on WebOne internal error, status and information pages. By default it is empty (no CSS styles at all), but webone.conf contains some light style.
-
-See [[note|Configuration file#removed-sections]].
 
 # HTTP traffic processing configuration
 
@@ -109,12 +104,15 @@ WebOne applies edits only to text-based content, binary files are transferring a
 ## [Edit:] sections
 All changes to WWW traffic, doing by the proxy, are stored in [[Sets of edits]]. They describe edits applied to HTTP headers, requests, responses, page bodies and file contents. Edit Sets replaced old [FixableURL], [FixableType] and [ContentPatch] sections known from WebOne 0.3.x-0.9.x. 
 
-The Set can contain detection rules (determining when the Set should be used) and edition rules (what should be edited to make the web site usable in particular browser).
+The Set can contain conditions (determining when the Set should be used) and actions (what should be edited to make the web site usable in particular browser).
 
 :information_source: **See full article about the [[Sets of edits]].**
 
 ## [Edit] sections
 See above.
+
+## [Variables] sections
+You may specify own custom variables, which later can be used in Sets of edits.
 
 ## [Converters] list
 White list of file format converters that can be used inside WebOne as a equivalent to online converter(s). The converters are local executable files (on Windows - EXE, COM, BAT, CMD and such) that can get 2-4 arguments. Converter entry should contain converter executable file name and masks for all arguments (see below). The default converter is ImageMagick's `convert`, running as `convert %SRC% %ARG1% %DEST% %ARG2%` (`convert.exe SOURCE.EXT -ARGUMENT1 VALUE1 DESTINATION.EXT -ARGUMENT2 VALUE2`).
@@ -193,14 +191,14 @@ adabyron:mysuperstrongpassword
 ## [IpBanList] section
 To deny some clients access to the proxy server, enter their IPs in `[IpBanList]` section. This might be useful against hacker attacks to your proxy.
 
+## [IpWhiteList] section
+To limit access to the proxy only for clients with particular IP addresses, enter them here. All other clients will no able to use proxy. This feature is intended for private proxies running on public servers (with "white" IP).
+
 ## [UrlBlackList] section
 If you don't want to allow access to some web sites via proxy, enter parts of their URLs in this section.
 
 ## [UrlWhiteList] section
 If you want to limit access through proxy only to particular web sites, enter parts of allowed URLs in this section. Note that all other addresses will be not available to clients through the proxy.
-
-## [IpWhiteList] section
-To limit access to the proxy only for clients with particular IP addresses, enter them here. All other clients will no able to use proxy. This feature is intended for private proxies running on public servers (with "white" IP).
 
 # HTTPS/SSL proxy and non-HTTP protocols support
 According to [RFC9110, §9.3.6](https://httpwg.org/specs/rfc9110.html#rfc.section.9.3.6), HTTPS proxies are using HTTP 1.1 protocol only for initial connection establishing (the `CONNECT` method). Then the proxy is working as agent which is keeping a low-level TCP tunnel between the client and the server. As result any HTTPS proxy, such as WebOne, can transfer any TCP/IP based protocol, not limiting to HTTP/HTTPS. The traffic encryption used in HTTPS and other SSL/TLS-based protocols are identical. And some other protocols, compatible with HTTPS proxies, are not using encryption at all. WebOne is processing all "secure" protocols and downgrading used encryption algorithms.
@@ -231,8 +229,8 @@ All CA Certificate options from the section are used only when generating new `.
 ### HTTPS & SSL proxy options
 * **SslEnable** - enable HTTPS proxy. Default: **yes**.
 * **SslHashAlgorithm** - signature algorithm for CA certificate (MD5, SHA1 are ok for old browsers; SHA256, SHA384, SHA512 for modern). Default: **`SHA1`**. Your server OS must support specified algorithm. Some systems supporting only SHA2-based only.
-* **SslProtocols** - versions of SSL/TLS protocols used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.security.authentication.sslprotocols?view=net-6.0)). Default: **`0` (let OS choice)**.
-* **SslCipherSuites** - full list of SSL/TLS cipher suites used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.tlsciphersuite?view=net-6.0)). Available [only](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.ciphersuitespolicy.-ctor?view=net-6.0#exceptions) if you're using Linux systems with OpenSSL 1.1.1 or higher or macOS, and rely on OpenSSL library compile-time configuration. Default: **empty (use OpenSSL run-time configuration)**. On Windows, the proxy is using system configuration only.
+* **SslProtocols** - versions of SSL/TLS protocols used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.security.authentication.sslprotocols?view=net-10.0)). Default: **`0` (let OS choice)**.
+* **SslCipherSuites** - full list of SSL/TLS cipher suites used to communicate with clients ([syntax](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.tlsciphersuite?view=net-10.0)). Available [only](https://learn.microsoft.com/en-us/dotnet/api/system.net.security.ciphersuitespolicy.-ctor?view=net-10.0#exceptions) if you're using Linux systems with OpenSSL 1.1.1 or higher or macOS, and rely on OpenSSL library compile-time configuration. Default: **empty (use OpenSSL run-time configuration)**. On Windows, the proxy is using system configuration only.
 * **AllowNonHttpsCONNECT** - allow use HTTPS proxy tunnel (`CONNECT` method) with non-HTTPS protocols. Default: **yes**.
 
 > [!TIP]
@@ -256,6 +254,9 @@ This section is working only if `AllowNonHttpsCONNECT` SecureProxy option is set
 
 ## [ConnectPassThrough] section
 To bypass any traffic altering when using `CONNECT` HTTP method (enable true proxying for it), add such servers in the list. See [Issue #183](https://github.com/atauenis/webone/issues/183) for details.
+
+## OpenSSL configuration
+WebOne also comes with `openssl_webone.cnf` file with custom configuration of OpenSSL library on Linux and macOS. Some TLS-related options are configured via it. If you're running WebOne not via systemd service, make sure you have right OPENSSL_CONF environment variable.
 
 # Online video converting
 
@@ -308,9 +309,6 @@ This section also is used for content from `ContentDirectory` (so, if you want t
 
 # Removed sections
 All of them were used in early versions of WebOne. Since v0.10.0 they became obsolete (but support was kept for compatibility purposes), and in v0.11+ their support was removed. All of these sections can be rewritten to new-style [[Sets of edits]] and they will work exactly as intended.
-
-> [!IMPORTANT]
-> WebOne 0.18.3 is last version to have partial support for `PageStyleHtml` and `PageStyleCss`. These options are overridden by HTML files in content directory, and really not used by WebOne. The next version, 0.19, will not support these options. To apply own style in both v0.18.x and v0.19.x, edit HTML and CSS files in `/etc/webone.conf.d/html/`.
 
 ### [FixableURL:] sections
 :x: **Support removed.** To replace some resources that are not need to be delivered to the "elderly" browser WebOne can make HTTP-302 redirections to other resources that are better in this case. Examples of such redirections ~are~ was included in default webone.conf file.
@@ -377,6 +375,10 @@ AddResponseHeader=Content-Type: image/gif
 ### [InternalRedirectOn] list
 :x: **Support removed.** WebOne before version 0.7.0 has differently processed HTTP 302 redirections. Instead of returning the code to client, v0.6.x and earlier versions of proxy interprets it inside and returns target page. In v0.7.0 this behavior was changed to correct, standard-compliant. But some sites worked better if the 302 redirection is interpreted inside proxy, not by client. This was caused by some bugs in v0.7.0, fixed few versions later. But for first time there was a feature to bring back old behavior for particular sites. Now this is not actual. Support for this lists was removed in WebOne v0.12.2.
 
+### PageStyleHtml server option and [PageStyleCss] section
+Early versions of WebOne used internal builder of HTML pages, and the page style was configured via `PageStyleHtml` options and `PageStyleCss` sections of `webone.conf`. Since v0.17 they became disfunctional, and since v0.19 have been removed. Tweak HTML and CSS files in `/etc/webone.conf.d/html/` directory.
+
+
 
 # Cascaded file loading
 ## [Include:] pseudo-section
@@ -392,6 +394,7 @@ You may use environment variables as part of path.
 ***
 
 # Change log:
+* [0.19.0](https://github.com/atauenis/webone/compare/v0.19.0...v0.18.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.18.3](https://github.com/atauenis/webone/compare/v0.18.3...v0.18.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.2](https://github.com/atauenis/webone/compare/v0.18.2...v0.18.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.1](https://github.com/atauenis/webone/compare/v0.18.1...v0.18.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.18.0](https://github.com/atauenis/webone/compare/v0.18.0...v0.17.6#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.17.6](https://github.com/atauenis/webone/compare/v0.17.6...v0.17.5#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.5](https://github.com/atauenis/webone/compare/v0.17.5...v0.17.4#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.4](https://github.com/atauenis/webone/compare/v0.17.4...v0.17.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.3](https://github.com/atauenis/webone/compare/v0.17.3...v0.17.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.2](https://github.com/atauenis/webone/compare/v0.17.2...v0.17.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.1](https://github.com/atauenis/webone/compare/v0.17.1...v0.17.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.17.0](https://github.com/atauenis/webone/compare/v0.17.0...v0.16.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
 * [0.16.3](https://github.com/atauenis/webone/compare/v0.16.3...v0.16.2#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.2](https://github.com/atauenis/webone/compare/v0.16.2...v0.16.1#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.1](https://github.com/atauenis/webone/compare/v0.16.1...v0.16.0#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4) [0.16.0](https://github.com/atauenis/webone/compare/v0.16.0...v0.15.3#diff-59bdc49119303bac17d0d9a54aa87362acca720549d69b93fa0a0c8391564ed4)
