@@ -5,11 +5,11 @@ To view content in your language using a retro Web browser, you need:
 2. A browser with particular code page support (or UTF-8 support).
    - For all Latin, Greek or Cyrillic languages, most browsers from 1990s have proper support.
    - Chinese/Japan/Korean and Middle-East languages are also somewhere supported.
-3. WebOne, running on a properly-configured server OS.
+3. Properly configured WebOne.
 
 Hint: Microsoft Windows 3.1 "for Central and Eastern Europe", Windows 95 "Pan European" and English Windows 98/2000+ have support for Cyrillic and Eastern-Europe languages if installed with proper locale selected.
 
-Hint: Apple MacOS 9 is providing proper multi-language support via [Language Kits](https://www.nisus.com/NisusWriter/Support/Tips/LanguageKitsOS9.php). If you still see incorrect characters, try run Language Register from Utilities folder, and register correct language for web browser application file. Also make sure that common fonts like Arial and Times New Roman are not overwritten with English-only versions (like after install of Microsoft Office 98, 2001).
+Hint: Apple MacOS 9 is providing proper multi-language support via [Language Kits](https://www.nisus.com/NisusWriter/Support/Tips/LanguageKitsOS9.php). If you still see incorrect characters, try run Language Register from Utilities folder, and register correct language for web browser application file. Also make sure that common fonts like Arial and Times New Roman are not overwritten with English-only versions (Microsoft Office 98, 2001 installers are overwriting them).
 
 ## When WebOne is converting the character encoding?
 By default, WebOne is serving clients with the encoding, used on source Web server. Just not changes it. The exception is older browsers like listed below, for which it returns content in system code page:
@@ -33,40 +33,20 @@ The example is related to Russia, Ukraine, Belarus and partially Bulgaria, Serbi
 If code page names are valid for your language, the language support is probably correct. You should be able to read web sites without code-page problems. In some cases you'll be need to manually select correct encoding via browser's menu (if automatic detection fails).
 
 ## What if I see incorrect code pages here?
-This means that the server OS is incorrectly configured for locale. The most spreaded situation is an unlocalized "English" configuration of system, which results in these default encodings:
+This means that the server OS is incorrectly configured for locale. The most widespread situation is an unlocalized "English" configuration of system, which results in these default encodings:
 
-![Code pages Europe](https://user-images.githubusercontent.com/4800266/219645875-2aea8b73-53b7-41a0-bf59-2bf0008020ab.png)
+![Code pages Europe](https://github.com/user-attachments/assets/bfa38f68-40e6-4417-a1f7-a81bf8ca56331)
 
-It is valid for browsing sites on Western European languages (English, French, German, Spain, etc), but only. To add support for other languages, it's need to configure proxy server OS or WebOne self.
+It is valid for browsing sites on Western European languages (English, French, German, Spain, etc), and only. To add support for other languages, it's need to configure WebOne. In most cases it is enough to specify [`CodepageCulture`](https://github.com/atauenis/webone/wiki/Configuration-file#traffic-editing-options) option in `[Server]` section of configuration file. Set two-character name of language here.
 
-### Linux
-Find manuals for your distribution, and set `LANG` environment variable for entire OS. Debian uses `sudo dpkg-reconfigure locales` command, other distributions use other commands for language changing.
+Also you can override automatical-detected code page numbers. Example below is for CIS Cyrillic conditions:
 
-If it's not possible, configure systemd service file:
+```INI
+[Server]
+CodepageCulture=ru
+CodepageANSI=1251
+CodepageASCII=866
+CodepageMac=10007
+;or CodepageMac=10017
+CodepageISO=28595
 ```
-$ su
-# nano /etc/systemd/system/webone.service
-Add an instruction into service configuration:
-
-[Service]
-Environment="LANG=ru_RU.UTF-8"
-
-Ctrl+X, Save.
-# systemctl daemon-reload
-# service webone restart
-```
-
-### Windows
-Open classic Control Panel, Language applet, and place language you want on the top of the list. Then reboot Windows. Also this can be do via system Settings application.
-
-### MacOS
-Click Apple Menu, System Preferences, Language & Region, then add and move to up of Preferred Languages the language you want.
-
-### I don't want to change system settings
-The another way is to edit `codepage.conf` file of WebOne, and change universal placeholders to real code page numbers.
-
-An example for CIS Cyrillic conditions:
-* `AddOutputEncoding=Windows` → `AddOutputEncoding=1251`
-* `AddOutputEncoding=DOS` → `AddOutputEncoding=866`
-* `AddOutputEncoding=Apple` → `AddOutputEncoding=10007` (or 10017)
-* `AddOutputEncoding=ISO` → `AddOutputEncoding=iso-8859-5`
