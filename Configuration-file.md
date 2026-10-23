@@ -376,7 +376,7 @@ AddResponseHeader=Content-Type: image/gif
 :x: **Support removed.** WebOne before version 0.7.0 has differently processed HTTP 302 redirections. Instead of returning the code to client, v0.6.x and earlier versions of proxy interprets it inside and returns target page. In v0.7.0 this behavior was changed to correct, standard-compliant. But some sites worked better if the 302 redirection is interpreted inside proxy, not by client. This was caused by some bugs in v0.7.0, fixed few versions later. But for first time there was a feature to bring back old behavior for particular sites. Now this is not actual. Support for this lists was removed in WebOne v0.12.2.
 
 ### PageStyleHtml server option and [PageStyleCss] section
-Early versions of WebOne used internal builder of HTML pages, and the page style was configured via `PageStyleHtml` options and `PageStyleCss` sections of `webone.conf`. Since v0.17 they became disfunctional, and since v0.19 have been removed. Tweak HTML and CSS files in `/etc/webone.conf.d/html/` directory.
+:x: **Support removed.** Early versions of WebOne used internal builder of HTML pages, and the page style was configured via `PageStyleHtml` options and `PageStyleCss` sections of `webone.conf`. Since v0.17 they became disfunctional, and since v0.19 have been removed. Tweak HTML and CSS files in `/etc/webone.conf.d/html/` directory.
 
 
 
