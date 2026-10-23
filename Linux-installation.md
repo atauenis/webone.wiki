@@ -1,4 +1,4 @@
-WebOne can be started on GNU/Linux servers. It is supporting all distributions that can run [.NET 8.0](https://github.com/dotnet/core/blob/main/release-notes/8.0/supported-os.md#linux).
+WebOne can be started on GNU/Linux servers. It is supporting all distributions that can run [.NET 10.0](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md#linux).
 
 The project is providing official packages for Debian/Ubuntu (**.deb**) and Fedora/CentOS (**.rpm**) for **amd64**, **armhf** and **arm64** architectures in [release archive](https://github.com/atauenis/webone/releases).
 
@@ -14,25 +14,23 @@ Also it can be started as regular console application (if the daemon is disabled
 By default WebOne is running on TCP Port **8080**. If your network is using a firewall, you need to open this port in it. To use an other port, go to configuration file and change `Port` number in `[Server]` section. Or run WebOne as `$ webone 1234` (for Port 1234). Note that to use ports less than 1024 a `root` privileges are required.
 
 ## List of required packages
-WebOne runs with Microsoft .NET Runtime 8.0. On amd64 architecture it is `dotnet-runtime-8.0` package, available from Ubuntu/Fedora/CentOS or Microsoft repositories. The Runtime is included in ARM packages of WebOne (so this is why the packages are so fat). For file format converting WebOne is using external software:
+WebOne runs with Microsoft .NET Runtime 10.0. On amd64 architecture it is `dotnet-runtime-10.0` package, available from Ubuntu/Fedora/CentOS or Microsoft repositories. The Runtime is included in ARM packages of WebOne (so this is why the packages are so fat). For file format converting WebOne is using external software:
 * image file converting: **ImageMagick** (`convert`) _Dependency_
 * audio and video converting: **FFmpeg** or **AVconv** _Optional_
 * YouTube video processing: **yt-dlp** or **youtube-dl** _Optional_
 
 ## Install on Ubuntu, Debian
-There are DEB packages for Ubuntu 20.04, 22.04, 24.04, 26.04 (Focal/Jammy/Noble/Resolute) and Debian 10/11/12/13 (Buster/Bullseye/Bookworm/Trixie). They also should work on all actual non-LTS releases of Ubuntu and on forks of these distributions (like Linux Mint, Kali or Astra).
+There are DEB packages for Ubuntu 22.04, 24.04, 26.04 (Jammy/Noble/Resolute) and Debian 12/13 (Bookworm/Trixie). They also should work on all actual non-LTS releases of Ubuntu and on forks of these distributions (like Linux Mint, Kali or Astra).
 
 ### Ubuntu
 Ubuntu 22.04, 24.04, 26.04 [have](https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu#supported-distributions) all required dependencies in repositories.
 
 1. Download and install WebOne package.
    ```
-   $ wget https://github.com/atauenis/webone/releases/download/v0.18.3/webone.0.18.3.linux-amd64.deb
-   $ sudo apt install ./webone.0.18.3.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.19.0/webone.0.19.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.19.0.linux-amd64.deb
    ```
    :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `yt-dlp` packages are need only for video transcoding and YouTube download support.
-
-Note: On Ubuntu 26.04 it is need to connect .NET Backports repository: `sudo add-apt-repository ppa:dotnet/backports`.
 
 ### Debian
 Also use these steps for Ubuntu 20.04 LTS.
@@ -42,11 +40,11 @@ Also use these steps for Ubuntu 20.04 LTS.
    $ wget https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
    $ sudo dpkg -i packages-microsoft-prod.deb
    $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.18.3/webone.0.18.3.linux-amd64.deb
-   $ sudo apt install ./webone.0.18.3.linux-amd64.deb
+   $ wget https://github.com/atauenis/webone/releases/download/v0.19.0/webone.0.19.0.linux-amd64.deb
+   $ sudo apt install ./webone.0.19.0.linux-amd64.deb
    ```
    - :bulb: If installation seems to be very huge, install WebOne package with `--no-install-recommends` argument.
-   - For other versions of Ubuntu or Debian, change **`debian/12`** to your distribution name and version. WebOne version and architecture (**`0.18.3`**&**`amd64`**) also may be different.
+   - For other versions of Ubuntu or Debian, change **`debian/12`** to your distribution name and version. WebOne version and architecture (**`0.19.0`**&**`amd64`**) also may be different.
    - If you have troubles with installing on Debian 13, purge `packages-microsoft-prod` package and install Debian 12 version of that package. It's working in Debian 13 too.
 
 ### Configuring
@@ -60,16 +58,14 @@ To set custom WebOne options, create a own configuration file in `/etc/webone.co
 
 To disable systemd service, run `$ sudo systemctl disable webone`. To enable: `$ sudo systemctl enable webone; sudo systemctl start webone`.
 
-Note: Ubuntu 20.04, Debian 11 are providing `yt-dlp` package only via `focal-backports` and `bullseye-backports` repositories.
-
 ## Install on Fedora
-There are RPM packages for Fedora 37 and newer. They also should work with forks of these distributions (like CentOS Stream and Red Hat Enterprise Linux 8+).
+There are RPM packages for Fedora 42 and newer. They also should work with forks of these distributions (like CentOS Stream and Red Hat Enterprise Linux 8+).
 
 1. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.18.3/webone.0.18.3.linux-amd64.rpm
+   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.19.0/webone.0.19.0.linux-amd64.rpm
    ```
-   All dependencies will be installed automatically. Change **`0.18.3`** version and **`amd64`** architecture to which you want.
+   All dependencies will be installed automatically. Change **`0.19.0`** version and **`amd64`** architecture to which you want.
 1. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
@@ -86,9 +82,9 @@ If a removal will be need, uninstall the package and remove `/etc/webone.conf` a
 To disable systemd service, run `$ sudo systemctl disable webone`. To enable: `$ sudo systemctl enable webone; sudo systemctl start webone`.
 
 ## Install on ARM devices
-WebOne is compatible with ARMv6, ARMv7 and ARM64 devices. They include Raspberry Pi, Android devices, some modems/routers and even IoT hardware.
+WebOne is compatible with ARMv7 and ARM64 devices. They include Raspberry Pi, Android devices, some modems/routers and even IoT hardware.
 
-Note that old devices with ARMv6 architecture (such as Raspberry Pi Zero and Raspberry Pi 1st generation) are needs **`armv6`** package instead of **`armhf`**.
+Old devices with ARMv6 architecture (such as Raspberry Pi Zero and Raspberry Pi 1st generation) are needs **`armv6`** package instead of **`armhf`**. Such package needs to be built manually. Change .NET version in `WebOne.csproj` to 8.0, then run `build-armv6.sh`. Build environment will enroll in Docker and generate an ARMv6 deb and rpm packages.
 
 WebOne .deb packages are intended for actual versions of Debian, Ubuntu, Raspbian, Armbian and similar distributions. And .rpm packages are useful for latest Pidoras.
 
@@ -111,8 +107,8 @@ Because Android OS is based on Linux, it's [possible](https://phantom.sannata.or
    ```
    apt update && sudo apt upgrade
    apt install wget nano mc imagemagick
-   wget https://github.com/atauenis/webone/releases/download/v0.18.3/webone.0.18.3.linux-arm64.deb
-   apt install ./webone.0.18.3.linux-arm64.deb
+   wget https://github.com/atauenis/webone/releases/download/v0.19.0/webone.0.19.0.linux-arm64.deb
+   apt install ./webone.0.19.0.linux-arm64.deb
    ```
 1. Start the proxy server:
    ```
@@ -195,6 +191,7 @@ WebOne is using system OpenSSL library to process all TLS/SSL traffic. Some Linu
 * WebOne 0.10.x used `WebOne` package and executable file name case, and single `/etc/WebOne/webone.conf` configuration file.
 * WebOne <0.10.1 used STDOUT pipe instead of log file. WebOne <0.10.3 hadn't support for systemd service mode.
 * Support for ARM64 was introduced in WebOne 0.11.2. ARMv6 is supported since 0.16.2.
+* WebOne 0.18.x used .NET 8.0 runtime instead of .NET 10.0, used since version 0.19.
 * WebOne 0.12.x - 0.17.x used .NET 6.0 runtime instead of .NET 8.0, used since version 0.18.
 * WebOne 0.10.x and 0.11.x used .NET Core 3.1 runtime instead of .NET 6.0, used since version 0.12.
 * WebOne 0.9.x - 0.15.x used `youtube-dl` instead of `yt-dlp`.
