@@ -1,19 +1,18 @@
 The WWW has undergone many technological changes in recent years. Initially, browsers older than 5 years stopped opening web sites due to changes in image formats, HTML tags, JavaScript and CSS changes. Then traffic encryption (HTTPS) became a new trouble to old browsers. Also some interactive services in software, which using HTTP for network tasks, are stopped working after their servers shutdown or protocol changes.
 
-WebOne can make all corrections to make particular websites (services) usable in particular old browsers (applications). It only needs specific instructions. These instructions are called **Sets of edits**, and commands from instructions are the **Edits**. They are stored in WebOne configuration files (`*.conf`). Anyone can write them, and there also is some common set, included in default installation.
+WebOne can make all corrections to make particular websites (services) usable in particular old browsers (applications). It only needs specific instructions. These instructions are called **Traffic Edit Sets**, and commands from instructions are the **Edits** (a.k.a. "rules"). They are stored in WebOne configuration files (`*.conf`). Anyone can write them, and there also is some common set, included in default installation.
 
 ## Edit Set Gallery
 You may see examples of Edit Sets in pre-installed configuration files (`webone.conf`, `codepage.conf`). Also there is a [gallery of custom Edit Sets](https://github.com/atauenis/webone/discussions/categories/website-patches), designed for patching particular websites. Feel free to post your custom Edit Sets in it.
 
 ## Syntax
-
-The Set of edits can contain detection rules (determining when the Set should be used) and edition rules (what should be edited to make the web site usable in particular browser).
+All Edit Sets are `[Edit]` sections of WebOne configuration file(s). The Set of edits can contain detection rules (determining when the Set should be used) and edition rules (what should be edited to make the web site usable in particular browser).
 
 Most of rules are using [Regular Expressions](https://en.wikipedia.org/wiki/Regular_expression) (RegExp/RegEx). See WWW, books and magazines for more details about RegEx match masks, capture groups and replacement masks.
 
 Some rules are using 1/0, y/n, yes/no, on/off, enable/disable or true/false as value. Similar to [[Configuration file]] options, the Edit Set syntax is case sensitive.
 
-## Detection rules
+## Conditions (the detection rules)
 The section title contains first (or single) URL regular expression mask determining on which URLs the Set should be used.
 
 Some rules can be checked for both HTTP client requests and HTTP server responses (like URL), some can be only for HTTP responses (like status code or content type). So if the set is containing detection rules which cannot be checked on request time, WebOne will check and probably use the Set at the time of processing of remote server response.
@@ -107,7 +106,12 @@ Possible values: `Windows`, `Linux`, `macOS`.
 
 _Added in v0.12.1._
 
-## Editing rules
+### OnUser
+Limit the Set only to some particular users of the Proxy Server. Works only if the Proxy is password protected.
+
+_Added in v0.19.0._
+
+## Actions (the editing rules)
 If the Set is applicable for current HTTP request/response, all of Set's editing rules will be applied to the operation.
 
 #### Available masks
@@ -127,6 +131,8 @@ Every editing rule can contain masks (e.g. `%UrlNoQuery%`), which will be replac
 * **%Request._header-name_%** - content of client request header. _Added in v0.13.0._
 * **%Response._header-name_%** - content of server response header. _Added in v0.13.0._
 * **%Response.HttpStatusCode%** - server response status code. _Added in v0.13.0._
+* **%ProxyUserName%** - proxy client user name. _Added in v0.19.0._
+* **%_variable_name_%** - you may use any other variables, defined by AddVariable actions. _Added in v0.19.0._
 
 
 ### AddRedirect
@@ -144,9 +150,21 @@ _Added in v0.10.0._
 Add a header(s) to HTTP/HTTPS request. Ignored on response processing. 
 _Added in v0.10.0._
 
+### AddRequestHeader
+Same as **AddHeader**. 
+_Added in v0.19.0._
+
+### AddRequestHttpVersion
+Specify version of HTTP used for connecting to the remote server. It is similar to [RemoteHttpVersion](https://github.com/atauenis/webone/wiki/Configuration-file#remote-connections-options) option of [Server] configuration, but is used via traffic edit set only for limited range of domains.
+_Added in v0.19.0._
+
 ### AddResponseHeader
 Add a header(s) to HTTP response. May be useful for manual adding of cookies, plugin overriding, etc. 
 _Added in v0.10.0._
+
+### AddResponseHttpVersion
+Specify version of HTTP protocol used for returning content to the client. 
+_Added in v0.19.0._
 
 ### AddConvert
 Convert the content using a external format converting utility. For example, convert a WebP image to GIF, compress a JPEG picture for slow modem line or trans-code a 8K h264 video to Intel Indeo with low bit rate and resolution.
@@ -191,10 +209,21 @@ Similar to AddFind, AddReplace, but for HTTP request headers (their content only
  _Added in v0.11.0._
 
 ### AddOutputEncoding
-Set output encoding (code page) for this request. See `OutputEncoding` in [[configuration file]] for syntax. _Added in v0.11.0._
+Set output encoding (code page) for this request. See [`OutputEncoding`](https://github.com/atauenis/webone/wiki/Configuration-file#traffic-editing-options) in configuration file for syntax. _Added in v0.11.0._
 
 ### AddTranslit
 Enable (`AddTranslit=yes`) or force disable (`AddTranslit=no`) replacing of non-English letters in response body to their equivalents in Latin alphabet (text transliteration, e.g. Cyrillic "У" to Latin "U" or Greek "Σ" to Latin "S".). The configuration file(s) must have `[Translit]` section with transliteration table. _Added in v0.11.0._
+
+### AddVariable
+Register or update an internal variable string, which later can be used in Edit Sets in current session. There are 3 "overloads" of this "function":
+```INI
+AddVariable="Name","Value"
+AddVariable="Name","Source","Mask"
+AddVariable="Name","Source","Mask","Group No"
+```
+First example is just setting the variable name and the content. You may also extract content from [any other](https://github.com/atauenis/webone/wiki/Sets-of-edits/#available-masks) variables (putted between `%` characters) using regular expressions and capture groups. If capture group number is not specified, default capture will be used. 
+
+_Added in v0.19.0._
 
 ### AddDumping
 This feature is intended only for debug or research purpose. When this rule is added in the Set, all HTTP traffic will be saved to specified file. The file name may contain `%Url%` mask. Example:
@@ -211,12 +240,18 @@ This feature can be used to debug websites in retro browsers without any Develop
 If the specified file is exists, it will be appended. Note that enabling the sniffing will slow down the proxy, and can fill entire disk space. _Added in v0.12.3._
 
 ### AddHeaderDumping
-Since WebOne v0.10.2 there was `AddHeaderDumping` and `AddRequestDumping` rules, which do almost same as the current `AddDumping`. But the first was without body and the second was without response. Now they have `AddDumping` behavior, and support has kept for backward compatibility only. _Added in v0.10.2, removed in 0.12.3._
+❌ Since WebOne v0.10.2 there was `AddHeaderDumping` and `AddRequestDumping` rules, which do almost same as the current `AddDumping`. But the first was without body and the second was without response. Now they have `AddDumping` behavior, and support has kept for backward compatibility only. _Added in v0.10.2, removed in 0.12.3._
 
 ### AddRequestDumping
-See above.  _Added in v0.10.2, removed in 0.12.3._
+❌ See above.  _Added in v0.10.2, removed in 0.12.3._
+
+### AddDebugPrint
+Print some message in WebOne log and (if it's enabled) traffic dump. Useful for debugging Edit Sets. 
+_Added in v0.19.0._
 
 ## Edits for non-HTTP(S) protocols
-The only available edit for protocols other than HTTP/HTTPS (such as IRC or OSCAR) is connection redirect. Use [[NonHttpConnectRedirect] sections](https://github.com/atauenis/webone/wiki/Configuration-file#nonhttpconnectredirect-sections) instead of [Edit] to redirect non-HTTPS connections. But be careful - most applications, like ICQ (modern) or Windows Messenger, are working with HTTP gateways or with HTTP-based API. So regular edit sets are useful for them. The WebOne log is always displaying which protocol is really used.
+The only available edit for protocols other than HTTP/HTTPS (such as IRC or OSCAR) is connection redirect. Use [[NonHttpConnectRedirect] sections](https://github.com/atauenis/webone/wiki/Configuration-file#nonhttpconnectredirect-sections) instead of [Edit] to redirect non-HTTPS connections.
+
+Be careful - most applications, like ICQ-New, VK or Windows Messenger, are working via HTTP-based API, not via custom protocols. So regular edit sets are useful for them. The WebOne log is always displaying which protocol is really used.
 
 _Added in v0.16.0._
