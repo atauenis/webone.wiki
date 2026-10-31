@@ -12,27 +12,169 @@ Microsoft Internet Explorer, Apple Safari and Google Chrome (including other Chr
 All internal pages like status page are available only via plain HTTP.
 
 ## SSL and TLS versions supported
-At this moment, the level of SSL support depends on server OS configuration and its possibilities. In best case, the minimum and the maximum levels of SSL support in WebOne are:
+**In best case**, the minimum and the maximum levels of SSL support in WebOne are:
 * Protocol: SSL 2.0/3.0, TLS 1.0/1.1/1.2/1.3
 * Cipher strength: 40/56/128/168/256-bit RC4/3DES/AES
 * X.509 V3 certificate signature: MD5, SHA1, SHA256, SHA384, SHA512 (all are RSA)
 
-The top available security level is compatible with Firefox 3, Internet Explorer 8 (on Windows 7), Chrome 49 and similar "modern" software. And these crypto algorithms are still assuming as secure. The lowest available security level is compatible with Windows 95 Internet Explorer.
+The top available security level is compatible with Firefox 52, Internet Explorer 11, Chrome 49 and similar "semi-modern" software. And these crypto algorithms are still assuming as partially secure. The lowest available security level is compatible with Windows 95 Internet Explorer and Netscape Navigator 4.0.
 
-## Known limitations (server side):
-* **Windows 10, Windows 11** requires a registry tweak to work (manual enable all encryption suites). See below.
-* **SSL 2.0** is supported only on Windows 7/8 servers. No support in Linux, macOS, Windows 10+/2016+.
-* **40-bit & NULL ciphers** are working only on Windows (even 11) only with a registry tweak. No support on Linux, macOS.
-* **56-bit ciphers** are working on Windows only with a registry tweak, and on macOS only with a tweak. No support on Linux.
-* **macOS**: needs apply of OpenSSL configuration to enable SSL 3.0/3DES-56 (the default configuration bans everything weaker than TLS 1.2, AES-256). [10.14]
-* **Linux**: needs apply of OpenSSL configuration to enable non-SHA2 certificate support.
-  - No support for 40-bit ciphers in most of distributions.
-  - No support for 56-bit ciphers in most of distributions.
-  - **Ubuntu 22.04**: no support for RC4/3DES ciphers, AES only.
-  - **Debian 12**: no support for custom OpenSSL configuration, so TLS 1.2+, AES-256, SHA2 (root and sites) are minimum supported.
-  - All: you may try to recompile OpenSSL libraries to get more ciphers and protocols supported.
+The real SSL/TLS support is rely on capabilities of server OS, where your instance of WebOne is running.
 
-ℹ️ **Hint**: Windows (not matter, 7/11 or Server 2008R2/2025) is the preferred server OS to host WebOne to use with old browsers by "true" HTTPS.
+## Old security protocols support
+Both SSL and TLS protocols (used as base for HTTPS connections) have few versions, some amount of cipher suites (each with few different cipher strengths), and few ceritificate signature algorithms. Both the WebOne instance and the client must have common protocols, ciphers, certificate algorithms (at least one complete combination) to establish a connection.
+
+All browsers before 1999 are released as "U.S. Only" (strong 128-bit ciphers) and "Export" (weak 40/56-bit ciphers) versions due to USA laws requirements. This requirement has been discarded in late 1999.
+
+### SSL 2.0 era software
+They include Netscape 2.x, Microsoft Internet Explorer 2.x. SSL2 is also supported by all browsers until ~2005. These browsers are using very early cipher suites and certificates. Mostly SSL 2.0, RC4 40-bit or 128-bit, MD5 certificates are used.
+
+> [!IMPORTANT]
+> Microsoft Internet Explorer 2.0 does not support HTTPS via proxies. Upgrade to at least MSIE 3.0.
+
+#### Support in WebOne:
+* Windows: Working only if the proxy server is running on Windows 7/8/8.1 (Windows Server 2008R2/2012/2012R2) or Windows 10 version 1507. Also old security protocols must be enabled in system registry.
+* Linux, MacOS: not supported.
+
+### SSL 3.0 era software
+SSL 3.0 is introduced in 1996, and is supported by a large set of browsers. It supports own cipher suites and some of TLS 1.x too. Mostly used:
+
+ * SSL 3.0, RC4 40-bit or 128-bit, MD5 or SHA1 certificates. - Early applications.
+ * SSL 3.0, DES 40-bit, MD5 or SHA1 certificates. - MSIE 4.x. 
+ * SSL 3.0, Triple-DES 56-bit or 168-bit, MD5 or SHA1 certificates. - MSIE 5, Netscape, Opera, Mozilla.
+
+#### Support in WebOne:
+* Windows: Old security protocols must be enabled in system registry.
+* Linux: Depends on OpenSSL library configuration. WebOne is using custom run-time configuration, which enables everything supported by library. Recompiling the OpenSSL is recommended to enable ciphers disabled via build flags.
+* macOS: Untested, probably same as on Linux.
+
+### TLS 1.0 era software
+TLS is an updated version of SSL 3.0, used widely until ~2018. Mostly used cipher suites:
+
+* TLS 1.0, Triple-DES 56-bit or 168-bit, MD5 or SHA1 certificates. - MSIE 5, Netscape, Opera, Mozilla.
+* TLS 1.0, Triple-DES 56-bit or 168-bit, SHA1 or SHA2 certificates. - MSIE on Windows XP w/SP3, Netscape 7, Opera, Mozilla Firefox.
+* TLS 1.0, AES 128/256-bit, SHA1 or SHA2 certificates. - MSIE on Windows Vista, Opera, Mozilla.
+
+SHA-2 certificates is supported in MSIE since KB968730, in Mozilla since 1.7, in Netscape since 7.2, in Opera since 9.0.
+
+#### Support in WebOne:
+* Windows: Old security protocols must be enabled in system registry. Default state allows only AES 128/256-bit and 3DES 168-bit connections.
+* Linux: Depends on OpenSSL library configuration. WebOne is using custom run-time configuration, which enables everything supported by library. Recompiling the OpenSSL is recommended to enable ciphers disabled via build flags.
+* macOS: Untested, probably same as on Linux.
+
+### TLS 1.1, TLS 1.2 era software
+A bit newer web browsers and client systems are using TLS 1.2 for secure connections. They are using a larger set of cipher suites:
+
+* TLS 1.2 AES 128/256-bit, SHA1 or SHA2 certificates. - MSIE 9, Firefox 2, Opera 9, etc.
+* TLS 1.2 AES 128/256-bit GCM, SHA1 or SHA2 certificates. - also.
+* TLS 1.2 AES 256-bit, SHA2 certificates. - Firefox 52 ESR.
+
+TLS 1.2 is supported in MSIE 6/7/8/9 since KB4019276 & KB4230450 updates.
+
+> [!IMPORTANT]
+> Google Chrome 49 and Mozilla Firefox 52 does not supports SHA1 or MD5 certificates. Please reconfigure WebOne to use SHA2 certificates (including the root).
+
+#### Support in WebOne:
+* Windows: Supported.
+* Linux: Supported. Depends on OpenSSL library configuration. WebOne is using custom run-time configuration, which allows using MD5 and SHA1 certificates.
+* macOS: Untested, probably same as on Linux.
+
+
+## Server OS tweaks
+To make the older security protocols working, WebOne applies some tweaks to server OS or requires you to apply them manually. This is because WebOne is using default system libraries to work with security protocols (`%windir%\system32\schannel.dll` on Windows, OpenSSL on Linux and macOS).
+
+> [!TIP]
+> Microsoft Windows (not matter, 7/11 or Server 2008R2/2025) is the preferred server OS to host WebOne to use with old browsers by "true" HTTPS.
+
+### Windows
+By default, many obsolete ciphers are disabled, but their support is still implemented and can be enabled.
+
+* On Windows 7/8/8.1 and Windows 10 version 1507 the default minimal level is _TLS 1.0 with 3DES-168, and SHA1_, and the lower possible level is _SSL 2.0 with 40-bit RC4 and MD5_.
+* On Windows 10 v1607 (Server 2016) and up, support for SSL 2.0 have been dropped, and _SSL 3.0 with 40-bit RC4 and MD5_ is the minimum available level.
+* On Windows 11 the _TLS 1.2 with AES-128/256 and SHA2_ is enabled by default, and the lower possible level is _SSL 3.0 with 3DES-168 bit and MD5_.
+
+The lists of enabled SSL/TLS versions and cipher sets are configuring via `HKLM\SOFTWARE\Policies\Microsoft\Cryptography\Configuration\SSL\00010002` and `HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL` registry hives. By default on Windows 11 23H2, SSL 3.0 and most of TLS 1.0 ciphers are disabled. Connections from browsers like Internet Explorer 6 [will result](https://phantom.sannata.org/viewtopic.php?p=778399#p778399) in a 36871/10011 SChannel error. However, it's possible to enable anything up to `TLS_RSA_WITH_RC4_128_SHA` via registry. Actual list of cipher suites on Windows can be found [here](https://learn.microsoft.com/en-us/windows/win32/secauthn/cipher-suites-in-schannel).
+
+To enable all available SSL and TLS ciphers in Windows 7/8.1/10/11, Server 2016-2022, import the [registry file](https://github.com/atauenis/webone/files/15060164/ssl3-win11-enable-full.reg.txt) and reboot. Note that it will affect all SSL/TLS applications on the system, which may became less secure.
+
+> [!IMPORTANT]
+> Changing the these settings will affect all applications that use SChannel library. Also this may break internet access for such applications if they won't be able connect to modern servers.
+
+> [!CAUTION]
+> Always backup the registry hives listed above before editing. Otherwise you will not be able to easily undo these changes.
+
+### Linux
+On Linux, a custom OpenSSL configuration file is used for WebOne: `/etc/webone.conf.d/openssl_webone.cnf`. It is enabled by the `OPENSSL_CONF` environment variable, set via systemd for WebOne service. To change WebOne-only settings of OpenSSL, edit that file.
+
+> [!IMPORTANT]
+> Changing the file may break internet access for WebOne if it won't be able securely connect to modern servers (via real HTTPS or HTTP/2).
+
+Most of Linux distributions came with OpenSSL, built without old ciphers support at all (they are disabled at compile time), even via `openssl-provider-legacy` package (always install it if it's not installed previously). To test which ciphers are available in your OpenSSL package, execute `OPENSSL_CONF=/etc/webone.conf.d/openssl_webone.cnf openssl ciphers -s -v`. You may use `grep` utility to filter the output.
+
+If you don't see required cipher suites here (and they are listed in `openssl_webone.cnf`), try to rebuild OpenSSL 3.x from sources with proper compilation flags, and then install it over existing OpenSSL in your system.
+
+#### Recompiling OpenSSL
+To made SSL 3.0, TLS 1.0 and corresponding cryptography working, the OpenSSL library must be compiled with these flags:
+
+```
+enable-weak-ssl-ciphers 
+enable-deprecated
+enable-des
+enable-md2
+enable-md4
+enable-rc2
+enable-rc4
+enable-rc5
+enable-ssl3
+enable-ssl3-method 
+```
+
+> [!CAUTION]
+> Altering the system OpenSSL library may break everything Internet-related in your operating system if the compiled library won't run. Recompile it only at your own risk. Consider have on hand all binary packages of OpenSSL from your distribution repository.
+
+##### Ubuntu 26.04
+```bash
+mkdir -p /tmp/build
+cd /tmp/build
+
+sed -i 's/^Types: deb/Types: deb deb-src/g' /etc/apt/sources.list.d/ubuntu.sources
+
+apt-get -y update
+apt-get -y --no-install-recommends install \
+    build-essential \
+    devscripts \
+    dpkg-dev \
+    fakeroot
+
+apt-get -y build-dep openssl
+apt-get -y source openssl
+
+cd openssl-*
+
+sed -i 's/no-idea\s//g' debian/rules
+sed -i 's/no-mdc2\s//g' debian/rules
+sed -i 's/no-rc5\s//g' debian/rules
+sed -i 's/no-ssl3\s//g' debian/rules
+sed -i 's/no-ssl3-method\+//g' debian/rules
+sed -i 's/no-fips\s/no-fips enable-weak-ssl-ciphers enable-deprecated enable-des enable-md2 enable-md4 enable-rc2 enable-rc4 enable-rc5 enable-ssl3 enable-ssl3-method  /g' debian/rules
+
+DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -b -us -uc -j$(nproc)
+dpkg -i ../*.deb
+```
+
+### macOS
+Currenly macOS is not properly covered by testing and debugging (as the primary project maintainer have no fresh Apple hardware). The macOS is partially similar to Linux.
+
+macOS 10.14 is using LibreSSL library which is similar to OpenSSL. Old good macOS Mojave with WebOne (v0.17.6 or a dotnet6-rebuilt `dev` version) is enough to serve most of Windows XP clients.
+
+
+## Errors FAQ:
+* _Using SSL certificate failed with OpenSSL error - ca md too weak_: OpenSSL bans MD5 or SHA1 certificate(s) used by WebOne. Set `SslHashAlgorithm` to `SHA256` in WebOne `[SecureProxy]` configuration.
+* _SSL Handshake failed with OpenSSL error - SSL_ERROR_SSL_: There are no common ciphers between retro client and used OpenSSL version. Try to specify some older ciphers in `[SecureProxy]`/`SslCipherSuites` option, but probably all of need cipher suites are banned at OpenSSL compile time.
+* _I'm see these errors under console-run of WebOne, but don't see when run it as systemd service._ Try `export OPENSSL_CONF=/etc/webone.conf.d/openssl_webone.cnf` before starting WebOne.
+* _I'm using Apple macOS system._ Run `export OPENSSL_CONF=/Users/yourusername/Downloads/WebOne.0.17.6.mac-intel/openssl_webone.cnf` before running WebOne.
+
+
 
 ## Supported clients
 ✔️ HTTPS through WebOne is working with these apps or newer versions of them:
@@ -63,22 +205,6 @@ The top available security level is compatible with Firefox 3, Internet Explorer
 * Google Chrome: 38+ on Windows XP SP2 and all versions on SP3 or Vista+.
 * (There also were a bug in WebOne v0.16.x, fixed in v0.17 and up, which always sets SHA256 for certificates.)
 
-## Server OS-specific notes
-WebOne is looking to system-wide configuration to enable or disable cryptography technologies used to communicate with clients (and this cannot be fully overridden by WebOne developers). By default, on modern systems most of retro technologies such as SSL3 40-bit are disabled or even removed. This prevents work of some older browsers via HTTPS with the proxy without server reconfiguration.
-
-### Windows Server hosts
-The lists of enabled SSL/TLS versions and cipher sets are configuring via `HKLM\SOFTWARE\Policies\Microsoft\Cryptography\Configuration\SSL\00010002` and `HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL` registry hives. By default on Windows 11 23H2, SSL 3.0 and most of TLS 1.0 ciphers are disabled. Connections from browsers like Internet Explorer 6 [will result](https://phantom.sannata.org/viewtopic.php?p=778399#p778399) in a 36871/10011 SChannel error. However, it's possible to enable anything up to `TLS_RSA_WITH_RC4_128_SHA` via registry. Support for `SSL 2.0` is dropped since Windows 10 v1607. Actual list of cipher suites on Windows can be found [here](https://learn.microsoft.com/en-us/windows/win32/secauthn/cipher-suites-in-schannel).
-
-**Always backup the registry hives listed above before editing.** To enable all available SSL and TLS ciphers in Windows 7/8.1/10/11, Server 2016-2022, import the [registry file](https://github.com/atauenis/webone/files/15060164/ssl3-win11-enable-full.reg.txt) and reboot. Note that it will affect all SSL/TLS applications on the system, which may became less secure.
-
-### Linux and macOS hosts
-On UNIX-like systems, WebOne is using OpenSSL libraries and their configuration to establish SSL/TLS connections. Since WebOne 0.17, it's using a custom OpenSSL configuration file located at `/etc/webone.conf.d/openssl_webone.cnf`. It's enabling all possible cryptography algorithms, which are built in used OpenSSL version. Sadly, but latest OpenSSL 1.1.x, 3.x.x libraries supplied with most of Linux distributions have been built without legacy ciphers. So even with this custom configuration, pre-2008 browsers won't connect to WebOne proxies. It's need to perform some magic about rebuilding OpenSSL from sources to made SSL 3.0/TLS 1.0 working again.
-
-Errors FAQ:
-* _Using SSL certificate failed with OpenSSL error - ca md too weak_: OpenSSL bans MD5 or SHA1 certificate(s) used by WebOne. Set `SslHashAlgorithm` to `SHA256` in WebOne `[SecureProxy]` configuration.
-* _SSL Handshake failed with OpenSSL error - SSL_ERROR_SSL_: There are no common ciphers between retro client and used OpenSSL version. Try to specify some older ciphers in `[SecureProxy]`/`SslCipherSuites` option, but probably all of need cipher suites are banned at OpenSSL compile time.
-* _I'm see these errors under console-run of WebOne, but don't see when run it as systemd service._ Try `export OPENSSL_CONF=/etc/webone.conf.d/openssl_webone.cnf` before starting WebOne.
-* _I'm using Apple macOS system._ Run `export OPENSSL_CONF=/Users/yourusername/Downloads/WebOne.0.17.3.mac-intel/openssl_webone.cnf` before running WebOne.
 
 ## Client-specific notes
 ### Windows clients
