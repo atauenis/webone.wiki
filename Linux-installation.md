@@ -63,9 +63,13 @@ There are RPM packages for Fedora 42 and newer. They also should work with forks
 
 1. Install WebOne:
    ```
-   $ sudo dnf -y install https://github.com/atauenis/webone/releases/download/v0.19.0/webone.0.19.0.linux-amd64.rpm
+   sudo dnf install dotnet-runtime-10.0
+   sudo dnf install ImageMagick
+   wget https://github.com/atauenis/webone/releases/download/v0.19.0/webone.0.19.0.linux-amd64.rpm
+   sudo sudo rpm -i --nodigest --nofiledigest ./webone.0.19.0.linux-amd64.rpm
    ```
-   All dependencies will be installed automatically. Change **`0.19.0`** version and **`amd64`** architecture to which you want.
+   All dependencies will be installed automatically. Change **`0.19.0`** version and **`amd64`** architecture to which you want. 
+   Note: `amd64` means `x86_64` in Fedora terminology, `arm64` means `aarch64` aka ARMv8, `armhf` means `armhfp` aka ARMv7.
 1. (Optional) Set configuration as you want.
    ```
    $ sudo touch /etc/webone.conf.d/my.conf
