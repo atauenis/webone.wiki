@@ -1,9 +1,17 @@
 List of host software, client browsers and sites that are tested with WebOne.
 
-# Server software
-WebOne is designed to work in Microsoft .NET Runtime v6.0. So it is compatible with [all systems](https://github.com/dotnet/core/blob/main/release-notes/6.0/supported-os.md) which can run the Runtime. On *nix it is using OpenSSL stack to communicate with servers, on Windows it is using system network stack (SChannel/WinINet) to connect to web sites, and rely on all updates for them.
+> [!IMPORTANT]
+> This list may contain outdated info.
 
-The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 20.04 LTS.
+# Server software
+WebOne is designed to work in Microsoft .NET Runtime ~6.0~. So it is compatible with [all systems](https://github.com/dotnet/core/blob/main/release-notes/6.0/supported-os.md) which can run the Runtime. On *nix it is using OpenSSL stack to communicate with servers, on Windows it is using system network stack (SChannel/WinINet) to connect to web sites, and rely on all updates for them.
+
+~~The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 20.04 LTS.~~
+
+Project maintainer (@atauenis) own testing platforms:
+* Server: Windows 8.1, Windows 11 22H2, Ubuntu 26.04, Debian 12, 13, macOS 10.14.6.
+* Client: Win9x 40-bit, WinNT4 128-bit, WinXP RTM, XP SP3, XP POSReady, Vista SP2, 7 ESU, Debian 4, Ubuntu 9.10, MacOS 9.0, 10.3, OS/2 3.0, 4.0.
+* Other platforms are not frequently used for testing.
 
 ## Known issues
 
@@ -24,14 +32,14 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 20.04 LTS.
 
 ## Tested server OSes
 
-* :heavy_check_mark: Windows 7 SP1 with updates, Windows 8.1 with updates, Windows Server 2012 R2 with updates.
+* :heavy_check_mark: ~~Windows 7 SP1 with updates,~~ Windows 8.1 with updates, Windows Server 2012 R2 with updates.
 * :heavy_check_mark: Windows 10: 1507, 1607, 2004, 20H2, 21H1, 21H2.
 * :heavy_check_mark: Windows 11: 21H2, 22H2.
-* :heavy_check_mark: Ubuntu  18.04, 20.04, 21.10, 22.04.
-* :heavy_check_mark: Debian 10, Debian 11, Debian 12.
+* :heavy_check_mark: ~~Ubuntu  18.04, 20.04, 21.10,~~ 22.04.
+* :heavy_check_mark: ~~Debian 10, Debian 11,~~ Debian 12.
 * :heavy_check_mark: Raspbian 11, Raspbian 12.
-* :heavy_check_mark: Astra 2.12.46CE.
-* :heavy_check_mark: macOS 10.14.6.
+* :heavy_check_mark: ~~Astra 2.12.46CE.~~
+* :heavy_check_mark: ~~macOS 10.14.6.~~
 
 * :green_circle: Android 12 (community-reported).
 * :green_circle: Red Hat Enterprise Linux 9 (community-reported).
@@ -39,14 +47,14 @@ The recommended platforms for WebOne are Windows 11 22H2 and Ubuntu 20.04 LTS.
 * :green_circle: Armbian 22.02.01 (community-reported).
 * :green_circle: macOS 10.15.7 (community-reported).
 
-* :white_check_mark: Windows 7 SP1 without updates (fresh install), Windows 8.1 without updates.
+* :white_check_mark: ~~Windows 7 SP1 without updates (fresh install),~~ Windows 8.1 without updates.
 
 * :x: Windows Server 2008 SP2 with all non-ESU updates (v6.0.6003 from January 2020).*
 * :x: Windows XP SP3, Windows Server 2003 SP2, Windows Vista SP2, Windows 7 RTM.*
 * :x: MacOS X 10.7, 10.8.
 
 _Legend:_
-_**:heavy_check_mark:** **:green_circle:** - working. **:white_check_mark:** - runs, but unusable. **:x:** - does not work at all._
+_**:heavy_check_mark:** **:green_circle:** - working. **:white_check_mark:** - runs, but unusable. **:x:** - does not work at all. ~~Strikethrough~~ - old info._
 
 ### Notes:
 - TLS 1.3 connections does not work on Windows 7, 8.1, 10 1507-1809. Currently this is not a problem, as 99,9% of web sites are working over TLS 1.2.
