@@ -14,12 +14,12 @@ All internal pages like status page are available only via plain HTTP.
 ## SSL and TLS versions supported
 **In best case**, the minimum and the maximum levels of SSL support in WebOne are:
 * Protocol: SSL 2.0/3.0, TLS 1.0/1.1/1.2/1.3
-* Cipher strength: 40/56/128/168/256-bit RC4/3DES/AES
+* Cipher strength: 40/56/128/168/256-bit RC4/3DES/AES_CBC/AES_GCM
 * X.509 V3 certificate signature: MD5, SHA1, SHA256, SHA384, SHA512 (all are RSA)
 
 The top available security level is compatible with Firefox 52, Internet Explorer 11, Chrome 49 and similar "semi-modern" software. And these crypto algorithms are still assuming as partially secure. The lowest available security level is compatible with Windows 95 Internet Explorer and Netscape Navigator 4.0.
 
-The real SSL/TLS support is rely on capabilities of server OS, where your instance of WebOne is running.
+The [[real|HTTPS-and-SSL#server-os-tweaks]] SSL/TLS support is rely on capabilities of server OS, where your instance of WebOne is running.
 
 ## Old security protocols support
 Both SSL and TLS protocols (used as base for HTTPS connections) have few versions, some amount of cipher suites (each with few different cipher strengths), and few ceritificate signature algorithms. Both the WebOne instance and the client must have common protocols, ciphers, certificate algorithms (at least one complete combination) to establish a connection.
@@ -27,9 +27,9 @@ Both SSL and TLS protocols (used as base for HTTPS connections) have few version
 All browsers before 1999 are released as "U.S. Only" (strong 128-bit ciphers) and "Export" (weak 40/56-bit ciphers) versions due to USA laws requirements. This requirement has been discarded in late 1999.
 
 ### SSL 2.0 era software
-They include Netscape 2.x, Microsoft Internet Explorer 2.x. SSL2 is also supported by all browsers until ~2005. These browsers are using very early cipher suites and certificates. Mostly SSL 2.0, RC4 40-bit or 128-bit, MD5 certificates are used.
+From 1995 to 1996. They include Netscape 2.x, Microsoft Internet Explorer 2.x. SSL2 is also supported by all browsers until ~2005. These browsers are using very early cipher suites and certificates. Mostly **SSL 2.0, RC4 40-bit or 128-bit, MD5 certificates** are used.
 
-> [!IMPORTANT]
+> [!NOTE]
 > Microsoft Internet Explorer 2.0 does not support HTTPS via proxies. Upgrade to at least MSIE 3.0.
 
 #### Support in WebOne:
@@ -39,23 +39,28 @@ They include Netscape 2.x, Microsoft Internet Explorer 2.x. SSL2 is also support
 ### SSL 3.0 era software
 SSL 3.0 is introduced in 1996, and is supported by a large set of browsers. It supports own cipher suites and some of TLS 1.x too. Mostly used:
 
- * SSL 3.0, RC4 40-bit or 128-bit, MD5 or SHA1 certificates. - Early applications.
- * SSL 3.0, DES 40-bit, MD5 or SHA1 certificates. - MSIE 4.x. 
- * SSL 3.0, Triple-DES 56-bit or 168-bit, MD5 or SHA1 certificates. - MSIE 5, Netscape, Opera, Mozilla.
+ * **SSL 3.0, RC4 40-bit or 128-bit, MD5 or SHA1 certificates.** - Early applications.
+ * **SSL 3.0, DES 40-bit, MD5 or SHA1 certificates.** - MSIE 3.x/4.x. 
+ * **SSL 3.0, Triple-DES 56-bit or 168-bit, MD5 or SHA1 certificates.** - MSIE 5, Netscape 4, Opera 6, Mozilla.
+
+> [!NOTE]
+> Netscape 2.x/3.x and Opera 2.x/3.x/4.x/5.x currently have known found problems with working of SSL via WebOne. Consider use Opera 6 or newer, Netscape 4 or newer, or another web browser, or navigate over plain HTTP.
 
 #### Support in WebOne:
 * Windows: Old security protocols must be enabled in system registry.
 * Linux: Depends on OpenSSL library configuration. WebOne is using custom run-time configuration, which enables everything supported by library. Recompiling the OpenSSL is recommended to enable ciphers disabled via build flags.
 * macOS: Untested, probably same as on Linux.
 
+PCT-based security, also available as an option in MSIE 3.x/4.x/5.x, is not supported by WebOne.
+
 ### TLS 1.0 era software
-TLS is an updated version of SSL 3.0, used widely until ~2018. Mostly used cipher suites:
+TLS is an updated version of SSL 3.0 from 1999, used widely until ~2018. Mostly used cipher suites:
 
-* TLS 1.0, Triple-DES 56-bit or 168-bit, MD5 or SHA1 certificates. - MSIE 5, Netscape, Opera, Mozilla.
-* TLS 1.0, Triple-DES 56-bit or 168-bit, SHA1 or SHA2 certificates. - MSIE on Windows XP w/SP3, Netscape 7, Opera, Mozilla Firefox.
-* TLS 1.0, AES 128/256-bit, SHA1 or SHA2 certificates. - MSIE on Windows Vista, Opera, Mozilla.
+* **TLS 1.0, Triple-DES 56/168-bit, MD5 or SHA1 certificates.** - MSIE 5, Netscape 6, Opera 6, Mozilla.
+* **TLS 1.0, Triple-DES 168-bit, MD5/SHA1/SHA2 certificates.** - MSIE on Windows XP w/SP3, Netscape 7, Opera 9, Mozilla Firefox.
+* **TLS 1.0, AES 128/256-bit CBC, SHA1 or SHA2 certificates.** - MSIE on Windows Vista, Opera, Mozilla.
 
-SHA-2 certificates is supported in MSIE since KB968730, in Mozilla since 1.7, in Netscape since 7.2, in Opera since 9.0.
+**SHA-2** certificates are supported in MSIE on Windows XP/2003 since KB968730 or since Windows Vista, in Mozilla since 1.7, in Netscape since 7.2, in Opera since 9.0. **AES** cryptography is supported in MSIE since Windows 7 SP1 or (partially) with KB3055973 in earlier versions.
 
 #### Support in WebOne:
 * Windows: Old security protocols must be enabled in system registry. Default state allows only AES 128/256-bit and 3DES 168-bit connections.
@@ -65,11 +70,11 @@ SHA-2 certificates is supported in MSIE since KB968730, in Mozilla since 1.7, in
 ### TLS 1.1, TLS 1.2 era software
 A bit newer web browsers and client systems are using TLS 1.2 for secure connections. They are using a larger set of cipher suites:
 
-* TLS 1.2 AES 128/256-bit, SHA1 or SHA2 certificates. - MSIE 9, Firefox 2, Opera 9, etc.
-* TLS 1.2 AES 128/256-bit GCM, SHA1 or SHA2 certificates. - also.
-* TLS 1.2 AES 256-bit, SHA2 certificates. - Firefox 52 ESR.
+* **TLS 1.2, AES 128/256-bit CBC, SHA1 or SHA2 certificates.** - MSIE on Windows Vista, Firefox 2, Opera 9, etc.
+* **TLS 1.2, AES 128/256-bit GCM, SHA1 or SHA2 certificates.** - MSIE on Windows 8, Firefox 4, Opera 12, Chrome, etc.
+* **TLS 1.2, AES 128/256-bit GCM, SHA2 only certificates.** - MS Edge, Firefox 52 ESR, Chrome 49.
 
-TLS 1.2 is supported in MSIE 6/7/8/9 since KB4019276 & KB4230450 updates.
+TLS 1.2 is supported in MSIE 6/7/8/9 since KB4019276 & KB4230450 updates. But only CBC variant, not GCM.
 
 > [!IMPORTANT]
 > Google Chrome 49 and Mozilla Firefox 52 does not supports SHA1 or MD5 certificates. Please reconfigure WebOne to use SHA2 certificates (including the root).
@@ -78,6 +83,9 @@ TLS 1.2 is supported in MSIE 6/7/8/9 since KB4019276 & KB4230450 updates.
 * Windows: Supported.
 * Linux: Supported. Depends on OpenSSL library configuration. WebOne is using custom run-time configuration, which allows using MD5 and SHA1 certificates.
 * macOS: Untested, probably same as on Linux.
+
+### TLS 1.3 era software
+Modern web browsers are not well tested to work via WebOne (as it is not designed for modern client software). But know, that the default cipher suite used today is: **TLS 1.3, AES 256-bit GCM, SHA2 certificate.** It can be changed at any time if a newer cipher suite became developed.
 
 
 ## Server OS tweaks
