@@ -12,12 +12,12 @@ See also: [[Linux installation]] | [[Windows installation]].
       brew install dotnet-sdk@10.0
       ```
     - Ensure the correct .NET version is installed by entering `dotnet --list-runtimes` in Terminal.
-1. Download and unzip the [**WebOne for Mac**](https://github.com/atauenis/webone/releases).
-    - Make sure that .NET Runtime have same architecture as WebOne (Intel Core x64 vs Apple M1 Arm64)
-1. To allow picture file converting, install [**ImageMagick for Mac**](https://imagemagick.org/script/download.php#macosx).
+1. Download and unzip the [**WebOne**](https://github.com/atauenis/webone/releases/latest).
+    - Make sure that .NET Runtime have same architecture as WebOne (Intel x64 vs Apple M1 Arm64)
+1. To allow picture file converting, install [**ImageMagick**](https://imagemagick.org/script/download.php#macosx).
 1. To allow online video converting, install [**FFmpeg**](https://ffmpeg.org/download.html#build-mac) and [**YT-dlp**](https://github.com/yt-dlp/yt-dlp#release-files).
 1. Open a new **Terminal** window, and go to the downloads folder: 
-   `cd ~/Downloads/WebOne.0.19.0.mac-intel/` or `cd ~/Downloads/WebOne.0.19.0.mac-m/`
+   `cd ~/Downloads/WebOne.0.19.1.mac-intel/` or `cd ~/Downloads/WebOne.0.19.1.mac-m/`
 1. Mark the program file as executable, remove Apple's security barriers (the application have no digital signature, so macOS 10.15+ systems probably may require applying a developer signature):
     ```
     chmod +x webone
@@ -33,7 +33,7 @@ See also: [[Linux installation]] | [[Windows installation]].
 To view the server log, you may look in **Applications/Utilities** for the **Console** application, then select `~/Library/Logs` folder and `webone.log` file. The display is live, so it is not need to reload log to view new messages.
 
 ### Note about SSL/TLS/HTTPS:
-If you are experiencing problems with HTTPS connections from retro clients, run `export OPENSSL_CONF=/Users/your-user-name-here/Downloads/WebOne.0.19.0.mac-intel/openssl_webone.cnf` in Terminal before `webone` command.
+If you are experiencing problems with incoming HTTPS connections from retro clients, run `export OPENSSL_CONF=/Users/your-user-name-here/Downloads/WebOne.0.19.1.mac-intel/openssl_webone.cnf` in Terminal before `webone` command.
 
 ## Configuring your proxy server
 1. Stop WebOne by pressing `Control + C`.
@@ -52,4 +52,4 @@ There is a known way to start WebOne on system launch time: [:link:](https://for
 > That instruction is outdated. WebOne is now running via direct `webone` executable, not `dotnet webone.dll`. Also the daemon mode on macOS is currently not fully tested by developer.
 
 ## Running on older macOS versions
-You may change `TargetFramework` in the `WebOne.csproj` file to `net6.0`, and compile WebOne for macOS 10.14 using `build.sh` and [.NET 6.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/6.0). Note that such builds are not officially supported, but are working. The .NET documentation says that the sixth SDK requires macOS 10.15, really it is working on macOS 10.14 too (WebOne 0.17.6 confirms this - it is last .NET6-based official release).
+You may change `TargetFramework` in the `WebOne.csproj` file to `net6.0`, and compile WebOne for macOS 10.14+ using `build.sh` and [.NET 6.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/6.0). Note that such builds are not officially supported, but are working. The .NET documentation says that the sixth SDK requires macOS 10.15, really it is working on macOS 10.14 too (WebOne 0.17.6 confirms this - it is last .NET6-based official release). And for macOS 12.0 consider use .NET SDK 8.0.
