@@ -27,8 +27,8 @@ Ubuntu 22.04, 24.04, 26.04 [have](https://learn.microsoft.com/en-us/dotnet/core/
 
 1. Download and install WebOne package.
    ```
-   $ wget https://github.com/atauenis/webone/releases/download/v0.19.0/webone.0.19.0.linux-amd64.deb
-   $ sudo apt install ./webone.0.19.0.linux-amd64.deb
+   wget https://github.com/atauenis/webone/releases/download/v0.19.1/webone.0.19.1.linux-amd64.deb
+   sudo apt install ./webone.0.19.1.linux-amd64.deb
    ```
    :bulb: If installation seems to be very huge, install package with `--no-install-recommends` argument. The `ffmpeg` and `yt-dlp` packages are need only for video transcoding and YouTube download support.
 
@@ -37,14 +37,14 @@ Also use these steps for Ubuntu 20.04 LTS.
 
 1. Download and install .NET Runtime and WebOne:
    ```
-   $ wget https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
-   $ sudo dpkg -i packages-microsoft-prod.deb
-   $ sudo apt update
-   $ wget https://github.com/atauenis/webone/releases/download/v0.19.0/webone.0.19.0.linux-amd64.deb
-   $ sudo apt install ./webone.0.19.0.linux-amd64.deb
+   wget https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+   sudo dpkg -i packages-microsoft-prod.deb
+   sudo apt update
+   wget https://github.com/atauenis/webone/releases/download/v0.19.1/webone.0.19.1.linux-amd64.deb
+   sudo apt install ./webone.0.19.1.linux-amd64.deb
    ```
    - :bulb: If installation seems to be very huge, install WebOne package with `--no-install-recommends` argument.
-   - For other versions of Ubuntu or Debian, change **`debian/12`** to your distribution name and version. WebOne version and architecture (**`0.19.0`**&**`amd64`**) also may be different.
+   - For other versions of Ubuntu or Debian, change **`debian/12`** to your distribution name and version. WebOne version and architecture (**`0.19.1`**&**`amd64`**) also may be different.
    - If you have troubles with installing on Debian 13, purge `packages-microsoft-prod` package and install Debian 12 version of that package. It's working in Debian 13 too.
 
 ### Configuring
@@ -53,6 +53,7 @@ To set custom WebOne options, create a own configuration file in `/etc/webone.co
    $ sudo touch /etc/webone.conf.d/my.conf
    $ sudo nano /etc/webone.conf.d/my.conf
    ... enter your configuration ...
+   ... &don't forget to save it ...
    $ sudo service webone restart
    ```
 
@@ -65,20 +66,19 @@ There are RPM packages for Fedora 42 and newer. They also should work with forks
    ```
    sudo dnf install dotnet-runtime-10.0
    sudo dnf install ImageMagick
-   wget https://github.com/atauenis/webone/releases/download/v0.19.0/webone.0.19.0.linux-amd64.rpm
-   sudo sudo rpm -i --nodigest --nofiledigest ./webone.0.19.0.linux-amd64.rpm
+   wget https://github.com/atauenis/webone/releases/download/v0.19.1/webone.0.19.1.linux-x86_64.rpm
+   sudo sudo rpm -i --nodigest --nofiledigest ./webone.0.19.1.linux-x86_64.rpm
    ```
-   All dependencies will be installed automatically. Change **`0.19.0`** version and **`amd64`** architecture to which you want. 
-   Note: `amd64` means `x86_64` in Fedora terminology, `arm64` means `aarch64` aka ARMv8, `armhf` means `armhfp` aka ARMv7.
+   All dependencies will be installed automatically. Change **`0.19.1`** version and **`x86_64`** architecture to which you want: `x86_64` (Intel 64-bit), `aarch64` (ARMv8 64-bit), `armhfp` (ARMv7 32-bit).
 1. (Optional) Set configuration as you want.
    ```
-   $ sudo touch /etc/webone.conf.d/my.conf
-   $ sudo nano /etc/webone.conf.d/my.conf
+   sudo touch /etc/webone.conf.d/my.conf
+   sudo nano /etc/webone.conf.d/my.conf
    ```
    The file name `my.conf` is given as example. It may have any name.
 1. Restart the proxy server daemon.
    ```
-   $ sudo systemctl restart webone
+   sudo systemctl restart webone
    ```
 
 If a removal will be need, uninstall the package and remove `/etc/webone.conf` and `/etc/webone.conf.d/` manually.
@@ -88,7 +88,7 @@ To disable systemd service, run `$ sudo systemctl disable webone`. To enable: `$
 ## Install on ARM devices
 WebOne is compatible with ARMv7 and ARM64 devices. They include Raspberry Pi, Android devices, some modems/routers and even IoT hardware.
 
-Old devices with ARMv6 architecture (such as Raspberry Pi Zero and Raspberry Pi 1st generation) are needs **`armv6`** package instead of **`armhf`**. Such package needs to be built manually. Change .NET version in `WebOne.csproj` to 8.0, then run `build-armv6.sh`. Build environment will enroll in Docker and generate an ARMv6 deb and rpm packages.
+Old devices with ARMv6 architecture (such as Raspberry Pi Zero and Raspberry Pi 1st generation) are needs **`armv6`** package instead of **`armhf`**/**`armhfp`**. Such package needs to be built manually. Change .NET version in `WebOne.csproj` to 8.0, then run `build-armv6.sh`. Build environment will enroll in Docker and generate an ARMv6 deb and rpm packages.
 
 WebOne .deb packages are intended for actual versions of Debian, Ubuntu, Raspbian, Armbian and similar distributions. And .rpm packages are useful for latest Pidoras.
 
@@ -111,8 +111,8 @@ Because Android OS is based on Linux, it's [possible](https://phantom.sannata.or
    ```
    apt update && sudo apt upgrade
    apt install wget nano mc imagemagick
-   wget https://github.com/atauenis/webone/releases/download/v0.19.0/webone.0.19.0.linux-arm64.deb
-   apt install ./webone.0.19.0.linux-arm64.deb
+   wget https://github.com/atauenis/webone/releases/download/v0.19.1/webone.0.19.1.linux-arm64.deb
+   apt install ./webone.0.19.1.linux-arm64.deb
    ```
 1. Start the proxy server:
    ```
@@ -187,7 +187,7 @@ To build WebOne from sources or debug, install `dotnet-sdk-8.0` package. Also yo
 Debugging is possible under Visual Studio Code IDE. However it is not so powerful as full Microsoft Visual Studio, but provides some features such as breakpoints. Also, building the project in "Debug" configuration (without `-c:Release` dotnet argument) gives a build with some extra information in log. It can be useful for debug purposes.
 
 ## Troubleshooting SSL and TLS
-WebOne is using system OpenSSL library to process all TLS/SSL traffic. Some Linux distributions are containing stripped builds of OpenSSL without older cipher support or with a ban of MD5/SHA1 certificates. [Read more](https://github.com/atauenis/webone/wiki/HTTPS-and-SSL#linux-and-macos-hosts).
+WebOne is using system OpenSSL library to process all TLS/SSL traffic, both incoming and outcoming. Some Linux distributions are containing stripped builds of OpenSSL without older cipher support or with a ban of MD5/SHA1 certificates. In such cases you need to recompile OpenSSL `so` binary files, to which WebOne/.NET is linked. [Read more](https://github.com/atauenis/webone/wiki/HTTPS-and-SSL#linux).
 
 ## Older WebOne versions
 * WebOne 0.9.3 also can be launched on Linux through `mono-complete` (not `mono-runtime`) but Mono have some bugs on HTTPS/TLS processing, so it is not usable. This is a reason why I've moved the project from .NET Framework/Mono to .NET Core.
